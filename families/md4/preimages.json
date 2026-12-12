@@ -1,0 +1,219 @@
+[
+  {
+    "steps": 17,
+    "convention": "physical_no_feedforward",
+    "target_hex": "7d4d4e7a1d30cdda8b4508db31dccc4c",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffda9400515415b9b728a899051e6a90fb"
+  },
+  {
+    "steps": 18,
+    "convention": "physical_no_feedforward",
+    "target_hex": "7d4d4e7a1d30cdda8b4508dbfaa50470",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdaf2081168dedc49221019f4157a55aa"
+  },
+  {
+    "steps": 19,
+    "convention": "physical_no_feedforward",
+    "target_hex": "7d4d4e7a1d30cddabad2ccb6faa50470",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9a7208f96ce0dbc9b0c22eadd8f959aa"
+  },
+  {
+    "steps": 20,
+    "convention": "physical_no_feedforward",
+    "target_hex": "7d4d4e7a3149eb67bad2ccb6faa50470",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "ffffffffffffffffffffffbfffffffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffff628de5f63ba24a0a5d699a4ea576b59e"
+  },
+  {
+    "steps": 21,
+    "convention": "physical_no_feedforward",
+    "target_hex": "529f610a3149eb67bad2ccb6faa50470",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "fffffffffffbfffffeffdfffffffcffffffeffff77fffffffefffffffffcffff4012d43fff47dffafffdff97dd57e26f22a5eb7c4f4683f4c19621416ed952ad"
+  },
+  {
+    "steps": 22,
+    "convention": "physical_no_feedforward",
+    "target_hex": "529f610a3149eb67bad2ccb6ff11da2a",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "feffffff7bffffffffffffffffffffffffffffff56fdfffffffffffffffffffff8ffffffffffffffffffbf97f3bf27ee0637c1e3d336f1793327e503cd821ca0"
+  },
+  {
+    "steps": 23,
+    "convention": "physical_no_feedforward",
+    "target_hex": "529f610a3149eb67d17685a4ff11da2a",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffffff0bf42f81e83dd93e9901f90bd3b264e1"
+  },
+  {
+    "steps": 24,
+    "convention": "physical_no_feedforward",
+    "target_hex": "529f610a03c731d8d17685a4ff11da2a",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "ff11e055b69e9e389e84cef83d63972030ff749636a47795dc3dd949e265d8850029c58e470b245a1b0e38b4628fdba3fe00fbbbe2403c9ed4cb0e0d9e52e1ec"
+  },
+  {
+    "steps": 25,
+    "convention": "physical_no_feedforward",
+    "target_hex": "37cdfb1703c731d8d17685a4ff11da2a",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "ca420e0d89933316a8ef5c4b70b6e4c7044c7e3ac07af4083e6ea1826234869b611c78db068d352758021bf62c13abd2fea3b7fbf416ae3d3bd4f79a2e1312a1"
+  },
+  {
+    "steps": 26,
+    "convention": "physical_no_feedforward",
+    "target_hex": "37cdfb1703c731d8d17685a417fc1900",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "a2adf26467c6e441fc68197e8a69ee5e8abf83be30e4ff382ef0a910a250b3306d02b3451f7e3190640fea6d165f3a4d87c42e60d01826d213a90dd7a642b3ea"
+  },
+  {
+    "steps": 27,
+    "convention": "physical_no_feedforward",
+    "target_hex": "37cdfb1703c731d869b2902217fc1900",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "c78747673ff46852ac9a0deb79bcd75ac60920beb344349f8f1ab43f3e6217a7a0fd484882496bbd05fc0ec3af8f4c206e4d2972b242b19434bc4a4d34a4b3d1"
+  },
+  {
+    "steps": 28,
+    "convention": "physical_no_feedforward",
+    "target_hex": "37cdfb17f44a221c69b2902217fc1900",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "015428368b6c160c7cfb714c293786ec07cc7b9fa9e3e2cb23e0f24677135234a82cf01427d343d0ce44a7c60ccd8e3f54e97bb1a2d5f7386d9850c8c39d478e"
+  },
+  {
+    "steps": 29,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e34ec152f44a221c69b2902217fc1900",
+    "note": "E198 SAT ladder (CaDiCaL153), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "41096012352b3d83e1afb13a2e36c44d0154a7f7fa1d10854716a2fa6016233ff762c4bd8a346a943c093c1717f82554011bbb00f6ff1e55d62484f7c0a891b9"
+  },
+  {
+    "steps": 30,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e34ec152f44a221c69b29022f7434df4",
+    "note": "E202 SAT portfolio (CaDiCaL103), seed=20260830 reachable target; found_equals_source=False",
+    "block_hex": "9c01d2e8944cb04703cb2b5a067e12f1dfb74154aa12bc4dcef3eaaf0ab292db183c88e720e02144c6d867f7b529f72fb49411c8aa79242401dcf261ffb1038f"
+  },
+  {
+    "steps": 31,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e34ec152f44a221cee4971fef7434df4",
+    "note": "E275 full AIG bit-lift (Kissat 4.0.4), seed=20260830 reachable target; bytewise distinct from source block",
+    "block_hex": "ab99ccebc786391168817d253bb0d5733fdc22d067857d3b67c6fde19ea5178579c3df0b578335bd5e0ac62d1474aba7e78e70e073bafd00e134df9306b75dd4"
+  },
+  {
+    "steps": 32,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3758cdda792621e95566ba7ee1d2ca9c",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q28, 1-word sweep (Q27), uniform 128-bit target Random(202609270432)",
+    "block_hex": "ff803cebff803cebff803cebff803cebba40b9aeba40b9aeba40b9ae902cc9fca53cd00ba53cd00ba53cd00bb0b8a51c0caab2846a464cd854ff2a3468f6a819"
+  },
+  {
+    "steps": 32,
+    "convention": "physical_no_feedforward",
+    "target_hex": "81050cb80ecb30ed4476cb5285657ff6",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q28, 1-word sweep (Q27), uniform 128-bit target Random(202609271432)",
+    "block_hex": "15fc666c15fc666c15fc666c15fc666c91db254391db254391db254391761965678141f6678141f6678141f61cc13d17a36199ba332c6a88e6cbfb945c64d491"
+  },
+  {
+    "steps": 32,
+    "convention": "physical_no_feedforward",
+    "target_hex": "81050cb80ecb30ed4476cb5285657ff6",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q28, 1-word sweep (Q27), uniform 128-bit target Random(202609271432)",
+    "block_hex": "15fc666c15fc666c15fc666c15fc666c91db254391db254391db254391761965678141f6678141f6678141f620c13d17a361b9ba332c6a88e6cbdb9458e6d391"
+  },
+  {
+    "steps": 32,
+    "convention": "physical_no_feedforward",
+    "target_hex": "2f8369a2abeb6f921b571fa862d11ec5",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q28, 1-word sweep (Q27), uniform 128-bit target Random(202609272432)",
+    "block_hex": "6eb0f7546eb0f7546eb0f7546eb0f75422ccbddd22ccbddd22ccbddd9476d376cab47bf8cab47bf8cab47bf8748f9de9b0d952e2e1a75e3d9bd7fd53cca37733"
+  },
+  {
+    "steps": 32,
+    "convention": "physical_no_feedforward",
+    "target_hex": "2f8369a2abeb6f921b571fa862d11ec5",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q28, 1-word sweep (Q27), uniform 128-bit target Random(202609272432)",
+    "block_hex": "6eb0f7546eb0f7546eb0f7546eb0f75422ccbddd22ccbddd22ccbddd9476d376cab47bf8cab47bf8cab47bf8748fade930d952e2e1a65e3d1bd8fd53cea3872b"
+  },
+  {
+    "steps": 33,
+    "convention": "physical_no_feedforward",
+    "target_hex": "9aa0e6df37a5442955216c1136adf830",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q29, 1-word sweep (Q27), uniform 128-bit target Random(202609270833)",
+    "block_hex": "a141ab09a141ab09a141ab09aa1be1fe64f113f564f113f564f113f55c6126cb51a8a4de51a8a4de51a8a4de035227c49dfda89a46c2512c3d65cc50896f845f"
+  },
+  {
+    "steps": 33,
+    "convention": "physical_no_feedforward",
+    "target_hex": "9aa0e6df37a5442955216c1136adf830",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q29, 1-word sweep (Q27), uniform 128-bit target Random(202609270833)",
+    "block_hex": "a141ab09a141ab09a141ab09aa1be1fe64f113f564f113f564f113f55ea162b551a8a4de51a8a4de51a8a4de059263ae88bec8539ce98f411518f2057bb0c059"
+  },
+  {
+    "steps": 33,
+    "convention": "physical_no_feedforward",
+    "target_hex": "9aa0e6df37a5442955216c1136adf830",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q29, 1-word sweep (Q27), uniform 128-bit target Random(202609270833)",
+    "block_hex": "a141ab09a141ab09a141ab09aa1be1fe64f113f564f113f564f113f566215a8b51a8a4de51a8a4de51a8a4de0d125b848c8acd04246566ea9df67f6373321833"
+  },
+  {
+    "steps": 33,
+    "convention": "physical_no_feedforward",
+    "target_hex": "9aa0e6df37a5442955216c1136adf830",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q29, 1-word sweep (Q27), uniform 128-bit target Random(202609270833)",
+    "block_hex": "a141ab09a141ab09a141ab09aa1be1fe64f113f564f113f564f113f51ba15e6d51a8a4de51a8a4de51a8a4dec2915f660df2c8844523aeae9b541295a8a61c12"
+  },
+  {
+    "steps": 33,
+    "convention": "physical_no_feedforward",
+    "target_hex": "9aa0e6df37a5442955216c1136adf830",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q29, 1-word sweep (Q27), uniform 128-bit target Random(202609270833)",
+    "block_hex": "a141ab09a141ab09a141ab09aa1be1fe64f113f564f113f564f113f55d615d7551a8a4de51a8a4de51a8a4de04525e6e11fd67aebde94ebe9b8890490e841b0e"
+  },
+  {
+    "steps": 34,
+    "convention": "physical_no_feedforward",
+    "target_hex": "38a6f1292f6919039e4c9fcc71d050a5",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q31, 4-word reduced CNF (CaDiCaL153), uniform 128-bit target Random(202609270834)",
+    "block_hex": "2ee1ad7f2ee1ad7f2ee1ad7f6225bbb5527f6317527f6317527f6317f35b488cbd40cc36bd40cc36bd40cc3655844545f3794262bb4dbee193bebeb8916dd9d5"
+  },
+  {
+    "steps": 35,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3654c3f2f541d348b892b58fafbd8b52",
+    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q25=0, Q26=0x729b05a0, 1-word sweep (Q27), uniform 128-bit target Random(202609270835)",
+    "block_hex": "67867da567867da567867da5d4d1083e67867da567867da567867da58939042267867da567867da5e9d3b675b826cc8e7333ccdf3b9a65de9df527ce48054ed3"
+  },
+  {
+    "steps": 36,
+    "convention": "physical_no_feedforward",
+    "target_hex": "c3070a15b6c5a03076121ebacafedbd4",
+    "note": "M+4=0x00000001 (Q16..18,Q20..22,Q24..26,Q28..30=1) + deterministic borrow bit-DP (Q15,Q13), uniform 128-bit target Random(202609270836)",
+    "block_hex": "08c2bb4b65867dc565867dc565867dc5d9ed227665867dad65867dad65867dadd1ed8e396586fda56586fda56586fda5d3f6b6f8b484aada5c78100124eb2cd6"
+  },
+  {
+    "steps": 37,
+    "convention": "physical_no_feedforward",
+    "target_hex": "c2606667439fc9301e03a00c896cc7a1",
+    "note": "M+4=0x00000001 (Q16..18,Q20..22,Q24..26,Q28..30=1) + deterministic borrow bit-DP (Q15,Q13), uniform 128-bit target Random(202609270837)",
+    "block_hex": "0e1fb07165867dc565867dc565867dc59ee0f3be65867dad65867dad65867dadcc4cc2416586fda56586fda56586fda5d2ac58098eedd870c9aebdb57cd1a522"
+  },
+  {
+    "steps": 38,
+    "convention": "physical_no_feedforward",
+    "target_hex": "88d2aaeac1330309e7170693c26aab30",
+    "note": "M+4=0x3c6ef373 (Q16..18,Q20..22,Q24..26,Q28..30) + deterministic borrow bit-DP (Q15,Q13), uniform 128-bit target Random(202609270838)",
+    "block_hex": "f543b4aaef7d2d94ef7d2d94ef7d2d94904120431c1783c61c1783c61c1783c6399a4de1fad63de6fad63de6fad63de6648ed75a7ebd1ae3844dc1234edc8cc2"
+  },
+  {
+    "steps": 39,
+    "convention": "physical_no_feedforward",
+    "target_hex": "b72233e2e8acad8cfef6ea69f736b5e0",
+    "note": "M+4=0x00000001 (Q16..18,Q20..22,Q24..26,Q28..30=1) + deterministic borrow bit-DP (Q15,Q13), uniform 128-bit target Random(202609270839)",
+    "block_hex": "a9f7ed7d65867dc565867dc565867dc5d5f13c9b65867dad65867dad65867dad173680236586fda56586fda56586fda5370cd169bfd1c438febcca2faa25fa0d"
+  }
+]

@@ -1,0 +1,86 @@
+[
+ {
+  "steps": 29,
+  "target_hex": "ffffffffffffffffffffffffffffffff",
+  "note": "128 one-bits, the target used by Zaikin",
+  "block_hex": "573849169ddae109c4e6db00c7719dac3a042c18a5efd029c4db7131c8c96c58edd621929b7c582aacdc15401edbce6f77ab7d3c9d0dd5148f6219d44b6909c1"
+ },
+ {
+  "steps": 29,
+  "target_hex": "00000000000000000000000000000000",
+  "note": "128 zero-bits",
+  "block_hex": "573849169ddae109a4c36ed8c6719dac3a042c18a5efd029af9df5f3bfb283d8bd7941777d3f71731a4205decdbefd7431fd2e2553b1bcf14d04b9ada674270a"
+ },
+ {
+  "steps": 30,
+  "target_hex": "ffffffffffffffffffffffffffffffff",
+  "note": "128 one-bits, the target used by Zaikin",
+  "block_hex": "c8d433f89edae109a1d2e4bd7c157072844631f470609457758adf89339e757a87c3d34e73e273370ae8af42401f07282fd84f1079fd7eeebea0f3be6d82cad7"
+ },
+ {
+  "steps": 30,
+  "target_hex": "00000000000000000000000000000000",
+  "note": "128 zero-bits",
+  "block_hex": "ef75592e9edae1099fd2e4bd7b1570724156a3da9383fe1a30bd6f36be807bb686c3d34ef4b2515711ac28e6de89761bce0530f7bc0742fd880c3ef09e0c5082"
+ },
+ {
+  "steps": 31,
+  "target_hex": "ffffffffffffffffffffffffffffffff",
+  "note": "128 one-bits, the target used by Zaikin",
+  "block_hex": "927879df9a07170d45b6905e942b0aa73a042c189fa606badd4b878bf4b6019377a7e6f7ff7dc6d2c3531bd3f7d5813210ae8d500c6caa1b64afab3f2ad8ebb7"
+ },
+ {
+  "steps": 31,
+  "target_hex": "00000000000000000000000000000000",
+  "note": "128 zero-bits",
+  "block_hex": "b88a88d48c54260dc2b888e2532d26193a042c18e56d552ee8c5180ab2b81d0558b01e2a012dcf0037ceb8677a51307a37c16384a58cb4ca1b393bbb43a59986"
+ },
+ {
+  "steps": 31,
+  "target_hex": "84340ce6bbdebea9dac63ecb172bff88",
+  "note": "random target (os.urandom), not filtered",
+  "block_hex": "051888936c366c0d05ede14091bceb253a042c1812909b9f9548ccc9531d20a6c35e205355c9ef27cfbeaeb194e06a973aca10167a4cb2afbfd35e128388e83b"
+ },
+ {
+  "steps": 31,
+  "target_hex": "114c31bfe007247cde7bcd584a79d8bb",
+  "note": "random target (os.urandom), not filtered",
+  "block_hex": "270dcd233c44696b7d4ea65f06d464dd3a042c18c2a1644b16da0627fd02a878428f89ed98dbb0fe42074e03eb4c2de6093f4f4d46afa060d77cbbfeefd20538"
+ },
+ {
+  "steps": 31,
+  "target_hex": "b473848dfc8d3b16e52f0f10b51f759b",
+  "note": "random target (os.urandom), not filtered",
+  "block_hex": "0890894d4734280d8ebfc4aefca583e93a042c185459c74149f19c016091c705dfee4119237283c36013e51868c365e08f8399d9a2f174ec4968bc6004bb001a"
+ },
+ {
+  "steps": 32,
+  "target_hex": "57c2f3a76010126e6e8a62ba38044d80",
+  "note": "benchmark target: digest of the state 569fae40d764447e70ada721c2af1a70 drawn with Python random.Random(20260830) (unfiltered); found on a rented RTX 4090",
+  "block_hex": "1a916e1ea09ee809bb7279f87bf22a0b3a042c1825b4d72dd8acdb7105349d4ec587e65bdd277fabba79ad62603293de67678b42156fa0527651672e2e630469"
+ },
+ {
+  "steps": 33,
+  "target_hex": "57c2f3a76010126e6e8a62ba38044d80",
+  "note": "benchmark target: digest of the state 569fae40d764447e70ada721c2af1a70 drawn with Python random.Random(20260830) (unfiltered); found on a rented RTX 4090",
+  "block_hex": "513be532c01b261a839cf4c97bf22a0b3a042c18dd30153a1cfdda10612f93b7a73b36a7be74cf03cf6792694de40d19443677d987b9d00fa98d64832092bd49"
+ },
+ {
+  "steps": 33,
+  "target_hex": "aa7d5a308ae6238056d97f7c8eac2a8b",
+  "note": "N33-T arbitrary-target CPU solver (z01): digest of pre-feed-forward state a95a15c9013b569058fcc4e31858f87a = SHA-256('q8-n33t-ziel-20260929-1')[:16]; solved in 17.4 min on 11 cores of a 2013 Xeon E5-2697 v2 (z04 in the same 4-target batch timed out at 20 min on 12 cores)",
+  "block_hex": "59284047d16a08a16001fb397bf22a0b3a042c1816818f813283480a0a6a3ac5c9cbd9e9ee5c9ef734866bc6d5ae1037bd6ec6e9b75cc2804e259a40b2fa556d"
+ },
+ {
+  "steps": 33,
+  "target_hex": "c5f1ec5e6651d2c7b53b640e04e524b4",
+  "note": "N33-T arbitrary-target CPU solver (z02): digest of pre-feed-forward state c4cea7f7dda504d8b75ea9758e90f2a3 = SHA-256('q8-n33t-ziel-20260929-2')[:16]; solved in 3.2 min on 12 cores of a 2013 Xeon E5-2697 v2",
+  "block_hex": "9d4168622a148828458d680b7bf22a0b3a042c186fab874c23317d7f8fdf13a87f15d96ee050a5e1f6b070aebcf98dfbdc8c6a95a7df14d93daeb8c39fee1465"
+ },
+ {
+  "steps": 33,
+  "target_hex": "dfa4a88d172680718bedaa5aaafbebfb",
+  "note": "N33-T arbitrary-target CPU solver (z03): digest of pre-feed-forward state de8163268e7ab2818d10f0c134a7b9eb = SHA-256('q8-n33t-ziel-20260929-3')[:16]; solved in 39.0 min on 12 cores of a 2013 Xeon E5-2697 v2",
+  "block_hex": "0b40c9e20c1c14c62bdaacdc7bf22a0b3a042c18193574e978ee3fada2908807c22fc35791a2c3a68d6d3a619a14facef2fd6f6cf0837055e3e964b2560f958f"
+ }
+]

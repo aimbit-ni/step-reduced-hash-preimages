@@ -1,0 +1,18 @@
+[
+  {
+    "hash": "ripemd-160",
+    "steps": 9,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "20d03861efd34a9a5dc0ff3c9d5e5c29cd40788a",
+    "message_hex": "d9ce0b3dc370a39549914796cc94d2708fc1f28835af0a1c07e4ad5d6e126cc1f9009eb2080e7d8300000000f7e88946000000007bd1ca",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 0.34,
+    "dynamic_goal_times_s": [
+      0.335006416,
+      0.065052125,
+      0.075845,
+      0.06451675
+    ]
+  }
+]

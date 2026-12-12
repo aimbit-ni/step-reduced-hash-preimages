@@ -1,0 +1,18 @@
+[
+  {
+    "hash": "sha1v",
+    "steps": 20,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "a3f74ca08fe0b0fb853568c1ec95148f711df810",
+    "message_hex": "a65e46c5f94b51f2c1c537bca9119eb507b3cd2ab5ebd1dbc83feb457e90992ef7f57d85e92aefe4f7f4f984d1ee9f51a373445294fadb",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 39.98,
+    "dynamic_goal_times_s": [
+      39.98,
+      9.74,
+      17.21,
+      16.178867334
+    ]
+  }
+]

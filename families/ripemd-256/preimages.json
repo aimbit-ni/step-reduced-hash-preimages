@@ -1,0 +1,50 @@
+[
+  {
+    "hash": "ripemd-256",
+    "steps": 9,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "d9829165faaab677bdd086b34ce176edc05578e705f764cd16d9990dbaf39ec7",
+    "message_hex": "50fd6622d016ef6fa335393f68b59784b148837582b980b0ed558e621efe1e0ef4e8fd5ec96aca8d00000000b9d9df1f00000000000000",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 26.53,
+    "dynamic_goal_times_s": [
+      26.533434208,
+      45.273996292,
+      46.123299792,
+      46.208602459
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 10,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "381ab027fd6a46657b02e03405d3777b4715b3ca8092cfcc830cf5ec48b24b74",
+    "message_hex": "c1699f611fb384c9c083a66e474987da5d66624275345f4d488d84955b9008179291745f8f7493c4000000002ef44be80000000013e928",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 2.6,
+    "dynamic_goal_times_s": [
+      2.597987083,
+      7.0430385,
+      41.35380925,
+      3.029304375
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 11,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "f2a375d7043b139a3e6123019e3a1a1565afbb6456f6b0d74dc8e415d2ee4c8a",
+    "message_hex": "5f3542a7d9ceba2f52570c020b4020f42d738566d2c0364a6f526a8951d19efc8aa573413fd510f158016c6ab96de53900000000345244",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 18.02,
+    "dynamic_goal_times_s": [
+      18.018569583,
+      18.9758355,
+      2.779977708,
+      2.083667292
+    ]
+  }
+]

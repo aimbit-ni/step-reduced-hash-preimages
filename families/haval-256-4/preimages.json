@@ -1,0 +1,76 @@
+[
+  {
+    "hash": "haval-256-4",
+    "steps": 45,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "f205cea43f5c1e1fb6cddb454f91f5ce35a53c9a479f8d1d77b04f230f31dc25",
+    "message_hex": "ab8ca96ccfe178f1c5c9b0629827ec40562f8b5e7a9a5a5b90c9b67319f700d2a64ca420d2dec35e88599f15132930f4238c0af3d4a7e1ee1c19b958d506bbfbdedf9fb52ec17326e360f69bf2bbfb2edaeb0c80ec89b412420d7f9945da66ecfb73e15c0428acb8fe990ab39a24b7b9bdc2ad4bed",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 14.12,
+    "dynamic_goal_times_s": [
+      14.121296625,
+      7.112535292,
+      8.102391125,
+      1.186670708
+    ]
+  },
+  {
+    "hash": "haval-256-4",
+    "steps": 46,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "6de53fa10d6610a0f0ea628ae026d78974f299819006348bda2221fcae4f936a",
+    "message_hex": "bf70832fd63d2a04db6f2780ed5b9e4d60c112f87250fbc8d0afa056c04eb6a2746f6873a3e41e6281d5ae234bf3fab8852e9e026d3dcefe14f12466c25ff997be88912d1b656b96cb03d9659da15b4e1502b1a29e5da8fed4ad4c86a3ae3c653e5513caaad36ab2dec7f1c4b351813f30afdb2dff",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 2.77,
+    "dynamic_goal_times_s": [
+      2.774206334,
+      1.405628792,
+      1.91666875,
+      0.994858083
+    ]
+  },
+  {
+    "hash": "haval-256-4",
+    "steps": 47,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "ea1d8854cc7f62f3706704f774f587671bcfbf7daf7708edd01b5606823e8b6e",
+    "message_hex": "d325687aac99bc1c3e0cfe35069f2b86a4bc1521057e55469300434052c49b3ca8ae34957d4be3cc097b8964326a2a2ede3eb9b91355aecc760379b53b9acaebf75652093061e76a41669013b90bcce02acb4fdbe7f71f1e071b080adfcccf563f8be96e28f79623000059bceb3f786f5e489f9a5a",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 19.35,
+    "dynamic_goal_times_s": [
+      19.35278225,
+      1.461745375,
+      0.8974965,
+      1.001013875
+    ]
+  },
+  {
+    "hash": "haval-256-4",
+    "steps": 48,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "ae8e7700bf50bf00128845584a110a4b7af8b7c65dd5560442e99974625bea25",
+    "message_hex": "3acdc06347999359d953621a9f817a9edc5981f627d5fdfc1bfa4c0a773e34c22b4ae0abf31a1d12bbf4de6db779f58d2f11fd82e95844edd3e7e2047b9627170b4319986646318437542796e27c1d4f3ee7165f0e8715b053fbf0606efcd9c822f4540a49fb875e9b84a354bfccb7957778618d75",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 12.08,
+    "dynamic_goal_times_s": [
+      12.08276425,
+      27.659658875,
+      29.829950291,
+      19.631412
+    ]
+  },
+  {
+    "hash": "haval-256-4",
+    "steps": 49,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "be5a02892132defff6a63ef5aa77ff36bea645355c8f3cf7188edec8b6f385e2",
+    "message_hex": "bd0b66d9c26c3f7c62672b1e3edafbf2d7499518f2c7bc88ed188fd27d4bd422a3d0c6bad3036cdcef9620d2d6c0f7f28d59d675705a00a8503340d768d52ba2ed1f96ce52eaad9634d5fcff687d876b034f49514e9718663565a33adb2289ad9c97507948e845ca080f06378a92dcb128379a05cf",
+    "qualification": "canonical_only (controls open)",
+    "solve_time_s": 3.97
+  }
+]

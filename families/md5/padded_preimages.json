@@ -1,0 +1,74 @@
+[
+ {
+  "steps": 29,
+  "target_hex": "0c8337a797343a5fa4766fb34dc89c81",
+  "note": "challenge value given to me by a friend (how it was generated is unknown to me)",
+  "message_hex": "50512cb533039e0edf8b731daf30d6e8536edcf86e3b045e13c9ec5820329956797f52f491ed940ac54d7bf1cad5f420e1267b54d681d8dc9fb04fd317770d2bc84e7df1d100f7c432c61bcda1644492b569ea32beab4e776dc766261444d7be18707daa8e3ae743c5eede1d55814702f7a11a5795fd1b"
+ },
+ {
+  "steps": 30,
+  "target_hex": "0c8337a797343a5fa4766fb34dc89c81",
+  "note": "challenge value given to me by a friend (how it was generated is unknown to me)",
+  "message_hex": "096ffaa1a195d2fe9241c726e5e0c593a3e015e1335cb3e985aa9c7a3e53b13c287bd6eeb9867d02d57b0ad193b69e0a706cca9e662d9d4678cd139afb0847bb48a5c65509c255c0b63411af25ce5462eb3363074631f0dd5d86f38a2349f4a0557137199ebae3be3e8efaad1e51d0c1715770b116ee11"
+ },
+ {
+  "steps": 31,
+  "target_hex": "0c8337a797343a5fa4766fb34dc89c81",
+  "note": "challenge value given to me by a friend (how it was generated is unknown to me)",
+  "message_hex": "acd00c5d0cda949fd0c41514370123578bd2950cb6869c36a38364a1487fd673088cd67837981085119d30dfdee9c1c8416a437d14925ee91af29c60d68021dd563849167612cfb69b784d401431425e8b96a297259f7e1e1c98688198bbdaa5af39a904e82d6c4067295555bbb32796a530b6cb4aa5d2"
+ },
+ {
+  "steps": 31,
+  "target_hex": "46bae47483db3bff0a58d6e8e9d46077",
+  "note": "2-block (119-byte) padded MD5, design J (n31-padded-replication-1), target = SHA-256('n31-padded-replication-1')[:16], solved on CPU (30 s on 16 threads for block 2)",
+  "message_hex": "4513934f19fff1cc6c8dd107833d8c36c4c7fd17fd0c391e878f94f170639ebf0dfb8c30be38c14c8b4ea19787f549d650207050e3caf515082eaa86f044e006563849160032f8802680f1991a31423e595f8f9249e17e120bd7ee395aa9d3276b265d1b4a5801c4dd67cff8a536fb4aabd1af33f20778"
+ },
+ {
+  "steps": 31,
+  "target_hex": "c03439d433df1a1d60571a31dcff1397",
+  "note": "2-block (119-byte) padded MD5, design J (n31-padded-replication-2), target = SHA-256('n31-padded-replication-2')[:16], solved on CPU (349 s on 8 threads for block 2)",
+  "message_hex": "c5c088a685175d2de7749d832f8499c71b6c2d09060ee50589f5882b5aa0a1b19929a4b681250e3728f5244c0bb52b96edf2d78ce89da9a713aa7a67a37270be5638491665d2cf47559b085612314240800c27d6a0265f7f9b034fea385faaf82413ad07c5cf927bca4b3c4f8fa3e84d0ebde6d5676dcd"
+ },
+ {
+  "steps": 31,
+  "target_hex": "6069b6c1debf5db84a109a56195b8305",
+  "note": "2-block (119-byte) padded MD5, design J (n31-padded-replication-3), target = SHA-256('n31-padded-replication-3')[:16], solved on CPU (1139 s on 8 threads for block 2)",
+  "message_hex": "331f03bba4c81196b561d27a3885495305f17cb4d3df6c7da3d47dabec6f7f5cd1e448336296b21a41578a78d82a24c8b47e6a7532922105efb8644c3bb0a850563849166732997f399da41b1431c23e63148cad9b5f68283a1a7c85acceb532fcf8cb8742d8db6164da8e17376de6bea22698e9f391df"
+ },
+ {
+  "steps": 31,
+  "target_hex": "6ad8e955c9372e043275e92515301085",
+  "note": "2-block (119-byte) padded MD5, design J (n31-padded-replication-4), target = SHA-256('n31-padded-replication-4')[:16], solved on CPU (461 s on 8 threads for block 2)",
+  "message_hex": "4513934f19fff1ccc78bbde487e5c437c4c7fd17fd0c391e878f94f1f7210dcedb657ac37e73972ec2d80c5108f96b7f9ab23319227da8aaea5c78759cf808d85638491606af4d1199d0adbc1b31423e6843d78e35d4a92c6806512d0f62c6c1cfd4a40ee579f6c429138806ee8b0c99ac2427aa3b30c8"
+ },
+ {
+  "steps": 31,
+  "target_hex": "8044ae1e3cda472a6378c52f32e0aa0d",
+  "note": "2-block (119-byte) padded MD5, design J (n31-padded-replication-5), target = SHA-256('n31-padded-replication-5')[:16], solved on CPU (1425 s on 8 threads for block 2)",
+  "message_hex": "07cc05b6635dc9c34cd8ae983c8adacc441dfe63f54283be57278264eb9303c1ed82689a166cca83a66b067f6611596cda6e21647024456310df593c1dbf06235638491661d15bd87b02dcce1631424e8d90538664b7721e16635195bb8a0c18ffff6714bee0b757122ec0af55bcc87141213da2317e06"
+ },
+ {
+  "steps": 29,
+  "target_hex": "bb6b027bf7b400d0510d4b416037eb6d",
+  "note": "1-block (55-byte) padded MD5, uniform random target (e1_n29), automated planner/sweep on CPU (47.7 s)",
+  "message_hex": "c31f84a50e26fde5912eff4fc1bc44e70a05716ff8fe044e90b9c2106cf563efc6dae9c9de98bebca49e8d140f9cee4692ccbe4cdcd53b"
+ },
+ {
+  "steps": 29,
+  "target_hex": "6e4fb59d6b37f6ea2b1dead858da2997",
+  "note": "1-block (55-byte) padded MD5, uniform random target (e1_n29), automated planner/sweep on CPU (53.4 s)",
+  "message_hex": "f5f103f9ca68153e38e1997a97a35b27bde12c19b8c880537a15b025a80abaa71e3d59701ed586cbc015d490d38e737dd23c41559632fd"
+ },
+ {
+  "steps": 29,
+  "target_hex": "df5b89da4910bf472c56ccf3b04cfb5c",
+  "note": "1-block (55-byte) padded MD5, uniform random target (e1_n29), automated planner/sweep on CPU (48.5 s)",
+  "message_hex": "fcce5fae02a202505b477c623d206d79bc7792cd20870304e6e5ab79bac97d67860db760ffb9b17b3e906381df33ccb53ba0a581f44410"
+ },
+ {
+  "steps": 30,
+  "target_hex": "1df98cbdccd0d4cf51bc2e0938ad9374",
+  "note": "1-block (55-byte) padded MD5, uniform random target (e1_n30), automated planner/sweep on CPU (522.5 s)",
+  "message_hex": "1c403611a899b78246b6d482c99a441917da557b174f48835e4c108a0dc5ddf748ad2ef6ff84eb75a01345cb2b52028bfb1eb7d00fc42b"
+ }
+]

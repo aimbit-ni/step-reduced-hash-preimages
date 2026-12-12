@@ -1,0 +1,82 @@
+[
+  {
+    "hash": "haval-128-4",
+    "steps": 41,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "88b38516f2d5514cb7d3a04e3604e504",
+    "message_hex": "6498c98cfacd79147c83ca5b5af0628fcae78aa045a694443b949b40b33801eed57150edfc12de2df2a2ae103208cc7ae83b3b460123760f6d603ddf5805b7c226032f2d12402e1fe1e25c4df65536d1391cc82a5344e356dceb0c0fd4d52cb0e14a60941ddeac0d383921a107927e2a461a35cec1",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 10.73,
+    "dynamic_goal_times_s": [
+      10.726530167,
+      0.304828208,
+      0.395954375,
+      0.354154208
+    ]
+  },
+  {
+    "hash": "haval-128-4",
+    "steps": 42,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "12dd1ebaccad0a8f7369e486e274500f",
+    "message_hex": "f9873f98d1f3e6b46a6fd5e91a5399644d9233523ccdc46f13e68d0add11f13453f0b7829cfee2cc5094bb47073868f227521aec833b1d86557065c1d99bfcb03a5368f41da7c6c4db47454fc46613660a8a09d172a36938abd1af5864edb6b80007cf1f56839724d6fa1fe225257f223efcd6aac0",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 7.59,
+    "dynamic_goal_times_s": [
+      7.589286833,
+      8.415620875,
+      8.681203583,
+      30.078117291
+    ]
+  },
+  {
+    "hash": "haval-128-4",
+    "steps": 43,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "ba593e4bd6ac4b269fad4a50509424c4",
+    "message_hex": "6b684189521fad7fe3ff0023b1a2a7b84d1db59068fd3f07216e9bf51b218877c40d50f809c72bafb42114b534b8bc002463f6d549c2f4e39b9ebacc9f83313e5ab81941a9f9a9127d1aa9fb194fc83717ba740e6361dcf62e564984821847ba4c0d47afd1f235e2af284167439d8c89185fb838e7",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 15.18,
+    "dynamic_goal_times_s": [
+      15.183597042,
+      0.29223625,
+      0.416840209,
+      0.61244925
+    ]
+  },
+  {
+    "hash": "haval-128-4",
+    "steps": 44,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "43b66ef40cba252c63ad20741a1a698f",
+    "message_hex": "ccb9b458ba2f3619d6df643ca81ebfc2c567d747a2cc5eb2cb70000a3dfd9a475e9a5fef30f6e9fef41041b5e2d910d0d771b32bbd20e6d2d735cd0c1f58fb9b92251b2e6d505a004286cbf9a26385f58f9e8d3463529ee28d124bfe1abf566c2c25732782b7a1666a86f756de2734a2ff8dbac0f4",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 0.75,
+    "dynamic_goal_times_s": [
+      0.749504291,
+      0.476739,
+      0.736285667,
+      0.772170125
+    ]
+  },
+  {
+    "hash": "haval-128-4",
+    "steps": 45,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "a2ee32fbf205bca23447301abfd8b27d",
+    "message_hex": "eab788c2cc6c4de2dbe84a9fdd5630ef72588fe3ef3c32e953e654d6c90d23e70cfa33e76c1c82472c22d8af1106db746f0bcad836ff1612447c0276422fa9340140ffa91a67f59da55f21dff793e8ab3c6b2d665c7e08265d14b621478dec5d48e148aaa4b555b305756d71fc6a43579af3ae62d5",
+    "qualification": "4/4 dynamic",
+    "solve_time_s": 5.44,
+    "dynamic_goal_times_s": [
+      5.43819775,
+      5.977047334,
+      6.988644708,
+      18.58550325
+    ]
+  }
+]

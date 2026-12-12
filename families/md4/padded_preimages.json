@@ -1,0 +1,9 @@
+[
+  {
+    "steps": 35,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "1b3369935496ee904dec4eed88dbd35b",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, rolling register convention with feed-forward), deterministic target 0",
+    "message_hex": "d0c6494967867da567867da567867da567867da567867da567867da5cb11d7ab67867da567867da567867da5f71840b50e1daf031730cc65cd61737cd163fe5ddb8e61ed01000000000000005586c9f20100000001000000000000009a9694bb0100000001000000d90a215893ad5ae8010000006d9dce"
+  }
+]
