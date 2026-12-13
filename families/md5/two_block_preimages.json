@@ -1,0 +1,17 @@
+[
+  {
+    "hash": "md5",
+    "steps": 32,
+    "mode": "two_block_unpadded_compress",
+    "blocks": 2,
+    "message_bytes": 128,
+    "target_hex": "d7a8682c9b1f09428e8d45c525f7f8bf",
+    "target_source": "SHA-256('md5-n32-2blk-test-0')[:16]",
+    "m1_hex": "a3b591c2a1c45ef1cec14356a0dcc2bef3508b91fb3f6eccee0d5fc2cf7a59f827c91764fcc0c2ee2ea0d10191c4c2520cfe657406b77e1b000000009bfb893f",
+    "cv1_hex": "897d4857caf656520451ec58d7cbd8ea",
+    "m2_hex": "3a203582a0dae109bb30f02d7bf22a0b3a042c182d34513a9be215c3be2e6308eb251581027574c9cb8b8c934566e590af9c2d104ff1241f9bf2246bea564752",
+    "solve_time_s": 7689.87,
+    "hardware": "Apple M1 Max CPU (3 threads, NEON)",
+    "method": "D1 + Q28=Q29 (2-block unpadded)"
+  }
+]

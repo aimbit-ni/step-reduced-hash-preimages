@@ -115,6 +115,15 @@ def md5_padded(msg: bytes, steps: int) -> bytes:
     return struct.pack("<4I", *cv)
 
 
+def md5_compress_chain(data: bytes, steps: int) -> bytes:
+    if len(data) == 0 or len(data) % 64 != 0:
+        raise ValueError(f"MD5 unpadded chain length must be a positive multiple of 64, got {len(data)}")
+    cv = MD5_IV
+    for off in range(0, len(data), 64):
+        cv = struct.unpack("<4I", md5_compress(data[off : off + 64], steps, cv))
+    return struct.pack("<4I", *cv)
+
+
 # ---------------------------------------------------------------------------
 # MD4 (48 steps)
 # ---------------------------------------------------------------------------
@@ -664,6 +673,20 @@ def verify_family(root: Path, family: str) -> tuple[int, int]:
                     lambda b, s: md5_compress(b, s), bytes.fromhex(e["block_hex"]), e["steps"], 64, e["target_hex"]
                 )
                 ok += int(passed)
+        two_blk_path = fdir / "two_block_preimages.json"
+        if two_blk_path.exists():
+            for e in json.loads(two_blk_path.read_text()):
+                total += 1
+                m1 = bytes.fromhex(e["m1_hex"])
+                m2 = bytes.fromhex(e["m2_hex"])
+                if len(m1) != 64 or len(m2) != 64:
+                    continue
+                cv1_ok = md5_compress(m1, e["steps"], MD5_IV).hex() == e["cv1_hex"]
+                passed, _ = _check_neg_controls(
+                    md5_compress_chain, m1 + m2, e["steps"], 64, e["target_hex"]
+                )
+                m2_flip_ok = md5_compress_chain(m1 + flip_bit0(m2), e["steps"]).hex() != e["target_hex"]
+                ok += int(cv1_ok and passed and m2_flip_ok)
 
     elif family == "md4":
         entries = json.loads((fdir / "preimages.json").read_text())

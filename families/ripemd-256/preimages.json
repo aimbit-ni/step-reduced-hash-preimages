@@ -46,5 +46,113 @@
       2.779977708,
       2.083667292
     ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "2cb0ffbdfa5f326df993ded091de381117abe192091944a232be3b417caa4cb4",
+    "message_hex": "83b980b0a39a89a0f42ebd5b0925b1a5b309d51282b980b058de60e9408bdd92971828551a745dafcef483d657314bc700000000743e88a3a2fce5376c377e4bde335d23198749cad6d2929798e2130a5465a2e5ff676300d69a0a3a8245c4be74262f104897648e4b80dd00ba5e35e800000000b513a7",
+    "qualification": "4/4 dynamic",
+    "role": "canonical",
+    "solve_time_s": 43.77,
+    "dynamic_goal_times_s": [
+      7.005426542,
+      0.294051291,
+      0.283940084,
+      0.367687
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "297bc638df478cbddf5887b4727d9a53273c63b06f9f22fcabcd833c8e3add95",
+    "message_hex": "83b980b0b8342b2efdf6f78962844f751d7fbc2f82b980b02ab6da6702a63b247fbfac371a745daf3fb1e4a06a7514dc00000000167a4c2fa2fce537ecc45e42297671ac68e7a746d6d29297134d579ad5e9ae74b8db2233d73b4e5dfd335cc332d249fb034ae98f853f9a93ba5e35e8000000007032f5",
+    "qualification": "4/4 dynamic",
+    "role": "dynamic_control_1",
+    "solve_time_s": 0.29,
+    "dynamic_goal_times_s": [
+      7.005426542,
+      0.294051291,
+      0.283940084,
+      0.367687
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "45a3a5772bc886e62856a3650ff96556b60748b45057f62299c54233b49df62c",
+    "message_hex": "83b980b062f31d990bbfdf3408ee5ccc06d0d4c382b980b02715ef7fc59f6588ceae003f1a745dafe362dec4d66589c0000000003a8261cea2fce53746e1f6f21e5648a7b6e6d93fd6d29297fafa6c50eeb467a11bef792d7def59b81b3cbdcc834955605135a524ec71cad4ba5e35e80000000077fc95",
+    "qualification": "4/4 dynamic",
+    "role": "dynamic_control_2",
+    "solve_time_s": 0.28,
+    "dynamic_goal_times_s": [
+      7.005426542,
+      0.294051291,
+      0.283940084,
+      0.367687
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "ca65cbc97d111015465cd730200948c00b620359d2dcd0ae8c7cc73d3cd880e9",
+    "message_hex": "83b980b011f3971898653bd69160e0fc2b5ab49d82b980b0256aed0751106903979588c91a745daf894477a691cd044e00000000fd6e74c5a2fce537b801edff2a767d6de0846e10d6d292973e87f389c2064ce7f312008a7205f5891c8518824c8a1c54ff2e6440028465d6ba5e35e8000000003164b2",
+    "qualification": "4/4 dynamic",
+    "role": "dynamic_control_3",
+    "solve_time_s": 0.37,
+    "dynamic_goal_times_s": [
+      7.005426542,
+      0.294051291,
+      0.283940084,
+      0.367687
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "90d8068db41f87f5ddee6061b7f028f0df350cb2aba665fb10c76e2f00d9f306",
+    "message_hex": "c49602638c1ec05d1a745dafc1a01a93f2f4de1d82b980b03c22a1332aa6b1256ad6f33a1a745dafad1f1243e93844f1000000003f3d2f1ea3fce53792a97f28170fc58e89d8de9ba32814f9d162d06c1c745dafa11456f94e2785179361a5c9c24a16a4aa12261664c56d641a745daf0000000097540c",
+    "qualification": "4/4 blind search",
+    "role": "blind_search_target_0"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "c7428032bcbe57075519bee7101a5017c9360cbcb494ee837d9192e5ac396f74",
+    "message_hex": "9b91af66982371831a745daf5e78ece682005f4d82b980b0df010f702aa6b125262b5fa41a745daf88d6e31e764a0e27000000000d6b97eea3fce5374a1e740c5867c9ee61cb92d1a32814f9b612749f1c745daf4ae6ce3965755a3526978113ea5cb3ad5910a6a1084e00c31a745daf00000000278356",
+    "qualification": "4/4 blind search",
+    "role": "blind_search_target_1"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "16f3c8b0de76ad8546c6857b7b2620d2d9a6de07203e7ec18d76577449ce5bdb",
+    "message_hex": "aa26a1ff1a5c30c81a745daf9678cdd725f1f11c82b980b087c991532aa6b1257a4e58151a745dafe233d22c0475f364000000002e84dedea3fce5378fbba46162cdef621e596868a32814f9a85f58aa1c745daf0ae43472f61959f316b2bc84cc8a0b9c1c116eed5be5b53e1a745daf00000000ae193e",
+    "qualification": "4/4 blind search",
+    "role": "blind_search_target_2"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "51e6e9d47270743ff52dd17ac0e650dc39c235d6b9cbb628b7cc039ee135d824",
+    "message_hex": "0f914b7354783a181a745dafd2eeb22336147e9282b980b0d7d752fe2aa6b125e16a4e171a745daf8f9507d7b1e4bb2f0000000025b0c487a3fce537c937f14e80c97d9a75831f03a32814f99873cd7e1c745daf8880dfe116faa032ec5b105bfee33f83b50d0ec5ea1597b11a745daf00000000bafeaa",
+    "qualification": "4/4 blind search",
+    "role": "blind_search_target_3"
   }
 ]

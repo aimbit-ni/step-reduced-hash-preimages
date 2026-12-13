@@ -11,8 +11,9 @@ benchmark claim.
    - Every compression call is truncated to its first `N` steps.
    - Output is encoded in the hash's native byte order (`little-endian` for MD5, MD4, RIPEMD-160/256,
      HAVAL-128/4, HAVAL-256/4; `big-endian` for SHA1v).
-2. **Compression Function (`*-compress`):**
-   - One raw block with all input bits free (64 bytes for MD5/MD4, 16 bytes for MD2), standard IV.
+2. **Compression Function (`*-compress` & `two_block_unpadded_compress`):**
+   - **Single-block (`*-compress`):** One raw block with all input bits free (64 bytes for MD5/MD4, 16 bytes for MD2), standard IV.
+   - **Multi-block unpadded (`two_block_unpadded_compress`):** Two raw 64-byte blocks `M1 || M2` (128 bytes total, no Merkle–Damgård padding) chained directly via `CV1 = compress_N(M1, IV)` and `target = compress_N(M2, CV1)`. Strictly distinguished in JSON schemas and leaderboards from single-block 64-byte compression and padded `padded_full_hash`.
    - **MD5 (`md5-compress`):** standard IV, rolling register state, feed-forward included.
    - **MD4 (`md4-compress`):** standard IV, physical RFC 1320 slots `(A, D, C, B)`, no feed-forward
      (`rolling_with_feedforward` is supported separately in the standalone MD4 solver).
