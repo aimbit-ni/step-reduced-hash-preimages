@@ -154,5 +154,73 @@
     "message_hex": "0f914b7354783a181a745dafd2eeb22336147e9282b980b0d7d752fe2aa6b125e16a4e171a745daf8f9507d7b1e4bb2f0000000025b0c487a3fce537c937f14e80c97d9a75831f03a32814f99873cd7e1c745daf8880dfe116faa032ec5b105bfee33f83b50d0ec5ea1597b11a745daf00000000bafeaa",
     "qualification": "4/4 blind search",
     "role": "blind_search_target_3"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 13,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "17d4e12327664a0975c27a36cb2de8cf72a8edc3dc283fa88f6465bd2e7483d4",
+    "message_hex": "81b960b09da16bf41d745faf8c0db3251a745daf81b980b022f4996a2ca6b12571af0ebb1d745daf5c582fd96703959c6ead77617e7db6e7b32e3aae50d9491166b569192c275c00ce32514524298ffbebca34bb0b8d3352e4b25e0be775543049a58729854dbc3e4034da631a745daf22bc6100b3e850",
+    "qualification": "4/4 dynamic",
+    "role": "canonical",
+    "solve_time_s": 100.83,
+    "dynamic_goal_times_s": [
+      100.832569584,
+      4.878740959,
+      4.746406333,
+      4.747717042
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 13,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "f7f7092be4aba0fc15ad28324c74b3e56b7f5e3b8b9f64f97be033b76bf002e3",
+    "message_hex": "3c11d7400daae33a37792da37468ea075e42acd82a63f0f55e42acd8e5fd07b677e9806fd6cbb33f2cd31affe48de4853911c4035d7c69b73249f4502a7d7c8e5f10c06133171af87cf1e0e733b34480a8fe89a2e9410f3d1e9f925bd6044c5a6303de19612e94309c1b1fa04d18708d206f3c28584b48",
+    "qualification": "4/4 dynamic",
+    "role": "dynamic_control_1",
+    "solve_time_s": 4.88,
+    "dynamic_goal_times_s": [
+      100.832569584,
+      4.878740959,
+      4.746406333,
+      4.747717042
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 13,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "5f26990a7a74ba26a80beea0c6065b130c9b71b605098f25a32a3ae51d3975c2",
+    "message_hex": "31624f560103536002eb46330ed8efde0d054148d9eada000d054148da4e80cba361e2c9cb1c2c55a0a0cc6c280546ce18b311090a0540c80ed0f1d70c8311e6829f0fcf459de9111cc9d561efa54912068b286f611f63e0d13c8829e583f54eaea31c6aaae80245e5b0862b6e0b534199779e408faacf",
+    "qualification": "4/4 dynamic",
+    "role": "dynamic_control_2",
+    "solve_time_s": 4.75,
+    "dynamic_goal_times_s": [
+      100.832569584,
+      4.878740959,
+      4.746406333,
+      4.747717042
+    ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 13,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "619142229c4a1a4ff48fb1cbf70044b6de1d2de32fb5d88bf1d0cc09b592fb11",
+    "message_hex": "d168e03f21e20b21d83b67b3419e2201c53926a3d259f160c53926a37a5511b5cb86790e6b23bd3e540883308e866bb17b93825ca234e6002b0c7e8f46450a5756741f185c552eced4fc85639ec0e192a6e5e26a4030383857135ac970b2ef19f10dc19b7341fd50d39b8afa9a6ecd870212a50c810b79",
+    "qualification": "4/4 dynamic",
+    "role": "dynamic_control_3",
+    "solve_time_s": 4.75,
+    "dynamic_goal_times_s": [
+      100.832569584,
+      4.878740959,
+      4.746406333,
+      4.747717042
+    ]
   }
 ]
