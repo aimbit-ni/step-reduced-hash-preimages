@@ -1,0 +1,14 @@
+[genome]
+version = 1
+algo = "md4"
+steps = 32
+variant = "compress"
+param = "Q"
+
+[[block]]
+bindings = "Q12=Q28 Q13=Q28 Q14=Q28 Q16=Q28 Q17=Q28 Q18=Q28 Q20=Q28 Q21=Q28 Q22=Q28 Q24=Q28 Q25=Q28 Q26=Q28"
+partial = []
+soft = []
+treatment = "qcomp"
+
+[runtime]

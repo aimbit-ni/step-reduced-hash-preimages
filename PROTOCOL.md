@@ -43,6 +43,7 @@ benchmark claim.
    - Exploratory `4/4` dynamic runs establish constructive feasibility on unseen targets, **not**
      a 100% success-rate claim.
    - Full benchmark claims require `>= 100` (or `>= 20–30` for multi-second/minute targets)
-     pre-committed uniform random targets drawn deterministically before running the frozen solver,
+     pre-committed uniform random targets drawn deterministically before running the frozen solver
+     (e.g., via [`scripts/generate_targets.py`](scripts/generate_targets.py): `SHA-256(f"{prefix}-{i}")[:bytes]`),
      reporting **all runs** (solve rate, timeouts, min, median, mean, max/tail), exact CPU/GPU model,
      thread count, and precomputation time.

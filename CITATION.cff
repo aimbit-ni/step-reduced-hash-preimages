@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these verified preimages, solvers, or verification suites, please cite this repository."
+title: "Practical Preimages for Step-Reduced Cryptographic Hash Functions"
+type: software
+authors:
+  - family-names: Ioannidis
+    given-names: Nikolaos
+year: 2026
+license: MIT
+repository-code: "https://github.com/aimbit-ni/step-reduced-hash-preimages"
+keywords:
+  - cryptanalysis
+  - preimage attack
+  - step-reduced hash functions
+  - MD5
+  - MD4
+  - MD2
+  - HAVAL
+  - RIPEMD

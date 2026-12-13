@@ -1,0 +1,47 @@
+"""Unified zero-dependency verifier package for all 8 step-reduced hash families."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from . import haval, md2, md4, md5, ripemd, sha1v
+
+FAMILIES = (
+    "md5",
+    "md4",
+    "md2",
+    "haval-256-4",
+    "haval-128-4",
+    "ripemd-256",
+    "ripemd-160",
+    "sha1v",
+)
+
+_VERIFIERS = {
+    "md5": md5.verify_md5,
+    "md4": md4.verify_md4,
+    "md2": md2.verify_md2,
+    "haval-256-4": haval.verify_haval2564,
+    "haval-128-4": haval.verify_haval1284,
+    "ripemd-256": ripemd.verify_ripemd256,
+    "ripemd-160": ripemd.verify_ripemd160,
+    "sha1v": sha1v.verify_sha1v,
+}
+
+
+def self_test() -> None:
+    md5.self_test()
+    md4.self_test()
+    md2.self_test()
+    ripemd.self_test()
+    haval.self_test()
+    print(
+        "self-test ok: RFC 1321 (MD5 + Zaikin N29), RFC 1320 (MD4), RFC 1319 (MD2), "
+        "RIPEMD-256/160, HAVAL-256/128"
+    )
+
+
+def verify_family(root: Path, family: str) -> tuple[int, int]:
+    fdir = root / "families" / family
+    ok, total = _VERIFIERS[family](fdir)
+    print(f"[{family:12s}] {ok:3d}/{total:3d} PASS (neg controls N+-1, 1-bit flip verified)")
+    return ok, total

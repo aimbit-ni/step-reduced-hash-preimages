@@ -1,11 +1,23 @@
 # Practical Preimages for Step-Reduced Cryptographic Hash Functions
 
-Unified local archive and single-command zero-dependency verifier for practical step-reduced
-preimages across **8 cryptographic hash families** (**195 verified preimages**).
+Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier
+for practical step-reduced preimages across **8 cryptographic hash families** (**195 verified preimages**).
+
+## Quickstart
 
 ```bash
-python3 verify.py                # verifies full-round vectors + all 195 preimages (all 8 families)
-python3 verify.py --family md5   # verify a single family
+make verify          # runs self-tests + verifies all 195 preimages across all 8 families
+make selftest        # runs full-round official test vectors only
+make test-solvers    # compiles & self-tests MD4 (N32-39), MD5 N33-T, MD5 N32 2-blk, and MD5 z31
+make clean           # removes build artifacts and __pycache__
+```
+
+Or invoke the Python CLI directly:
+
+```bash
+python3 -B verify.py                # verifies full-round vectors + all 195 preimages
+python3 -B verify.py --family md5   # verify a single family
+python3 -B scripts/generate_targets.py --prefix bench --count 20 --bytes 16
 ```
 
 All entries are checked against full-round reference test vectors (`RFC 1319`, `RFC 1320`,
@@ -32,25 +44,24 @@ All entries are checked against full-round reference test vectors (`RFC 1319`, `
 
 ---
 
-## Standalone Solver Repositories
-
-For standalone per-record C11/CUDA/Python solvers, algebraic proofs (`METHOD.md`), and benchmark logs:
-
-- **MD5:** `aimbit-ni/md5-step-reduced-preimages`
-- **MD4:** `aimbit-ni/md4-step-reduced-preimages`
-- **MD2:** `aimbit-ni/md2-preimages`
-- **Algebraic Compiler (`qcomp`):** `aimbit-ni/qcomp`
-
----
-
 ## Directory Layout
 
-- [`verify.py`](verify.py) — zero-dependency verifier for all 8 hash families and negative controls
-- [`PROTOCOL.md`](PROTOCOL.md) — exact compression/padding definitions and 100-target benchmark standards
-- [`families/`](families/) — verified preimage JSON files per hash family (`md5/`, `md4/`, `md2/`, `haval-256-4/`, `haval-128-4/`, `ripemd-256/`, `ripemd-160/`, `sha1v/`)
+- [`verify.py`](verify.py) — slim zero-dependency CLI entrypoint (`--family`, `--selftest`)
+- [`verifiers/`](verifiers/) — modular Python 3 stdlib verifier package (`common.py`, `md5.py`, `md4.py`, `md2.py`, `ripemd.py`, `haval.py`, `sha1v.py`)
+- [`scripts/generate_targets.py`](scripts/generate_targets.py) — deterministic `SHA-256(f"{prefix}-{i}")[:bytes]` benchmark target generator
+- [`PROTOCOL.md`](PROTOCOL.md) — exact compression/padding definitions and statistical benchmark standards
+- [`Makefile`](Makefile) — `verify`, `selftest`, `test-solvers`, and `clean` targets
+- [`CITATION.cff`](CITATION.cff) — standardized repository citation metadata
+- [`families/`](families/) — per-family preimages, documentation (`README.md`, `METHOD.md`, `BENCHMARKS.md`), and standalone solvers:
+  - [`families/md5/`](families/md5/) — `solve.py`, `solver/` (`z29.c`–`z31.c`, `n33t/`, `n32_2blk/`, `gpu/`), `preimages.json`, `two_block_preimages.json`, `padded_preimages.json`, `replication/`
+  - [`families/md4/`](families/md4/) — `solve.py`, `solver/` (`md4_solve` C11/NEON N32–N39), `genomes/`, `preimages.json`, `padded_preimages.json`
+  - [`families/md2/`](families/md2/) — `code/` (byte-grid model, C generator, counting-model scripts), `preimages.json`
+  - [`families/haval-256-4/`](families/haval-256-4/), [`families/haval-128-4/`](families/haval-128-4/), [`families/ripemd-256/`](families/ripemd-256/), [`families/ripemd-160/`](families/ripemd-160/), [`families/sha1v/`](families/sha1v/) — per-family specifications, benchmarks, and `preimages.json`
 - [`LICENSE`](LICENSE) — MIT License
 
 ## Citation
+
+See [`CITATION.cff`](CITATION.cff) or:
 
 ```bibtex
 @misc{ioannidis2026hashpreimages,

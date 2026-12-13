@@ -1,0 +1,29 @@
+PYTHON ?= python3
+CC ?= cc
+
+.PHONY: all verify selftest test-solvers clean
+
+all: verify
+
+verify:
+	$(PYTHON) -B verify.py
+
+selftest:
+	$(PYTHON) -B verify.py --selftest
+
+test-solvers:
+	$(MAKE) -C families/md4/solver test
+	$(MAKE) -C families/md5/solver/n33t test
+	$(MAKE) -C families/md5/solver/n32_2blk
+	./families/md5/solver/n32_2blk/n32_2blk --threads 3 selftest
+	$(CC) -O3 -Wall -Wextra -o families/md5/solver/z31 families/md5/solver/z31.c
+	$(PYTHON) -B families/md5/solve.py --steps 31 --seed 1 --limit 15
+
+clean:
+	$(MAKE) -C families/md4/solver clean
+	$(MAKE) -C families/md5/solver/n33t clean
+	$(MAKE) -C families/md5/solver/n32_2blk clean
+	rm -f families/md5/solver/z29 families/md5/solver/z30 families/md5/solver/z31
+	rm -f families/md5/solver/n33t/emit_c families/md5/solver/n33t/n33t_laeufer
+	find . -type d -name '__pycache__' -exec rm -rf {} +
+	find . -type f \( -name '*.pyc' -o -name '*.o' \) -delete
