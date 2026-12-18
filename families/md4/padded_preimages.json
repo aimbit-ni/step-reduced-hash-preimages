@@ -5,5 +5,19 @@
     "target_hex": "1b3369935496ee904dec4eed88dbd35b",
     "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, rolling register convention with feed-forward), deterministic target 0",
     "message_hex": "d0c6494967867da567867da567867da567867da567867da567867da5cb11d7ab67867da567867da567867da5f71840b50e1daf031730cc65cd61737cd163fe5ddb8e61ed01000000000000005586c9f20100000001000000000000009a9694bb0100000001000000d90a215893ad5ae8010000006d9dce"
+  },
+  {
+    "steps": 40,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "fa3784d9826a66a26675838b630fa423",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 40 steps = 83.33%), G40W + Q10=0, Q14=0x001db800 (md4_n40.c NEON, 8T: 35.645 s, random SHA-256 target md4-padded-n40-0)",
+    "message_hex": "254bcfc90b2dce006f3ec4f6d6e5530f6c8f1db27b51eb795a7c48a82644d19d5e23721fa2ec975f179f9acb123a76842f694adfc44c9e6602a109e7bb5db9290e612a7bdf89e9182bbb1c744f39ef6fa79cf73788f7ba0a0100000001000000000000003c90eed5010000000100000000000000d37708"
+  },
+  {
+    "steps": 40,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "e8b031427b7a4a86dc504146c1a08360",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 40 steps = 83.33%), G40W + Q10=0, Q14=0x001db800 (md4_n40.c NEON, 6T: 82.314 s, random SHA-256 target md4-padded-n40-1)",
+    "message_hex": "ecc148fb8b8712db777d429f782002486903e39a7b8aa473eeb9f26daefec8d294c61c759ba39bc8cdd5c7567e23ed560701094ed141277c397a79106e2779f21b5ae54b2e9c1e661740d49127a2300d13519806c4fafadf01000000010000000000000048efbfb901000000010000000000000093ce73"
   }
 ]

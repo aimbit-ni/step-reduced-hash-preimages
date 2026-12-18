@@ -1,8 +1,8 @@
-# Benchmarks: Portable C11 Step-Reduced MD4 Solvers (N32–N39)
+# Benchmarks: Portable C11 Step-Reduced MD4 Solvers (N32–N40)
 
 Standalone C11 (`-O3 -Wall -Wextra -Wpedantic -std=c11 -pthread`, ARM64 NEON
-acceleration for `N = 36..39`) solvers for `physical_no_feedforward` and
-`rolling_with_feedforward` MD4 compression targets with standard IV.
+acceleration for `N = 36..40`) solvers for `physical_no_feedforward`,
+`rolling_with_feedforward`, and 119-byte 2-block `padded_full_hash` MD4 targets with standard IV.
 
 ## Algebraic Structure (`N = 32, 33, 35`)
 
@@ -88,3 +88,35 @@ First 5 targets re-measured single-threaded (`1T`) on the same host:
 | **39** | `b72233e2e8acad8cfef6ea69f736b5e0` | `0x55e17c3f` | `0x00000001` | `1,475,116,088` | 7.1951 | 205.02 |
 
 Four additional `rolling_with_feedforward` targets (`N = 36..39`) also solved on 8T in `0.5038 s`–`7.4005 s`.
+
+## `N = 40` Compression & 2-Block Padded Full Hash (`solver/md4_n40.c`, `G40W`)
+
+Uses the 10-binding Round-1 family `G40W` ([`METHOD.md`](METHOD.md)), fixing all 8 even
+message words used in Round-3 steps `32..39` so `Q35..Q28` peel backwards deterministically.
+
+### `N = 40` Compression (`md4-compress`, `physical_no_feedforward`, Apple M1 Max 8T)
+
+Random `SHA-256`-derived 128-bit targets (`md4-phys-n40-0..3`), `2^32.0` work per sweep:
+
+| Target label | Target (`target_hex`) | Threads | Wall time (s) | Status |
+|---|---|---:|---:|---|
+| `md4-phys-n40-0` | `a079c1d444455fe6a260894a219779b4` | 8 | **0.025** | Verified (`preimages.json`) |
+| `md4-phys-n40-1` | `ede0dcecfc67f9bbdf47e61017decbe4` | 8 | **1.699** | Verified (`preimages.json`) |
+| `md4-phys-n40-2` | `fc6f6af9bc87c60cd89a63ee49c12d64` | 8 | **2.984** | Verified (`preimages.json`) |
+| `md4-phys-n40-3` | `7abd2948b1764e4093ee2e60b1995d63` | 8 | **4.740** | Verified (`preimages.json`) |
+
+- **Solved:** **4 / 4 (100%)** (`0.025 s` min, `2.342 s` median, `2.362 s` mean, `4.740 s` max).
+- Under `rolling_with_feedforward` (same register layout at `N = 40`), 9 additional targets
+  (4 blind + 1 canonical + 4 random) also solved on Apple M1 Max 4T in `1.2–15.9 s` (`4.26 s`
+  median on the 4 blind targets).
+
+### `N = 40` Padded Full Hash (`padded_full_hash`, 119 B 2-block, ARM64 NEON)
+
+Adding `Q1_10 = 0`, `Q1_14 = ROTL(951, 11) = 0x001db800` (`W14 = 952`), and `W15 = 0` in
+Block 1 reduces 119-byte 40-step padded MD4 to a 4-lane NEON inner sweep over `Q13` with
+`(W13 >> 24) == 0x80` early filtering (`2^40` work):
+
+| Target label | Target (`target_hex`) | Threads | Wall time (s) | Throughput | Status |
+|---|---|---:|---:|---:|---|
+| `md4-padded-n40-0` | `fa3784d9826a66a26675838b630fa423` | 8 | **35.645** | `6.15 B/s` | Verified (`padded_preimages.json`) |
+| `md4-padded-n40-1` | `e8b031427b7a4a86dc504146c1a08360` | 6 | **82.314** | `5.40 B/s` | Verified (`padded_preimages.json`) |

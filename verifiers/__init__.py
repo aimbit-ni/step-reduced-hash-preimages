@@ -1,9 +1,9 @@
-"""Unified zero-dependency verifier package for all 8 step-reduced hash families."""
+"""Unified zero-dependency verifier package for all 9 step-reduced hash families."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import haval, md2, md4, md5, ripemd, sha1v
+from . import haval, md2, md4, md5, ripemd, sha1, sha1v
 
 FAMILIES = (
     "md5",
@@ -13,6 +13,7 @@ FAMILIES = (
     "haval-128-4",
     "ripemd-256",
     "ripemd-160",
+    "sha1",
     "sha1v",
 )
 
@@ -24,6 +25,7 @@ _VERIFIERS = {
     "haval-128-4": haval.verify_haval1284,
     "ripemd-256": ripemd.verify_ripemd256,
     "ripemd-160": ripemd.verify_ripemd160,
+    "sha1": sha1.verify_sha1,
     "sha1v": sha1v.verify_sha1v,
 }
 
@@ -34,9 +36,10 @@ def self_test() -> None:
     md2.self_test()
     ripemd.self_test()
     haval.self_test()
+    sha1.self_test()
     print(
         "self-test ok: RFC 1321 (MD5 + Zaikin N29), RFC 1320 (MD4), RFC 1319 (MD2), "
-        "RIPEMD-256/160, HAVAL-256/128"
+        "RIPEMD-256/160, HAVAL-256/128, FIPS 180-4 SHA-1"
     )
 
 

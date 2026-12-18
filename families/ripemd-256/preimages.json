@@ -222,5 +222,56 @@
       4.746406333,
       4.747717042
     ]
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "85528104b92dff261068bc640ea55a7ff410d4b0c6cd4cd4feeb446b0d2ba12a",
+    "message_hex": "83b980b0106306661a745daf990aa09df5d8297882b980b00be7c5d8b7763b82d46be9511a745dafd908e47b1fbee47beab4724636a2c420a2fce53794b8b209fff417d50100000000000000b60af16089f31c57c3eb88aa56c79f1b82cde25a2e0d0a005349a6ff9f74e2bdbb9aea293f5e8dcf4cf82f",
+    "qualification": "5/5 random/canonical",
+    "role": "target_0",
+    "solve_time_s": 17.2
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "b6d9a62b86a69bda9ae1d524433eefb45ea3666d4c9328f635fe8b8f5e23119b",
+    "message_hex": "83b980b05b99f69f1a745daf4efe1393429cd03682b980b0f6ec202b307cdf83d9f400241a745dafa41f9f733c1b80a048a41bfb2c87ae4aa2fce537f8f11629ca22edaf010000000000000044392b57f52aaafcf455366da31f015619f8206457f1df0439dbee03c140a13be0f913c0c2bf36331e3881",
+    "qualification": "5/5 random/canonical",
+    "role": "canonical"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "50875c4ca3b0c532624e540c8c5b10ceef377a1509a0e66c7788c3a65b4b040c",
+    "message_hex": "83b980b0359eaa761a745daf18aa7bef43f028f782b980b010e08bb387e2cc6caefa2dc41a745dafae69cd26f3aadc3627ef68b4311b52efa2fce537e7633a7847c4c6f00100000000000000d70f4b080b733a25bcd90635c311e86a5811de770662c3221959aefbe82479f915f9f90b2f0db4924cf82f",
+    "qualification": "5/5 random/canonical",
+    "role": "random_target_0"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "4c1c9e9a0f77ee18fb846a7f10d5902056c54b38ded8a9832436f1a8c70652aa",
+    "message_hex": "83b980b0992ceef51a745daf677630740ccc1ae582b980b00bc7a5450c02284b75a33c561a745daffe7ae47f36fc47bc62dcf233e198ba28a2fce5379f0727f7a1c78bfd0100000000000000a1f4b4a846dffc18224b01942b274a188ed1a00dcd7fc4b2e629ae0372b6c32cd9047e2de48cd69e1e3881",
+    "qualification": "5/5 random/canonical",
+    "role": "random_target_1"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "2d513b2e3315acc65fffe78211f824013c2ffdc1c105301c1d5bc0301ef474a8",
+    "message_hex": "83b980b0dc8f7e8e1a745dafd38c66ef345f2e2f82b980b039c2c085744045d44ad563c51a745daf80aeccc007793123fe7769bfe816469da2fce537fb18c2bc297d1be60100000000000000a36e62856063141b25e2af9a2e0e22c8ff9f79debb64c00e444aa64311d92abcb820b6795c02ee391e3881",
+    "qualification": "5/5 random/canonical",
+    "role": "random_target_2"
   }
 ]

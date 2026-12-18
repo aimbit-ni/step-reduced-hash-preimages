@@ -1,4 +1,4 @@
-# Method: Step-Reduced MD4 Preimages (N17–N39)
+# Method: Step-Reduced MD4 Preimages (N17–N40)
 
 This note documents the exact algebraic formulation, register-group bindings, and solver
 pipelines behind the preimages in [`preimages.json`](preimages.json) and
@@ -44,6 +44,7 @@ state is read:
    - `N = 37` (`37 % 4 == 1`): `(A, B, C, D) = (Q_{36}, Q_{35}, Q_{34}, Q_{33})`
    - `N = 38` (`38 % 4 == 2`): `(A, B, C, D) = (Q_{36}, Q_{35}, Q_{34}, Q_{37})`
    - `N = 39` (`39 % 4 == 3`): `(A, B, C, D) = (Q_{36}, Q_{35}, Q_{38}, Q_{37})`
+   - `N = 40` (`40 % 4 == 0`): `(A, B, C, D) = (Q_{36}, Q_{39}, Q_{38}, Q_{37})`
 
 2. **`rolling_with_feedforward`** (`padded_preimages.json`):
    Every step rotates `(a, d, c, b) <- (d, c, b, Q_i)`, and after `N` steps the chaining value
@@ -116,11 +117,33 @@ linearly from the 4-word target (in either `physical_no_feedforward` or
    `W13, W14, W15` and `Q19, Q23, Q27`) against the closing check
    `Q27 + W15 == ROTR(Q31, 13) - c - K2 (mod 2^32)`.
 
-**Why `N = 40` and padded `N = 36+` remain open:** Step `39` introduces `W14` (used in steps
-`14, 27, 39`), adding an independent 32-bit constraint under `M+4 = c` (`~2^64`).
-Similarly, 1-block padded `N = 36+` fixes 72 padding bits inside `(W13, W14, W15)`, and
-2-block padded `N = 36` adds step `35 (W12)`, coupling `W12` across steps `12, 19, 35` and
-`target[1] = Q35 + CV1[1]`.
+**Boundary of `M+4 = c`:** Step `39` introduces `W14` (used in steps `14, 27, 39`), which
+adds an independent 32-bit constraint under `M+4 = c` (`~2^64`). Advancing to `N = 40`
+therefore switches from Round-2 bindings (`M+4 = c`) to a Round-1 binding family (`G40W`).
+
+### N40 Compression & 2-Block Padded Full Hash: Round-1 Family `G40W` (`solver/md4_n40.c`)
+Binding 10 registers inside Round 1 breaks past the Round-2 `M+4 = c` barrier for both
+64-byte compression and 119-byte padded full-hash MD4 at **40 steps (83.33%)**:
+
+```text
+Q0 = b0 (= IV_B), Q2 = 0, Q3 = ~0, Q4 = ~0, Q6 = 0, Q7 = ~0, Q8 = ~0, Q11 = ~0, Q12 = ~0, Q14 = ~0
+```
+
+1. **Deterministic Round-3 peeling (`Q35..Q28`):** These 10 bindings fix all 8 even message
+   words `{W0, W2, W4, W6, W8, W10, W12, W14}` — the exact 8 words consumed by Round-3
+   steps `32..39` — as well as `{W3, W7}`. Every Round-3 step peels backwards
+   deterministically from `(Q36, Q39, Q38, Q37)` with zero checks.
+2. **64-byte compression (`2^32.0` work):** Picking `Q27` determines `W15` and peels
+   `Q26..Q20` backwards; sweeping `Q15` recovers `Q13 -> Q16..Q19 -> W1, W5, W9, W13 -> Q9, Q5, Q1`
+   and checks only step `1` (`Q1 == ROTL(d0 + (b0 | c0) + W1, 7)`), yielding `0.025–4.740 s`
+   on Apple M1 Max 8T.
+3. **2-block 119-byte padded full hash (`2^40` work):** Replacing `Q14 = ~0` with
+   `Q1_10 = 0` and `Q1_14 = ROTL(951, 11) = 0x001db800` in Block 1 enforces `W14 = 952`
+   identically while keeping `IF(Q10, Q9, ~0) = ~0` (`W11 = 1` independent of `Q9`).
+   Enforcing `W15 = 0` solves `Q27` deterministically, peeling `Q35..Q20` backwards as
+   constants for any random Block 0 `m0`. The 4-lane ARM64 NEON inner loop sweeps `Q13`
+   through 5 steps (`Q15..Q19 -> W13`), early-filters `(W13 >> 24) == 0x80` (`1/256`), and
+   verifies step `1` (`35.645 s` at `6.15B/s` on 8T; `82.314 s` at `5.40B/s` on 6T).
 
 ### N35 Padded Full Hash (119 bytes, 2 blocks)
 Using a two-block Merkle–Damgård strategy (119-byte message so block 2 carries

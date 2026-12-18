@@ -215,5 +215,33 @@
     "target_hex": "b72233e2e8acad8cfef6ea69f736b5e0",
     "note": "M+4=0x00000001 (Q16..18,Q20..22,Q24..26,Q28..30=1) + deterministic borrow bit-DP (Q15,Q13), uniform 128-bit target Random(202609270839)",
     "block_hex": "a9f7ed7d65867dc565867dc565867dc5d5f13c9b65867dad65867dad65867dad173680236586fda56586fda56586fda5370cd169bfd1c438febcca2faa25fa0d"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "a079c1d444455fe6a260894a219779b4",
+    "note": "Round-1 10-binding family G40W (md4_n40.c, 2^32.0 sweep), random SHA-256 target md4-phys-n40-0 (8T: 0.025 s)",
+    "block_hex": "72b5f93daed1bb6279777777eda864207654321032555a11010000000100000000000000a9e50d31010000000100000000000000b7a4d9a8000000009f4d874f"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "ede0dcecfc67f9bbdf47e61017decbe4",
+    "note": "Round-1 10-binding family G40W (md4_n40.c, 2^32.0 sweep), random SHA-256 target md4-phys-n40-1 (8T: 1.699 s)",
+    "block_hex": "72b5f93d1d3876fb79777777eda86420765432101937123f010000000100000000000000675ea6bd0100000001000000000000006bb3b9bb0000000019f7ef6a"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "fc6f6af9bc87c60cd89a63ee49c12d64",
+    "note": "Round-1 10-binding family G40W (md4_n40.c, 2^32.0 sweep), random SHA-256 target md4-phys-n40-2 (8T: 2.984 s)",
+    "block_hex": "72b5f93db9ace00679777777eda8642076543210dd1b92010100000001000000000000004c60af770100000001000000000000005ce7fb7d000000007c76adb8"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "7abd2948b1764e4093ee2e60b1995d63",
+    "note": "Round-1 10-binding family G40W (md4_n40.c, 2^32.0 sweep), random SHA-256 target md4-phys-n40-3 (8T: 4.740 s)",
+    "block_hex": "72b5f93d56d40d5379777777eda8642076543210bce6e3220100000001000000000000005cdac16501000000010000000000000005f8ec140000000002a6c160"
   }
 ]

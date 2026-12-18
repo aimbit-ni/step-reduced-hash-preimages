@@ -1,9 +1,9 @@
-# Preimages for Step-Reduced HAVAL-128/4 (`N = 41..45`)
+# Preimages for Step-Reduced HAVAL-128/4 (`N = 41..46`)
 
-Verified `padded_full_hash` preimages for step-reduced **HAVAL-128/4** (4 passes, 128 full steps), reaching **`N = 45` steps (35.16%)** on 117-byte single-block messages.
+Verified `padded_full_hash` preimages for step-reduced **HAVAL-128/4** (4 passes, 128 full steps), reaching **`N = 46` steps (35.94%)** on 117-byte single-block messages.
 
 ```bash
-python3 -B ../../verify.py --family haval-128-4   # self-tests + 5/5 verified preimages + neg controls
+python3 -B ../../verify.py --family haval-128-4   # self-tests + 10/10 verified preimages + neg controls
 ```
 
 ## Specification
@@ -15,10 +15,10 @@ python3 -B ../../verify.py --family haval-128-4   # self-tests + 5/5 verified pr
 
 ## Verified Frontier & Current Scope
 
-- **Verified preimages ([`preimages.json`](preimages.json)):** `5` canonical entries (`N = 41..45`), each qualified via `4/4` dynamic CPU runs.
+- **Verified preimages ([`preimages.json`](preimages.json)):** `10` entries (`N = 41..45` canonical entries qualified via `4/4` dynamic CPU runs; `N = 46` 5 entries: 1 canonical + `4/4` random targets in `4.4–14.3 s`, `6.75 s` median on 2T).
 - **Pending:** Standalone C solver release and a `>= 100`-target pre-committed uniform random benchmark suite are pending.
 
 ## Files
 
-- [`preimages.json`](preimages.json) — 5 verified 117-byte `padded_full_hash` preimages (`N = 41..45`)
-- [`BENCHMARKS.md`](BENCHMARKS.md) — directly observed `4/4` dynamic solve timings and probe results
+- [`preimages.json`](preimages.json) — 10 verified 117-byte `padded_full_hash` preimages (`N = 41..46`)
+- [`BENCHMARKS.md`](BENCHMARKS.md) — directly observed CPU solve timings

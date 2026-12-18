@@ -10,7 +10,7 @@ benchmark claim.
    - Standard Merkle–Damgård padding, standard IV, and final feed-forward after every block.
    - Every compression call is truncated to its first `N` steps.
    - Output is encoded in the hash's native byte order (`little-endian` for MD5, MD4, RIPEMD-160/256,
-     HAVAL-128/4, HAVAL-256/4; `big-endian` for SHA1v).
+     HAVAL-128/4, HAVAL-256/4; `big-endian` for SHA-1 and SHA1v).
 2. **Compression Function (`*-compress` & `two_block_unpadded_compress`):**
    - **Single-block (`*-compress`):** One raw block with all input bits free (64 bytes for MD5/MD4, 16 bytes for MD2), standard IV.
    - **Multi-block unpadded (`two_block_unpadded_compress`):** Two raw 64-byte blocks `M1 || M2` (128 bytes total, no Merkle–Damgård padding) chained directly via `CV1 = compress_N(M1, IV)` and `target = compress_N(M2, CV1)`. Strictly distinguished in JSON schemas and leaderboards from single-block 64-byte compression and padded `padded_full_hash`.
@@ -27,6 +27,8 @@ benchmark claim.
    - **HAVAL-256-4 & HAVAL-128-4 (`N / 128`):** Standard HAVAL v1, 4 passes (`128`-byte blocks,
      tail byte padding `0x01`, version/pass byte `0x01 | (4 << 3)`, output-bit byte, 64-bit
      bit-length), standard IV, feed-forward, and the official `mix128` folding for HAVAL-128-4.
+   - **SHA-1 (FIPS 180-4, `N / 80`):** Standard FIPS 180-4 message schedule (`rotl(..., 1)`),
+     state shifts `5/30`, standard big-endian MD padding, standard 5-word IV, and feed-forward.
    - **SHA1v (`N / 80`):** Research benchmark variant (schedule rotation by 3, state shifts `7/25`),
      standard MD big-endian padding, feed-forward; distinct from FIPS 180-4 SHA-1.
 
@@ -34,7 +36,8 @@ benchmark claim.
 
 1. **Zero-Dependency Verification (`verify.py`):**
    - Self-tests against published full-round vectors (`RFC 1319`, `RFC 1320`, `RFC 1321` /
-     `hashlib.md5`, Bosselaers RIPEMD-160/256, `sphlib` HAVAL-128/4 & HAVAL-256/4).
+     `hashlib.md5`, `FIPS 180-4` / `hashlib.sha1`, Bosselaers RIPEMD-160/256, `sphlib` HAVAL-128/4
+     & HAVAL-256/4).
    - Every stored witness must satisfy `H_N(x) == target` AND fail all three negative controls:
      - `H_{N-1}(x) != target` (when `N > 1`),
      - `H_{N+1}(x) != target` (when `N < full_steps`),
