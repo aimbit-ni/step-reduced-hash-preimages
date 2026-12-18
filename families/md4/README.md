@@ -1,15 +1,16 @@
 # Preimages for Step-Reduced MD4
 
-Verified preimages for step-reduced MD4 across two distinct settings:
+Verified preimages for step-reduced MD4 across three distinct settings:
 1. **1-block unpadded compression (`md4-compress`, 64 B):** 17–45 steps (93.75% of 48 steps).
-2. **2-block padded full hash (`padded_full_hash`, 119 B, RFC 1320):** 35, 40, 44, and 45 steps (93.75% of 48 steps).
+2. **1-block padded full hash (`padded_full_hash`, 55 B, RFC 1320):** 40 steps (83.33% of 48 steps).
+3. **2-block padded full hash (`padded_full_hash`, 119 B, RFC 1320):** 35, 40, 44, and 45 steps (93.75% of 48 steps).
 
 Included are standalone portable C11/NEON solvers and zero-dependency verification:
 
 ```bash
-python3 -B ../../verify.py --family md4   # RFC 1320 vectors + all 54 MD4 preimages + neg controls
+python3 -B ../../verify.py --family md4   # RFC 1320 vectors + all 57 MD4 preimages + neg controls
 python3 -B solve.py --self-test           # builds solver/md4_solve and runs self-tests
-make -C solver test                       # runs md4_solve, md4_n40, md4_g44w, md4_padded_n44, md4_g45w, and md4_padded_n45 self-tests
+make -C solver test                       # runs md4_solve, md4_n40, md4_1blk_padded_n40, md4_g44w, md4_padded_n44, md4_g45w, and md4_padded_n45 self-tests
 ```
 
 ---
@@ -62,18 +63,27 @@ python3 -B solve.py --threads 3 --steps 35 3654c3f2f541d348b892b58fafbd8b52
 python3 -B solve.py --threads 3 --steps 39 b72233e2e8acad8cfef6ea69f736b5e0 --mode physical
 ```
 
-For **40–45-step MD4** (`solver/md4_g44w` for `N = 40..44` compression, `solver/md4_g45w` for `N = 45` compression, `solver/md4_padded_n44` for `N = 40..44` 119-byte padded full hash, `solver/md4_padded_n45` for `N = 45` 119-byte padded full hash, and `solver/md4_n40` for `N = 40`):
+For **40–45-step MD4** (`solver/md4_g44w` for `N = 40..44` compression, `solver/md4_g45w` for `N = 45` compression, `solver/md4_1blk_padded_n40` for `N = 40` 55-byte 1-block padded full hash, `solver/md4_padded_n44` for `N = 40..44` 119-byte 2-block padded full hash, `solver/md4_padded_n45` for `N = 45` 119-byte 2-block padded full hash, and `solver/md4_n40` for `N = 40`):
 
 ```bash
 make -C solver all test
 ./solver/md4_g44w 44 physical 7144f953125938380e55732998ce9713 8 1
 ./solver/md4_g45w physical ef5f03abacb177b9a78404f6af40f1ac 8 3 8
 ./solver/md4_g45w rolling  70e7ffe80d58d98056a743a82721fb28 8 3 8
+./solver/md4_1blk_padded_n40 60c9c6413732a5d56bae6f57d9a5e965 8 0
 ./solver/md4_padded_n44 44 979fa0778ba9c80c7c301b3ec3e57c60 8 3 16
 ./solver/md4_padded_n45 8b8b8866f5d96537f3149455eeba6518 8 4 16
 ```
 
-### 2. 2-Block Padded Full Hash (`padded_full_hash`, 119 B, 35, 40, 44, and 45 Steps)
+### 2. 1-Block Padded Full Hash (`padded_full_hash`, 55 B, 40 Steps)
+
+| Steps | Message length | Target (`target_hex`) | Convention | Origin / measured time |
+|---|---:|---|---|---|
+| **40** | 55 bytes (1 block) | `60c9c6413732a5d56bae6f57d9a5e965` | `rolling_with_feedforward` (`= physical`) | Random `SHA-256` target `md4-1blk-padded-n40-0` (`md4_1blk_padded_n40.c` NEON, 8T: **`72.274 s`**, `6.14B/s`) |
+| **40** | 55 bytes (1 block) | `b0b4ac07cd807493a0b8659f72b300ef` | `rolling_with_feedforward` (`= physical`) | Random `SHA-256` target `md4-1blk-padded-n40-1` (`md4_1blk_padded_n40.c` NEON, 8T: **`224.450 s`**, `6.21B/s`) |
+| **40** | 55 bytes (1 block) | `2c4798b894fca899884245cc88bc84da` | `rolling_with_feedforward` (`= physical`) | Random `SHA-256` target `md4-1blk-padded-n40-2` (`md4_1blk_padded_n40.c` NEON, 8T: **`126.006 s`**, `6.17B/s`) |
+
+### 3. 2-Block Padded Full Hash (`padded_full_hash`, 119 B, 35, 40, 44, and 45 Steps)
 
 | Steps | Message length | Target (`target_hex`) | Convention | Origin / measured time |
 |---|---:|---|---|---|

@@ -208,6 +208,12 @@ At **45 steps (93.75% of 48-step MD4)**, the construction retains the 11 Round-1
    Works identically for both `physical_no_feedforward` and `rolling_with_feedforward` conventions.
    Step `45` (`N = 46`) introduces `W11` alongside `W3`, coupling two free words into Round 3.
 
+### N40 1-Block Padded Full Hash (55 bytes): `G40W-1BLK-PAD` (`solver/md4_1blk_padded_n40.c`, `83.33%`)
+For a **single 64-byte block (55-byte RFC 1320 padded message)** starting directly from the fixed standard `MD4_IV = (a0, b0, c0, d0)`:
+
+1. **Near-constant `Q12 = c12` binding with exact length words:** Setting `Q0 = b0, Q2 = 0, Q3 = ~0, Q4 = ~0, Q6 = 0, Q7 = ~0, Q8 = ~0, Q10 = 0, Q11 = ~0, Q12 = c12` (with `popc(~c12) in {0..4}` restricted to bits `8..31` so the low 8 bits of `Q13` stay contiguous for 4-lane NEON), `Q14 = ROTL(439, 11)`, and `Q15 = ROTL(~0 + F(Q14, Q13, c12), 19)` fixes `W14 = 440` (`55 * 8` bit length), `W15 = 0`, and all 12 message words outside `{W1, W5, W9, W13}` as exact constants for every `Q13` satisfying `(Q13 & ~c12) == 0`.
+2. **Deterministic backward peel + 5-step NEON inner loop (`< 1 KB` RAM):** Because steps `24..31` and Round 3 (`steps 32..39`, even words only) depend exclusively on fixed constants, `Target - MD4_IV` peels backward deterministically to `(Q23, Q22, Q21, Q20)`. Sweeping contiguous low-byte `Q13` blocks through steps `15..19` recovers `W13` in 4-lane NEON (`6.14–6.21 B/s` on 8T M1 Max), early-filters `(W13 >> 24) == 0x80` (`1/256`, exact RFC 1320 `0x80` byte at `M[55]`), recovers `(W9, W5, W1)`, peels steps `13, 9, 5`, and checks the single 32-bit step-1 closing equation for `Q1`. Since `40 % 4 == 0`, every recovered 55-byte preimage satisfies both `rolling_with_feedforward` and `physical_with_feedforward` identically.
+
 ### N40–N44 2-Block Padded Full Hash (119 bytes): `G44W-PAD` (`solver/md4_padded_n44.c`, `91.67%`)
 Adapting `G44W` to **119-byte two-block RFC 1320 padded full-hash MD4 up to 44 steps (91.67%)**:
 

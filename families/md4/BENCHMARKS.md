@@ -185,3 +185,15 @@ Measured on Apple M1 Max (8T, ARM64 NEON, `slice_bits = 4` = 16 slices, 119-byte
 | `md4-padded-n45-2` | `3f7b9cbf52a209777f706d7dd55748c5` | 293.865 | 286.299 | **580.164** | Verified (`padded_preimages.json`) |
 
 - **Random `SHA-256` batch (`N = 45`, 119 B padded):** **3 / 3 (100%)**, `187.61 s` min, **`298.12 s` median**, `355.30 s` mean, `580.16 s` max.
+
+## `N = 40` 1-Block Padded Full Hash (`solver/md4_1blk_padded_n40.c`, `G40W-1BLK-PAD`, `83.33%`)
+
+Measured on Apple M1 Max (8T, ARM64 NEON, `< 1 KB` RAM, 55-byte 1-block RFC 1320 padded messages; `rolling_with_feedforward` and `physical_with_feedforward` coincide at `N = 40`):
+
+| Target label | Target (`target_hex`) | `c12` | Throughput | Wall Time (s) | Status |
+|---|---|---|---:|---:|---|
+| `md4-1blk-padded-n40-0` | `60c9c6413732a5d56bae6f57d9a5e965` | `dffbfeff` | `6.14 B/s` | **72.274** | Verified (`padded_preimages.json`) |
+| `md4-1blk-padded-n40-1` | `b0b4ac07cd807493a0b8659f72b300ef` | `ee7fffff` | `6.21 B/s` | **224.450** | Verified (`padded_preimages.json`) |
+| `md4-1blk-padded-n40-2` | `2c4798b894fca899884245cc88bc84da` | `ffdbf7ff` | `6.17 B/s` | **126.006** | Verified (`padded_preimages.json`) |
+
+- **Random `SHA-256` batch (`N = 40`, 55 B 1-block padded):** **3 / 3 (100%)**, `72.27 s` min, **`126.01 s` median**, `140.91 s` mean, `224.45 s` max.

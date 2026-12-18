@@ -61,5 +61,26 @@
     "target_hex": "3f7b9cbf52a209777f706d7dd55748c5",
     "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 45 steps = 93.75%), G45W-PAD Phase 1 + G45W-MITM Phase 2 (md4_padded_n45.c NEON, 8T: 580.164 s [Phase1 293.865 s, Phase2 286.299 s], random SHA-256 target md4-padded-n45-2)",
     "message_hex": "00000000010000007977777736b199f401000000ffffffffffffffff1d29ccca0100000001000000000000000e5c7d0a0100000001000000e33116b3856043f6b977b9b7236197ea91b04bf5a544a80e01000000010000000000000058f26961010000000100000000000000d2ed6a3c01000000010000"
+  },
+  {
+    "steps": 40,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "60c9c6413732a5d56bae6f57d9a5e965",
+    "note": "1-block padded MD4 (55 bytes, standard RFC 1320 padding, 40 steps = 83.33%, rolling and physical coincide), G40W-1BLK-PAD (md4_1blk_padded_n40.c NEON, 8T: 72.274 s, 6.14B/s, C12=dffbfeff, random SHA-256 target md4-1blk-padded-n40-0)",
+    "message_hex": "72b5f93d1bbef18f79777777eda864207654321067e452f30100000001000000000000005cedecae0100000001000000e07ffffba4c279"
+  },
+  {
+    "steps": 40,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "b0b4ac07cd807493a0b8659f72b300ef",
+    "note": "1-block padded MD4 (55 bytes, standard RFC 1320 padding, 40 steps = 83.33%, rolling and physical coincide), G40W-1BLK-PAD (md4_1blk_padded_n40.c NEON, 8T: 224.450 s, 6.21B/s, C12=ee7fffff, random SHA-256 target md4-1blk-padded-n40-1)",
+    "message_hex": "72b5f93d9e34f63a79777777eda86420765432103cd522b6010000000100000000000000c79a1b3901000000010000000000d0fd7b4557"
+  },
+  {
+    "steps": 40,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "2c4798b894fca899884245cc88bc84da",
+    "note": "1-block padded MD4 (55 bytes, standard RFC 1320 padding, 40 steps = 83.33%, rolling and physical coincide), G40W-1BLK-PAD (md4_1blk_padded_n40.c NEON, 8T: 126.006 s, 6.17B/s, C12=ffdbf7ff, random SHA-256 target md4-1blk-padded-n40-2)",
+    "message_hex": "72b5f93d5a78a9c279777777eda8642076543210e8e5aecd01000000010000000000000019f00c270100000001000000007ffbff528462"
   }
 ]
