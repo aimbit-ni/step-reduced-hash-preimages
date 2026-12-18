@@ -1,4 +1,4 @@
-# Preimages for Step-Reduced HAVAL-128/4 (`N = 41..51`)
+# Preimages for Step-Reduced HAVAL-128/4
 
 Verified **1-block padded** (`padded_full_hash`, 117 bytes in a single 128-byte block) preimages for step-reduced **HAVAL-128/4** (4 passes, 128 full steps), covering `N = 41..51` steps (up to 39.84%).
 

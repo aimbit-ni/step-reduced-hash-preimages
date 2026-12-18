@@ -1,4 +1,4 @@
-# Preimages for Step-Reduced MD5 (`N = 17..33`)
+# Preimages for Step-Reduced MD5
 
 Verified preimages and standalone arbitrary-target solvers for step-reduced MD5 across four distinct settings:
 

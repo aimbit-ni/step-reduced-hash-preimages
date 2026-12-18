@@ -69,13 +69,14 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) or:
+See [`CITATION.cff`](CITATION.cff) (or GitHub's *Cite this repository* button). To reference a specific result, cite the commit SHA:
 
 ```bibtex
 @misc{ioannidis2026hashpreimages,
   title={Practical Preimages for Step-Reduced Cryptographic Hash Functions},
   author={Ioannidis, Nikolaos},
   year={2026},
-  publisher={GitHub}
+  publisher={GitHub},
+  howpublished={\url{https://github.com/aimbit-ni/step-reduced-hash-preimages}}
 }
 ```

@@ -1,4 +1,4 @@
-# Preimages for Step-Reduced SHA1v (`N = 20`)
+# Preimages for Step-Reduced SHA1v
 
 Verified **1-block padded** (`padded_full_hash`, 55 bytes) preimage for step-reduced **SHA1v** (80 full steps), a synthetic SHA-1 research variant distinct from FIPS 180-4 SHA-1, at `N = 20` steps (25.00%).
 

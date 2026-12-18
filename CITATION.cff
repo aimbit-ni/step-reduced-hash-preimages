@@ -1,11 +1,10 @@
 cff-version: 1.2.0
-message: "If you use these verified preimages, solvers, or verification suites, please cite this repository."
+message: "If you use these verified preimages, solvers, or verification suites, please cite this repository along with the commit SHA."
 title: "Practical Preimages for Step-Reduced Cryptographic Hash Functions"
 type: software
 authors:
   - family-names: Ioannidis
     given-names: Nikolaos
-year: 2026
 license: MIT
 repository-code: "https://github.com/aimbit-ni/step-reduced-hash-preimages"
 keywords:

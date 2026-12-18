@@ -1,4 +1,4 @@
-# Preimages for Step-Reduced MD4: 17 to 45 Steps
+# Preimages for Step-Reduced MD4
 
 Verified preimages for step-reduced MD4 across two distinct settings:
 1. **1-block unpadded compression (`md4-compress`, 64 B):** 17–45 steps (93.75% of 48 steps).

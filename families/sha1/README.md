@@ -1,4 +1,4 @@
-# Preimages for Step-Reduced FIPS 180-4 SHA-1 (`N = 20..21`)
+# Preimages for Step-Reduced FIPS 180-4 SHA-1
 
 Verified **2-block padded** (`padded_full_hash`, 119 bytes) preimages and a standalone C11 solver for arbitrary targets on standard **FIPS 180-4 SHA-1** (80 full steps), covering `N = 20..21` steps (up to 26.25%).
 

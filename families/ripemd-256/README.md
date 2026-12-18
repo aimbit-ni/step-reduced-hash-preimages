@@ -1,4 +1,4 @@
-# Preimages for Step-Reduced RIPEMD-256 (`N = 9..14` Steps per Branch)
+# Preimages for Step-Reduced RIPEMD-256
 
 Verified `padded_full_hash` preimages for step-reduced **RIPEMD-256** (64 steps per parallel branch) across two distinct padded settings:
 1. **1-block padded (55 B):** `N = 9..11` steps per branch (up to 17.19%).
