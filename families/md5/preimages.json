@@ -82,5 +82,11 @@
   "target_hex": "dfa4a88d172680718bedaa5aaafbebfb",
   "note": "N33-T arbitrary-target CPU solver (z03): digest of pre-feed-forward state de8163268e7ab2818d10f0c134a7b9eb = SHA-256('q8-n33t-ziel-20260929-3')[:16]; solved in 39.0 min on 12 cores of a 2013 Xeon E5-2697 v2",
   "block_hex": "0b40c9e20c1c14c62bdaacdc7bf22a0b3a042c18193574e978ee3fada2908807c22fc35791a2c3a68d6d3a619a14facef2fd6f6cf0837055e3e964b2560f958f"
+ },
+ {
+  "steps": 33,
+  "target_hex": "120a5e59cd89203075ea497025148995",
+  "note": "N33-T Two-Stage Bit-DP CPU solver (z04, completing 4/4 on the pre-committed batch): digest of pre-feed-forward state 11e718f244de5240770d8fd7afbf5685 = SHA-256('q8-n33t-ziel-20260929-4')[:16]; solved in 146.18 s (2m 26s) on 8 cores of Apple M1 Max (n33t_bitdp.c, 3.43M C18/s, 86.75 guesses/tri)",
+  "block_hex": "a6a68865a2f0b513f874f7107bf22a0b3a042c18f0c6b7436b9d1a650e63f20858650af238023c46f87b57522d7465f6521b6ed3afc89d08eb1a7cf9d4f719cb"
  }
 ]

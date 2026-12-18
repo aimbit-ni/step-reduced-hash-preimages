@@ -1,6 +1,6 @@
 # Preimages for Step-Reduced SHA1v (`N = 20`)
 
-Verified `padded_full_hash` preimage for step-reduced **SHA1v** (80 full steps), a synthetic SHA-1 research variant (distinct from FIPS 180-4 SHA-1), reaching **`N = 20` steps (25.00%)** on 55-byte single-block messages.
+Verified **1-block padded** (`padded_full_hash`, 55 bytes) preimage for step-reduced **SHA1v** (80 full steps), a synthetic SHA-1 research variant distinct from FIPS 180-4 SHA-1, at `N = 20` steps (25.00%).
 
 ```bash
 python3 -B ../../verify.py --family sha1v   # 1/1 verified preimage + neg controls

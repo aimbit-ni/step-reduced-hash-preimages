@@ -243,5 +243,75 @@
     "target_hex": "7abd2948b1764e4093ee2e60b1995d63",
     "note": "Round-1 10-binding family G40W (md4_n40.c, 2^32.0 sweep), random SHA-256 target md4-phys-n40-3 (8T: 4.740 s)",
     "block_hex": "72b5f93d56d40d5379777777eda8642076543210bce6e3220100000001000000000000005cdac16501000000010000000000000005f8ec140000000002a6c160"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c, 2^32.0 sweep), canonical all-zero target (8T scalar: 31.501 s)",
+    "block_hex": "000000000100000079777777f98f66d001000000ffffffffffffffff1f11cfd4010000000100000000000000db091bb80100000001000000349630749dd14db1"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "7144f953125938380e55732998ce9713",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep), random SHA-256 target md4_44_phys_target_1 (8T: 0.356 s, 1.36 B/s)",
+    "block_hex": "0000000001000000797777775e388cee01000000ffffffffffffffff498f92e9010000000100000000000000681fa8460100000001000000cbbabdccfa48654d"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "c856ea442aef2096901d038c75b8ddf4",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep), random SHA-256 target md4_44_phys_target_2 (8T: 2.216 s, 1.40 B/s)",
+    "block_hex": "000000000100000079777777d6b33f1801000000ffffffffffffffff64163b15010000000100000000000000e129e7ce0100000001000000c000688f3a4fc41c"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "66ede5526e4a6e6d79f24fe7807026f0",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep), random SHA-256 target md4_44_phys_target_3 (8T: 2.214 s, 1.38 B/s)",
+    "block_hex": "00000000010000007977777709386aff01000000ffffffffffffffffdb075e1f0100000001000000000000007a46c095010000000100000007bf94a8758a2255"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "0da2d9646fee75884d2f2bf0d0e239f9",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep), random SHA-256 target md4_44_phys_target_4 (8T: 3.325 s, 1.31 B/s)",
+    "block_hex": "000000000100000079777777a91a1e9d01000000ffffffffffffffffd01534a1010000000100000000000000c2e87c1a01000000010000001b6b9748c9352888"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G45W-MITM (md4_g45w.c NEON, 93.75% of full MD4, bucketed step-28 MITM on LHS(W3)==RHS(Q15)), canonical all-zero target (8T M1 Max: 132.920 s, 3.674B matches)",
+    "block_hex": "000000000100000079777777f6549dfe01000000ffffffffffffffff5490b2f301000000010000000000000008106f690100000001000000f46ae27b8217fba6"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "ef5f03abacb177b9a78404f6af40f1ac",
+    "note": "Round-1 11-binding family G45W-MITM (md4_g45w.c NEON, 93.75% of full MD4), random SHA-256 target md4-g45w-phys-0 (8T M1 Max: 18.064 s, 0.482B matches)",
+    "block_hex": "0000000001000000797777770ed1e7b401000000ffffffffffffffff1b65734c010000000100000000000000bee1adde0100000001000000f46ae27bb4ba84f6"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "58f625861fc90a37ca4fb1de02631ce3",
+    "note": "Round-1 11-binding family G45W-MITM (md4_g45w.c NEON, 93.75% of full MD4), random SHA-256 target md4-g45w-phys-1 (8T M1 Max: 333.069 s, 9.001B matches)",
+    "block_hex": "0000000001000000797777777530955901000000ffffffffffffffff8d0f97280100000001000000000000001b15c1440100000001000000d2f829ea9aba8c80"
+  },
+  {
+    "steps": 45,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "70e7ffe80d58d98056a743a82721fb28",
+    "note": "Round-1 11-binding family G45W-MITM (md4_g45w.c NEON, 93.75% of full MD4, rolling+feedforward), random SHA-256 target md4-g45w-roll-0 (8T M1 Max: 33.399 s, 0.812B matches)",
+    "block_hex": "000000000100000079777777bdada04a01000000ffffffffffffffffd3d6339e0100000001000000000000009bdac0dc0100000001000000f46ae27b6de7cb1c"
+  },
+  {
+    "steps": 45,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "867408a84b60e461f1dd1d7347de2564",
+    "note": "Round-1 11-binding family G45W-MITM (md4_g45w.c NEON, 93.75% of full MD4, rolling+feedforward), random SHA-256 target md4-g45w-roll-1 (8T M1 Max: 319.976 s, 8.557B matches)",
+    "block_hex": "000000000100000079777777a1420fe801000000ffffffffffffffffce3abecc010000000100000000000000410f85f10100000001000000e33116b321bb9a2f"
   }
 ]

@@ -116,9 +116,15 @@ def verify_md4(fdir: Path) -> tuple[int, int]:
     entries = json.loads((fdir / "preimages.json").read_text())
     for e in entries:
         total += 1
+        conv = e.get("convention", "physical_no_feedforward")
+        if conv == "physical_no_feedforward":
+            fn = lambda b, s: md4_compress_physical(b, s, feed_forward=False)
+        elif conv == "rolling_with_feedforward":
+            fn = lambda b, s: md4_compress_rolling(b, s, feed_forward=True)
+        else:
+            raise ValueError(f"Unsupported MD4 convention: {conv}")
         passed, _ = check_neg_controls(
-            lambda b, s: md4_compress_physical(b, s, feed_forward=False),
-            bytes.fromhex(e["block_hex"]), e["steps"], 48, e["target_hex"],
+            fn, bytes.fromhex(e["block_hex"]), e["steps"], 48, e["target_hex"],
         )
         ok += int(passed)
 

@@ -1,11 +1,9 @@
 # Pass-Reduced MD2 Preimages and Fixed-CV MITM Complexity Model
 
-Verified compression-function preimages for **pass-reduced MD2 (`md2-compress`, N = 2..5 passes)**
-and a **counting-verified indirect-matching MITM model** for full 18-pass MD2 with fixed
-chaining value, verified against RFC 1319 (including the checksum erratum):
+Verified **1-block unpadded** (`md2-compress`, 16 bytes, no RFC 1319 padding or checksum block) preimages for pass-reduced MD2 (`N = 2..6` passes, up to 33.33%) and a counting-verified indirect-matching MITM complexity model for full 18-pass MD2 with fixed chaining value, verified against RFC 1319 (including the checksum erratum):
 
 ```bash
-python3 -B ../../verify.py --family md2   # RFC 1319 self-tests + 12/12 verified preimages + controls
+python3 -B ../../verify.py --family md2   # RFC 1319 self-tests + 15/15 verified preimages + controls
 ```
 
 ---
@@ -30,6 +28,7 @@ is reachable (the left 16 columns impose `17 - N` checks). Every verified preima
 | **3** | **Solved (3/3)** | 3 | `<0.2 s` per target on 1 CPU core |
 | **4** | **Solved (3/3)** | 3 | `<0.7 s` per target on 1 CPU core |
 | **5** | **Solved (3/3)** | 3 | `1/3` in `48.5 s` on 2013 Xeon E5-2650 v2 (120 s budget); `3/3` in `17.4–56.4 s` on Apple Silicon (1 core) |
+| **6** | **Solved (3/3)** | 3 | `3/3` (`4.92 s, 145.88 s, 170.52 s` on Apple M1 Max 8T at `5.50–5.57 B/s` via diagonal-bijection 16-lane NEON solver `code/md2_n6.c`) |
 
 ### (b) Model + Planted-Mechanism Verification for Full 18-Pass MD2 (Fixed CV)
 
@@ -59,6 +58,6 @@ is reachable (the left 16 columns impose `17 - N` checks). Every verified preima
 ## Files
 
 - [`METHOD.md`](METHOD.md) — byte-grid formulation, indirect matching, and cost table (`N = 2..18`)
-- [`BENCHMARKS.md`](BENCHMARKS.md) — observed solve timings (`N = 2..5`) and counting-model checks
-- [`code/`](code/) — byte-grid planning model, C code generator, and verification scripts
-- [`preimages.json`](preimages.json) — 12 verified `md2-compress` preimages (`N = 2..5`, 3 per pass count)
+- [`BENCHMARKS.md`](BENCHMARKS.md) — observed solve timings (`N = 2..6`) and counting-model checks
+- [`code/`](code/) — byte-grid planning model, C code generator, standalone `md2_n6.c` C11/NEON solver, and verification scripts
+- [`preimages.json`](preimages.json) — 15 verified `md2-compress` preimages (`N = 2..6`, 3 per pass count)

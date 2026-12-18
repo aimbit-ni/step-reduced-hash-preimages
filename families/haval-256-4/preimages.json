@@ -198,5 +198,38 @@
       40.580537167,
       26.281446792
     ]
+  },
+  {
+    "hash": "haval-256-4",
+    "steps": 51,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "870936496f65273ef9366caabde75fde9799e6fec14edf236fc25e77e9bac975",
+    "message_hex": "958a710e2f67163066c13ff50bcdaae8d22051ce00855e6c9e614c72cfaa5cbee2d3de226542119f16d1cce4904f8ef19fde71db9dde2a82284f46a2604f2f19111b02b9ede59365b2e96e31c47ca157b56916d8b136edd4efd578eedbacd0af142648527cbf302f3126a18c4a8f1a6c377ec0d7aa",
+    "qualification": "1 diag0 + 2 random",
+    "role": "diag0",
+    "solve_time_s": 47.7
+  },
+  {
+    "hash": "haval-256-4",
+    "steps": 51,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "f65517ce8da65e0cbf277d0ca58f0d5e09c05fc99464e8c4e430d980386fa643",
+    "message_hex": "1cb085b5c8945eb64b45167f80f22b913f277b7b45af1092755122bdc78d6c54ff903bde3c3409822b0674241554945e84cfb7e6607f67731fb88f799216d154aebd431f0a7e7d081bb19c8bbd9aa5c5fd692ca0a2bea30d82333abbba4509a037d26a4b212607961e7c030c8c1d47265a2a1a425a",
+    "qualification": "1 diag0 + 2 random",
+    "role": "random_sha256_1",
+    "solve_time_s": 150.9
+  },
+  {
+    "hash": "haval-256-4",
+    "steps": 51,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "c6ee02172d8beb2d2cc095371cb49ed023cbc674a1e86d19e9466f2e3f4dd9a3",
+    "message_hex": "bbdeba8dfed79559ad0f59ae2c6c3dd48066487f932ca3dc988acc158ccfad25436b119427eb2995d6f59b19ef0e52906f3acdc8b9f868aa8ef29def2310bb8f8cbbdb80f951cd177683ec396c9dbde96d3a69b33430f0984c66ec743f0dcee2ff3fb0d021535628b918bf1148f5e72272bb69fc67",
+    "qualification": "1 diag0 + 2 random",
+    "role": "random_sha256_2",
+    "solve_time_s": 31.2
   }
 ]

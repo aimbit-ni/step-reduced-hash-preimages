@@ -1,15 +1,16 @@
 # Benchmarks: Pass-Reduced MD2 (`md2-compress`)
 
-## Concrete Preimage Runs (`N = 2..5`, 1 CPU Core)
+## Concrete Preimage Runs (`N = 2..6`)
 
 All targets generated from seeded source blocks (`seed=20261008`) with standard zero IV (`00..00`). Every recovered block in [`preimages.json`](preimages.json) is bytewise distinct from its source block and passes `N +- 1` and 1-bit-flip negative controls.
 
-| Passes (`N`) | Targets Solved | Measured 1-Core Wall Time |
+| Passes (`N`) | Targets Solved | Measured Wall Time |
 |---:|---|---|
-| **2** | 3 / 3 | `< 0.2 s` per target |
-| **3** | 3 / 3 | `< 0.2 s` per target |
-| **4** | 3 / 3 | `< 0.7 s` per target |
+| **2** | 3 / 3 | `< 0.2 s` per target (1 core) |
+| **3** | 3 / 3 | `< 0.2 s` per target (1 core) |
+| **4** | 3 / 3 | `< 0.7 s` per target (1 core) |
 | **5** | 3 / 3 | `17.4–56.4 s` on Apple Silicon (1 core); `1/3` in `48.5 s` on 2013 Xeon E5-2650 v2 (120 s budget) |
+| **6** | **3 / 3** | **`4.921 s, 145.882 s, 170.520 s`** (`145.88 s` median, `5.50–5.57 B/s` on Apple M1 Max 8T via `code/md2_n6.c` Diagonal-NEON) |
 
 ## Counting-Model & Planted `N = 18` Verification
 

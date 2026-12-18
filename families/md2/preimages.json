@@ -304,5 +304,74 @@
     ],
     "block_hex": "228f8f07fdd170385305dd6f1e176074",
     "note": "md2-compress N=5 target #2 (seed=20261008); block differs from source block used to generate target"
+  },
+  {
+    "steps": 6,
+    "target_index": 0,
+    "seed": 20261008,
+    "iv_hex": "00000000000000000000000000000000",
+    "target_hex": "057488bd39c9376655f0b9af40043279",
+    "source_block_hex": "8249d0e62976b3d9a1da43570783fe96",
+    "fixed_message_bytes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "block_hex": "9882813dd3d7e5c258bf31d9565ba713",
+    "note": "md2-compress N=6 target #0 (seed=20261008, code/md2_n6.c Diagonal-NEON 8T: 4.921 s at 5.57 B/s); block differs from source block used to generate target"
+  },
+  {
+    "steps": 6,
+    "target_index": 1,
+    "seed": 20261008,
+    "iv_hex": "00000000000000000000000000000000",
+    "target_hex": "1552edde01c0639d5e7b6e6df71f154c",
+    "source_block_hex": "0dac15371be92e7d6f88c4c6105d6878",
+    "fixed_message_bytes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "block_hex": "0b3d81bb5847cc548ed13837dccda32d",
+    "note": "md2-compress N=6 target #1 (seed=20261008, code/md2_n6.c Diagonal-NEON 8T: 145.882 s at 5.53 B/s); block differs from source block used to generate target"
+  },
+  {
+    "steps": 6,
+    "target_index": 2,
+    "seed": 20261008,
+    "iv_hex": "00000000000000000000000000000000",
+    "target_hex": "2f139227a3dca0d1129a70e5cad01b3b",
+    "source_block_hex": "90de7c68b52fe8056b449bedba1ab1ba",
+    "fixed_message_bytes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "block_hex": "ab2ac8164263e4353899f05e28029249",
+    "note": "md2-compress N=6 target #2 (seed=20261008, code/md2_n6.c Diagonal-NEON 8T: 170.520 s at 5.50 B/s); block differs from source block used to generate target"
   }
 ]

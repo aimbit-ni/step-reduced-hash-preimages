@@ -13,5 +13,50 @@
     "solve_time_s": 7689.87,
     "hardware": "Apple M1 Max CPU (3 threads, NEON)",
     "method": "D1 + Q28=Q29 (2-block unpadded)"
+  },
+  {
+    "hash": "md5",
+    "steps": 32,
+    "mode": "two_block_unpadded_compress",
+    "blocks": 2,
+    "message_bytes": 128,
+    "target_hex": "ff87232551feaa4b9662a17082e00eb7",
+    "target_source": "SHA-256('md5-n32-2blk-bitdp-20261218')[:16]",
+    "m1_hex": "06a6dc8d8fb697e03c32cd28fb3705bacc6aa97ecf61b8381ca23c82ae96ac71137598cf64eb2949738bd8f9beb2e3cdcc8c0a7d1b221be800000000cf5ecd42",
+    "cv1_hex": "dba6612eb144a5656b34b4d25eff4cc0",
+    "m2_hex": "e2a47229a0dae109e57a4e0c7bf22a0b3a042c18a90f122a10ec3682b1b8edd537f7413e3a03f02262240c74c77269f218aea3a4b0865e23874817a19060ec4e",
+    "solve_time_s": 546.57,
+    "hardware": "Apple M1 Max CPU (8 threads, NEON)",
+    "method": "D1 + Q28=Q29 + Two-Stage Exact Bit-DP (n32_2blk_bitdp.c, W0=3, 15.10M C18/s, 11.28 guesses/tri)"
+  },
+  {
+    "hash": "md5",
+    "steps": 33,
+    "mode": "two_block_unpadded_compress",
+    "blocks": 2,
+    "message_bytes": 128,
+    "target_hex": "4390c53bf190874f8b46a3f8bb25bdde",
+    "target_source": "SHA-256('md5-n33-2blk-bitdp-20261218-1')[:16]",
+    "m1_hex": "2ef7534950b655a239c9c10a76728d5e7381403e8ab8bdb5c2927456a9e4af2da729f998782d15f24dac372a821cfe03fa508ac5df6eddaa00000000572e6806",
+    "cv1_hex": "e273bebb470687c1faa2bbd5e22e7d60",
+    "m2_hex": "049a0b35a0dae109a83f09837bf22a0b3a042c18a5efd039f23bc558aad96d82ee5dd75201bf7fdeecd46babcf903acd69a600c01064e4764a637ec4e227c3a5",
+    "solve_time_s": 25.98,
+    "hardware": "Apple M1 Max CPU (8 threads, NEON)",
+    "method": "N33-T + M1 popc(~X)<=1 (Q15=~0) + Two-Stage Exact Bit-DP (n33_2blk_bitdp.c, W0=3, 12 CV1 rounds, 230.5M C18 trials, 12.81 guesses/tri)"
+  },
+  {
+    "hash": "md5",
+    "steps": 33,
+    "mode": "two_block_unpadded_compress",
+    "blocks": 2,
+    "message_bytes": 128,
+    "target_hex": "eb971a010a1885d491de745f4e4297e6",
+    "target_source": "SHA-256('md5-n33-2blk-bitdp-20261218-2')[:16]",
+    "m1_hex": "e69bfe40fb573eea5dbccb7408b3188d500d3848cb81633fb3957295b698cec65302abe78cec5cbf222b62937fafc6a0a772949d3a1c800b00000000a5731105",
+    "cv1_hex": "8b511325a8babcda8ea00dc551675330",
+    "m2_hex": "b5c98c4aa0dae109a91509277bf22a0b3a042c18b5efd029e56d09c6ba1f010fc7a028a141d110b1adc913afe2748c2a2e77d4b90991a050f4d47b4de6332db5",
+    "solve_time_s": 547.26,
+    "hardware": "Apple M1 Max CPU (8 threads, NEON)",
+    "method": "N33-T + M1 popc(~X)<=1 (Q15=~0) + Two-Stage Exact Bit-DP (n33_2blk_bitdp.c, W0=3, 302 CV1 rounds, 5.36B C18 trials, 9.80M C18/s, 13.48 guesses/tri)"
   }
 ]

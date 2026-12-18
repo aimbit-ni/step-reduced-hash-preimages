@@ -19,5 +19,26 @@
     "target_hex": "e8b031427b7a4a86dc504146c1a08360",
     "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 40 steps = 83.33%), G40W + Q10=0, Q14=0x001db800 (md4_n40.c NEON, 6T: 82.314 s, random SHA-256 target md4-padded-n40-1)",
     "message_hex": "ecc148fb8b8712db777d429f782002486903e39a7b8aa473eeb9f26daefec8d294c61c759ba39bc8cdd5c7567e23ed560701094ed141277c397a79106e2779f21b5ae54b2e9c1e661740d49127a2300d13519806c4fafadf01000000010000000000000048efbfb901000000010000000000000093ce73"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "979fa0778ba9c80c7c301b3ec3e57c60",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 44 steps = 91.67%), G44W-PAD bucketed MITM + G44W Phase 2 (md4_padded_n44.c NEON, 8T: 158.031 s [Phase1 146.752 s, Phase2 11.279 s], random SHA-256 target md4-padded-n44-20261218-0)",
+    "message_hex": "000000000100000079777777c64b222101000000ffffffffffffffffe9fe44aa01000000010000000000000041af93730100000001000000599b7d74ae2f4a870000000000000000000000007e7d6adf01000000ffffffffffffffff2db6274a0100000001000000000000000bc8a5af01000000010000"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "d55fa6dd2cb4beb03614b149a1806989",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 44 steps = 91.67%), G44W-PAD bucketed MITM + G44W Phase 2 (md4_padded_n44.c NEON, 8T: 107.222 s [Phase1 102.804 s, Phase2 4.417 s], random SHA-256 target md4-padded-n44-20261218-1)",
+    "message_hex": "0000000001000000797777777ee846d401000000ffffffffffffffff6c0182bb010000000100000000000000b7cb5c4a01000000010000007b0d360679266d25000000000000000000000000fbe5e36b01000000ffffffffffffffff80f63a41010000000100000000000000c57b4d7f01000000010000"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "81f707cc3776209ff3ccdec915f609cb",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 44 steps = 91.67%), G44W-PAD bucketed MITM + G44W Phase 2 (md4_padded_n44.c NEON, 8T: 80.159 s [Phase1 78.566 s, Phase2 1.593 s], random SHA-256 target md4-padded-n44-20261218-2)",
+    "message_hex": "000000000100000079777777a864901801000000ffffffffffffffffd0d452e50100000001000000000000000d5b6d5301000000010000008b4602cf4d3cabcb000000000000000000000000e862495b01000000ffffffffffffffff43177424010000000100000000000000c17ef37e01000000010000"
   }
 ]

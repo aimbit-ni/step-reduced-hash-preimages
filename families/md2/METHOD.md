@@ -28,12 +28,23 @@ and the `t`-column (`k = 47`) without guessing, leaving `17 - N` public consiste
 reachable. At `N = 18` one byte of the `t`-column (`x[1][47]`) remains free and is iterated
 as an outer `2^8` loop.
 
-## 2. Measured Preimages (`N = 2..5`, `code/lauf.py`)
+## 2. Measured Preimages (`N = 2..6`, `code/lauf.py` & `code/md2_n6.c`)
 
-For small `N`, `code/lauf.py` fixes `17 - N` message bytes (`F = 0 .. 16 - N`) to random
+For `N = 2..5`, `code/lauf.py` fixes `17 - N` message bytes (`F = 0 .. 16 - N`) to random
 values and runs a compiled depth-first search over the remaining `N - 1` message bytes
 (`cost = 2^{8(N-1)}`), checking every candidate against the independent RFC 1319 reference
 (`verifiers/md2.py`) and a 1-bit flip negative control in fresh subprocesses.
+
+For **`N = 6` (`33.33%`, `2^{40}` domain)**, `code/md2_n6.c` replaces naive DFS over
+`M[11..15]` (65 S-box lookups per candidate) with an exact **diagonal variable change**:
+`u1 = x[1][42], u2 = x[2][41], u3 = x[3][40], u4 = x[4][39], v = x[5][27]`.
+Walking left across the 11 fixed columns `42..32` hoists 44 of the 55 column lookups outside
+the innermost loop (Row 1 once per `2^{32}`, Row 2 per `2^{24}`, Row 3 per `2^{16}`, Row 4 per
+`2^8`). Inside the innermost loop over `v = x[5][27]`, `M[11] = v ^ const`, `M[12] = r4[28] ^ T_m12[v]`,
+and the first two Row-1 right steps precompute into 256-byte tables, leaving only **9 S-box lookups
+per candidate** (6 staircase + 3 Row-1 t-column check), vectorized 16-wide via ARM64 NEON
+`vqtbl4q_u8` (`5.50–5.57 B/s` on 8T Apple M1 Max; solves 3/3 `seed=20261008` targets in
+`4.92 s, 145.88 s, 170.52 s`).
 
 ## 3. Indirect Partial Matching (`mitm_eval_sep` / `sep_closure`)
 

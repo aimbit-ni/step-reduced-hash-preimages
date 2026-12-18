@@ -14,5 +14,71 @@
       0.075845,
       0.06451675
     ]
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 10,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "d60c64f13d4fe5fe46cd1383750741548a7a46c7",
+    "message_hex": "b293b6c1579b78fafa784d51d2d046a0d244870dc1081a0907cc196d38ca42db96c0745cd8e7fd4c00000000a9da77d6000000008395cf",
+    "qualification": "2 verified (T4 GPU)",
+    "role": "ladder_lead",
+    "solve_time_s": 0.185
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 10,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "9d2cd981795e8cb7aab082c53d0d47f6703ef600",
+    "message_hex": "7c3eca2c498440ff29b477a04f924869c56efea6315e75f5d2cf87dc02008000e10a6e0dc937e7c80000000001676f62000000005e5679",
+    "qualification": "2 verified (T4 GPU)",
+    "role": "random_sha256_1",
+    "solve_time_s": 15.07
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 11,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "722174811953a22132f71a2efd4d4e17a16d04cf",
+    "message_hex": "3c6186016305de7de43383e9ca423a7933dc748dc129224868419673be2263d69c675827d61c1c31fd3c7b4d3a23d86a00000000a053ba",
+    "qualification": "4/4 random (T4 GPU, 2^40.0 AddVar)",
+    "role": "random_sha256_1",
+    "solve_time_s": 52.0
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 11,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "f972a75935193268ab4559fb80180a17255ca72c",
+    "message_hex": "35b6fd5aab8e9dc4a43413f133a2b11c7b1bbd53c1292248f8aed21767ea35e826f3254d498f9084023cda02f8d6dfc70000000085475e",
+    "qualification": "4/4 random (T4 GPU, 2^40.0 AddVar)",
+    "role": "random_sha256_2",
+    "solve_time_s": 32.0
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 11,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "a7c6af3148853c58b99b58acd53203dc02c7cfc5",
+    "message_hex": "296c5a75122e852310e4ee0998d42e2d67f3246fc1292248c7cf8f28d3cd1fdb90daf84e8166ebe1999a573739580fbc000000008a614c",
+    "qualification": "4/4 random (T4 GPU, 2^40.0 AddVar)",
+    "role": "random_sha256_3",
+    "solve_time_s": 37.0
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 11,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "33721c9b1648d3aee0bf7d07db1fb9ed450df8d5",
+    "message_hex": "fb92b219e1545c33e7df342656e4672b6c223ce2c12922482890aae0487d6978befd7dad6b3d34a79ac2142e38658d2700000000bd951d",
+    "qualification": "4/4 random (T4 GPU, 2^40.0 AddVar)",
+    "role": "random_sha256_4",
+    "solve_time_s": 121.0
   }
 ]
