@@ -9,10 +9,11 @@ N40_TARGET = md4_n40
 N44_TARGET = md4_g44w
 N44PAD_TARGET = md4_padded_n44
 N45_TARGET = md4_g45w
+N45PAD_TARGET = md4_padded_n45
 
 .PHONY: all clean test
 
-all: $(TARGET) $(N40_TARGET) $(N44_TARGET) $(N44PAD_TARGET) $(N45_TARGET)
+all: $(TARGET) $(N40_TARGET) $(N44_TARGET) $(N44PAD_TARGET) $(N45_TARGET) $(N45PAD_TARGET)
 
 $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $(OBJS) $(LDFLAGS)
@@ -29,15 +30,19 @@ $(N44PAD_TARGET): md4_padded_n44.c
 $(N45_TARGET): md4_g45w.c
 	$(CC) $(CFLAGS) -o $@ md4_g45w.c $(LDFLAGS)
 
+$(N45PAD_TARGET): md4_padded_n45.c
+	$(CC) $(CFLAGS) -o $@ md4_padded_n45.c $(LDFLAGS)
+
 %.o: %.c md4_common.h
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-test: $(TARGET) $(N40_TARGET) $(N44_TARGET) $(N44PAD_TARGET) $(N45_TARGET)
+test: $(TARGET) $(N40_TARGET) $(N44_TARGET) $(N44PAD_TARGET) $(N45_TARGET) $(N45PAD_TARGET)
 	./$(TARGET) --self-test
 	./$(N40_TARGET) --self-test
 	./$(N44_TARGET) --self-test
 	./$(N44PAD_TARGET) --self-test
 	./$(N45_TARGET) --self-test
+	./$(N45PAD_TARGET) --self-test
 
 clean:
-	rm -f $(OBJS) $(TARGET) $(N40_TARGET) $(N44_TARGET) $(N44PAD_TARGET) $(N45_TARGET)
+	rm -f $(OBJS) $(TARGET) $(N40_TARGET) $(N44_TARGET) $(N44PAD_TARGET) $(N45_TARGET) $(N45PAD_TARGET)

@@ -1,11 +1,11 @@
 # Practical Preimages for Step-Reduced Cryptographic Hash Functions
 
-Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **9 cryptographic hash families** (**278 verified preimages**).
+Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **9 cryptographic hash families** (**281 verified preimages**).
 
 ## Quickstart
 
 ```bash
-make verify          # runs full-round self-tests + verifies all 278 preimages across all 9 families
+make verify          # runs full-round self-tests + verifies all 281 preimages across all 9 families
 make selftest        # runs full-round official test vectors only
 make test-solvers    # compiles and self-tests standalone C11 solvers (MD4, MD5, SHA-1)
 make clean           # removes build artifacts and __pycache__
@@ -14,7 +14,7 @@ make clean           # removes build artifacts and __pycache__
 Or invoke the Python verifier directly:
 
 ```bash
-python3 -B verify.py                # verifies full-round vectors + all 278 preimages
+python3 -B verify.py                # verifies full-round vectors + all 281 preimages
 python3 -B verify.py --family md4   # verify a single family
 python3 -B verify.py --family sha1  # verify FIPS 180-4 SHA-1 preimages
 python3 -B scripts/generate_targets.py --prefix bench --count 20 --bytes 16
@@ -35,7 +35,7 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 | Family | Setting | Input Size | Steps (`N / Full`) | Fraction | Verified Preimages | Highest-`N` Measured Summary |
 |---|---|---:|---:|---:|---:|---|
 | **MD4** | 1-block unpadded (`md4-compress`) | 64 B | 45 / 48 | 93.75% | 45 (`N = 17..45`) | `N = 45`: 5/5 (`1` zero + `2` random `phys` + `2` random `roll`), `18.1–333.1 s` (`132.9 s` median, 8T M1 Max, `md4_g45w.c`); `N = 44`: 10/10 (`2.21 s` median, `md4_g44w.c`) |
-| **MD4** | 2-block padded (`padded_full_hash`) | 119 B | 44 / 48 | 91.67% | 6 (`N = 35, 40, 44`) | `N = 44`: 3/3 random `SHA-256` targets, `80.2–158.0 s` (`107.2 s` median, 8T M1 Max, `md4_padded_n44.c`) |
+| **MD4** | 2-block padded (`padded_full_hash`) | 119 B | 45 / 48 | 93.75% | 9 (`N = 35, 40, 44, 45`) | `N = 45`: 3/3 random `SHA-256` targets, `187.6–580.2 s` (`298.1 s` median, 8T M1 Max, `md4_padded_n45.c`) |
 | **MD5** | 1-block unpadded (`md5-compress`) | 64 B | 33 / 64 | 51.56% | 105 (`15` + `90` repl., `N = 29..33`) | `N = 33`: 4/4 random targets (`z01–z03` `3.2–39.0 min` Xeon 11–12T; `z04` `146.2 s` 8T M1 Max, `n33t_bitdp.c`); `N = 31`: 30/30 (`3.47 s` median, 1C Xeon, `z31.c`) |
 | **MD5** | 2-block unpadded (`two_block_unpadded_compress`) | 128 B | 33 / 64 | 51.56% | 4 (`N = 32..33`) | `N = 33`: 2/2 random `SHA-256` targets, `25.98 s` and `547.26 s` (8T M1 Max, `n33_2blk_bitdp.c`) |
 | **MD5** | 1-block padded (`padded_full_hash`) | 55 B | 30 / 64 | 46.88% | 4 (`N = 29..30`) | `N = 30`: 1/3 random targets solved (`522.5 s`, 24T CPU; 2 timed out at `600 s`); `N = 29`: 3/3 (`47.7–53.4 s`, 36T CPU) |
@@ -61,7 +61,7 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 - [`CITATION.cff`](CITATION.cff) — repository citation metadata
 - [`families/`](families/) — per-family preimages, documentation (`README.md`, `METHOD.md`, `BENCHMARKS.md`), and standalone solvers:
   - [`families/md5/`](families/md5/) — `solve.py`, `solver/` (`z29.c`–`z31.c`, `n33t/`, `n32_2blk/`, `n33_2blk/`, `gpu/`), `preimages.json`, `two_block_preimages.json`, `padded_preimages.json`, `replication/`
-  - [`families/md4/`](families/md4/) — `solve.py`, `solver/` (`md4_solve` N32–N39, `md4_n40.c`, `md4_g44w.c`, `md4_padded_n44.c`, `md4_g45w.c`), `genomes/`, `preimages.json`, `padded_preimages.json`
+  - [`families/md4/`](families/md4/) — `solve.py`, `solver/` (`md4_solve` N32–N39, `md4_n40.c`, `md4_g44w.c`, `md4_padded_n44.c`, `md4_g45w.c`, `md4_padded_n45.c`), `genomes/`, `preimages.json`, `padded_preimages.json`
   - [`families/md2/`](families/md2/) — `code/` (byte-grid model, C generator, `md2_n6.c`, counting-model scripts), `preimages.json`
   - [`families/sha1/`](families/sha1/) — `solver/sha1_n21.c`, `preimages.json`, `BENCHMARKS.md`
   - [`families/haval-256-4/`](families/haval-256-4/), [`families/haval-128-4/`](families/haval-128-4/), [`families/ripemd-256/`](families/ripemd-256/), [`families/ripemd-160/`](families/ripemd-160/), [`families/sha1v/`](families/sha1v/) — per-family specifications, benchmarks, and `preimages.json`

@@ -226,6 +226,15 @@ Adapting `G44W` to **119-byte two-block RFC 1320 padded full-hash MD4 up to 44 s
 3. **Block 1 inversion (Phase 2, `IV -> CV1`):** Standard `G44W` (`2^{32.0}` 4-lane NEON sweep, `1.6–11.3 s` on 8T)
    solves unpadded 44-step `MD4_44_rolling(IV, M1) == CV1`, yielding a complete 119-byte RFC 1320 preimage.
 
+### N45 2-Block Padded Full Hash (119 bytes): `G45W-PAD` + `G45W-MITM` (`solver/md4_padded_n45.c`, `93.75%`)
+Combining a constrained chaining value (`d0 = c0`) with the `G44W-PAD` single-bit `Q13` padding shift yields two independent `$2^{32.0}$` meet-in-the-middle phases for **119-byte two-block RFC 1320 padded full-hash MD4 at 45 steps (93.75%)**:
+
+1. **Phase 1 (Block 2 `M2`, 119-byte padded, `FreeCV -> target`):** Setting `d0 = c0` (arbitrary constants `a0, c0`; only `b0` free) and imposing `Q0=0, Q1=~0, Q2=~0, Q4=0, Q5=~0, Q6=~0, Q8=0, Q9=~0, Q10=~0, Q12=0, Q13 = ROTL(0x7FFFFFFF, 7) = 0xFFFFFFBF, Q14 = ROTL(951, 11)` fixes all 13 message words outside `{W3, W7, W11}` as constants whenever `(Q11 & 0x40) == 0` (`50%` density): `W0 = -a0 - c0`, `W1 = ~0 - 2*c0`, `W2 = ~0 - c0`, `W4=1, W5=1, W6=0, W8=1, W9=1, W10=0, W12=1`, `W13 = 0x80000001` (exact `0x80` byte at `M2[55]`), `W14 = 952` (exact `119*8` bit length), and `W15 = 0`. Under `N = 45` `rolling_with_feedforward`, `Q41 = Ta - a0`, `Q42 = Td - c0`, and `Q43 = Tc - c0` are constants while only `Q44 = Tb - b0` depends on `b0`.
+   - **Forward arm (`2^31` valid `Q15` with `Q11[6] = 0`):** evaluates steps `16..27` to `Q27_fwd`.
+   - **Backward arm (`2^32` values of `Q40`):** peels steps `43..32` and step `31` (`W15 = 0`) to `Q27_bwd`.
+   - Flat-slab L2-resident bucketed MITM (`16` slices) joins `Q27_fwd == Q27_bwd` (`~2^31` matches per `(a0, c0)` round), recovers `(W11, W7, W3)` from steps `30..28`, solves `Q44` and `b0 = Tb - Q44` from step `44`, peels Round-1 steps `3, 7, 11`, and checks the single 32-bit closing equation `Q11 == ROTR(Q15, 19) - (Q14 & Q13)`.
+2. **Phase 2 (Block 1 `M1`, 64-byte unpadded, `MD4_IV -> CV1`):** Embedded `G45W-MITM` (`2^{32.0}` step-28 bucketed NEON MITM, `rolling_with_feedforward`) solves `MD4_45_rolling(MD4_IV, M1) == (a0, b0, c0, c0)`, yielding a complete 119-byte RFC 1320 padded preimage for any arbitrary 128-bit target.
+
 ### N35 Padded Full Hash (119 bytes, 2 blocks)
 Using a two-block Merkle–Damgård strategy (119-byte message so block 2 carries
 `0x80`, zeros, and the 64-bit little-endian bit length `952 = 0x3b8`):

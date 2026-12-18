@@ -2,7 +2,7 @@
  * md4_g45w.c
  *
  * Standalone C11 + ARM64 NEON solver for 45-step MD4 compression preimages
- * (93.75% of full 48-step MD4 — only 3 steps shy of full MD4!).
+ * (93.75% of 48-step MD4).
  * Supports both `physical` (physical_no_feedforward) and `rolling`
  * (rolling_with_feedforward) conventions for arbitrary 128-bit targets.
  *

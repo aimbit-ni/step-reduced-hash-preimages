@@ -40,5 +40,26 @@
     "target_hex": "81f707cc3776209ff3ccdec915f609cb",
     "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 44 steps = 91.67%), G44W-PAD bucketed MITM + G44W Phase 2 (md4_padded_n44.c NEON, 8T: 80.159 s [Phase1 78.566 s, Phase2 1.593 s], random SHA-256 target md4-padded-n44-20261218-2)",
     "message_hex": "000000000100000079777777a864901801000000ffffffffffffffffd0d452e50100000001000000000000000d5b6d5301000000010000008b4602cf4d3cabcb000000000000000000000000e862495b01000000ffffffffffffffff43177424010000000100000000000000c17ef37e01000000010000"
+  },
+  {
+    "steps": 45,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "8b8b8866f5d96537f3149455eeba6518",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 45 steps = 93.75%), G45W-PAD Phase 1 + G45W-MITM Phase 2 (md4_padded_n45.c NEON, 8T: 298.123 s [Phase1 45.219 s, Phase2 252.904 s], random SHA-256 target md4-padded-n45-0)",
+    "message_hex": "000000000100000079777777b872987701000000ffffffffffffffff90ed656c010000000100000000000000bcbbc1a30100000001000000e33116b3e9c6879601000000cf8a46026745230151dd8156010000000100000000000000f10795d2010000000100000000000000c857e46a01000000010000"
+  },
+  {
+    "steps": 45,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "796c16df7f1e48288cad97add20cdfa7",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 45 steps = 93.75%), G45W-PAD Phase 1 + G45W-MITM Phase 2 (md4_padded_n45.c NEON, 8T: 187.605 s [Phase1 173.313 s, Phase2 14.292 s], random SHA-256 target md4-padded-n45-1)",
+    "message_hex": "00000000010000007977777721bd444701000000ffffffffffffffff71e78b61010000000100000000000000fee8b3a00100000001000000f46ae27be687958b01000000cf8a46026745230176f648890100000001000000000000008ee08a45010000000100000000000000a09aff4701000000010000"
+  },
+  {
+    "steps": 45,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "3f7b9cbf52a209777f706d7dd55748c5",
+    "note": "2-block padded MD4 (119 bytes, standard RFC 1320 padding, 45 steps = 93.75%), G45W-PAD Phase 1 + G45W-MITM Phase 2 (md4_padded_n45.c NEON, 8T: 580.164 s [Phase1 293.865 s, Phase2 286.299 s], random SHA-256 target md4-padded-n45-2)",
+    "message_hex": "00000000010000007977777736b199f401000000ffffffffffffffff1d29ccca0100000001000000000000000e5c7d0a0100000001000000e33116b3856043f6b977b9b7236197ea91b04bf5a544a80e01000000010000000000000058f26961010000000100000000000000d2ed6a3c01000000010000"
   }
 ]
