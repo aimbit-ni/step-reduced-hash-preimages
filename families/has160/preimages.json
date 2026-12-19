@@ -72,5 +72,49 @@
     "target_hex": "9eb5b187a2f48ef92c59f375759be4c2253e45d4",
     "message_hex": "2850e5493040ef7f20ba8d8e27dd7dc417c9a86317e67342002fdb21ccca5052846a30c4e0c445aca204a9101c8f10bd82b9506029a0c402d7e4d5b0e62b79df",
     "solver": "has160_n23_unpad_solver.c"
+  },
+  {
+    "label": "has160-n23-2blk-zero",
+    "steps": 23,
+    "mode": "padded_full_hash",
+    "length": 119,
+    "threads": 3,
+    "time_s": 17.171,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "551f89d8fb5e15755125a10617ac9531808c4adf56f37865d67f32ba272da61596b7d4fe526b8cba05fe095982631a508196f7262168e310b3e28a2cbd9f60167c2e6f1eb80300008d568b8df46d64320000000039d66e7939d66e79e6df53f9a5dd9bacd200a1433dbd1327ad0282efc351414b000000",
+    "solver": "has160_n23_2blk_solver.c"
+  },
+  {
+    "label": "has160-n23-2blk-0",
+    "steps": 23,
+    "mode": "padded_full_hash",
+    "length": 119,
+    "threads": 3,
+    "time_s": 110.276,
+    "target_hex": "26501db3a82e0d133f254ffd5fe0be3454cee937",
+    "message_hex": "23a785ca68a98808b13b3570820e97661f4a6c89033ec4a31c74a82ad6bc04390af7af1107f7e2bfaf4eb5fa608cabd7dc5c310a41c00001577d76bab68781e9e84e6e19b8030000ce8c2cc578534a880000000091d5dbdf91d5dbdfb925df334d6454c26654ab502397a7b889687bf59697757d000000",
+    "solver": "has160_n23_2blk_solver.c"
+  },
+  {
+    "label": "has160-n23-2blk-1",
+    "steps": 23,
+    "mode": "padded_full_hash",
+    "length": 119,
+    "threads": 3,
+    "time_s": 66.58,
+    "target_hex": "6fde2f4fa6b62ce523229080139889a9462d54db",
+    "message_hex": "d4ec2c281af12a2f94e0026a22dde0ddb6a480b0ae392922189da992bdf7494266d7d65d01ea3155aab1a0859e1c20f2fdc26f9041202b06d2669bd88ae5cce59805541db803000018c7288a0ae5a9640000000023ed6ccd23ed6ccdc7fc5cd3f0c78e05f0d05902eeabb1627479c1058ab15d29000000",
+    "solver": "has160_n23_2blk_solver.c"
+  },
+  {
+    "label": "has160-n23-2blk-2",
+    "steps": 23,
+    "mode": "padded_full_hash",
+    "length": 119,
+    "threads": 3,
+    "time_s": 18.601,
+    "target_hex": "5f9cd1785d8af5e642c832f549466c94b5542d0d",
+    "message_hex": "ec05a571e131da1d64c3b524f4acc1fbbed117bb9bd74b1925065ca20ee476f41a3ed2d57d0336bb1061acbd9e0a5cfca717d882130404112c2850fef69fc2002187df60b80300003bd1fb12f8bb7399000000008cc61fa48cc61fa43dc0caa3ed59e3201071952280c8021a7680f7f507fac7b2000000",
+    "solver": "has160_n23_2blk_solver.c"
   }
 ]

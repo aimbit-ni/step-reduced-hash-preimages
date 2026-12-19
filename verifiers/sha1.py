@@ -23,29 +23,44 @@ FIPS180_4_VECTORS = (
 )
 
 
+SHA1_IV = (0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0)
+
+
+def _sha1_block(h: list[int], block: bytes, steps: int) -> list[int]:
+    w = list(struct.unpack(">16I", block))
+    for i in range(16, steps):
+        w.append(rotl32(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1))
+    a, b, c, d, e = h
+    for i in range(steps):
+        rnd = i // 20
+        if rnd == 0:
+            f, k = (b & c) | ((~b & MASK32) & d), 0x5A827999
+        elif rnd == 1:
+            f, k = b ^ c ^ d, 0x6ED9EBA1
+        elif rnd == 2:
+            f, k = (b & c) | (b & d) | (c & d), 0x8F1BBCDC
+        else:
+            f, k = b ^ c ^ d, 0xCA62C1D6
+        t = (rotl32(a, 5) + f + e + k + w[i]) & MASK32
+        a, b, c, d, e = t, a, rotl32(b, 30), c, d
+    return [(x + y) & MASK32 for x, y in zip(h, (a, b, c, d, e))]
+
+
+def sha1_compress(n: int, block: bytes) -> bytes:
+    """Single-block unpadded FIPS 180-4 SHA-1 compression (64 B, standard IV + feed-forward)."""
+    if len(block) != 64:
+        raise ValueError(f"sha1_compress requires a 64-byte block, got {len(block)}")
+    h = _sha1_block(list(SHA1_IV), block, min(n, 80))
+    return struct.pack(">5I", *h)
+
+
 def sha1_padded(n: int, msg: bytes) -> bytes:
     """Standard FIPS 180-4 SHA-1 truncated to `n` steps per 64-byte block."""
-    h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0]
+    h = list(SHA1_IV)
     padded = md_pad(msg, big_endian=True)
     steps = min(n, 80)
     for off in range(0, len(padded), 64):
-        w = list(struct.unpack_from(">16I", padded, off))
-        for i in range(16, 80):
-            w.append(rotl32(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1))
-        a, b, c, d, e = h
-        for i in range(steps):
-            rnd = i // 20
-            if rnd == 0:
-                f, k = (b & c) | ((~b & MASK32) & d), 0x5A827999
-            elif rnd == 1:
-                f, k = b ^ c ^ d, 0x6ED9EBA1
-            elif rnd == 2:
-                f, k = (b & c) | (b & d) | (c & d), 0x8F1BBCDC
-            else:
-                f, k = b ^ c ^ d, 0xCA62C1D6
-            t = (rotl32(a, 5) + f + e + k + w[i]) & MASK32
-            a, b, c, d, e = t, a, rotl32(b, 30), c, d
-        h = [(x + y) & MASK32 for x, y in zip(h, (a, b, c, d, e))]
+        h = _sha1_block(h, padded[off : off + 64], steps)
     return struct.pack(">5I", *h)
 
 
@@ -57,6 +72,8 @@ def self_test() -> None:
     # Cross-check a 119-byte 2-block message against hashlib.sha1 at full 80 steps.
     probe = bytes(range(119))
     assert sha1_padded(80, probe).hex() == hashlib.sha1(probe).hexdigest()
+    # Cross-check sha1_compress against sha1_padded on padded "abc" block.
+    assert sha1_compress(80, md_pad(b"abc", big_endian=True)).hex() == hashlib.sha1(b"abc").hexdigest()
 
 
 def verify_sha1(fdir: Path) -> tuple[int, int]:
@@ -64,8 +81,9 @@ def verify_sha1(fdir: Path) -> tuple[int, int]:
     total = 0
     for e in json.loads((fdir / "preimages.json").read_text()):
         total += 1
+        fn = (lambda m, s: sha1_compress(s, m)) if e.get("mode") == "sha1-compress" else (lambda m, s: sha1_padded(s, m))
         passed, _ = check_neg_controls(
-            lambda m, s: sha1_padded(s, m),
+            fn,
             bytes.fromhex(e["message_hex"]),
             e["steps"],
             80,

@@ -128,25 +128,37 @@ def md5_hash(msg: bytes, steps: int) -> bytes:
 
 
 # 3. SHA-1 (FIPS 180-4) --------------------------------------------------------
+_SHA1_IV = (0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0)
+
+
+def _sha1_block(h: list[int], block: bytes, steps: int) -> list[int]:
+    w = list(struct.unpack(">16I", block))
+    for i in range(16, steps):
+        w.append(rol32(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1))
+    a, b, c, d, e = h
+    for i in range(steps):
+        if i < 20:
+            f, k = (b & c) | ((~b & M32) & d), 0x5A827999
+        elif i < 40:
+            f, k = b ^ c ^ d, 0x6ED9EBA1
+        elif i < 60:
+            f, k = (b & c) | (b & d) | (c & d), 0x8F1BBCDC
+        else:
+            f, k = b ^ c ^ d, 0xCA62C1D6
+        a, b, c, d, e = (rol32(a, 5) + f + e + k + w[i]) & M32, a, rol32(b, 30), c, d
+    return [(x + y) & M32 for x, y in zip(h, (a, b, c, d, e))]
+
+
+def sha1_compress(block: bytes, steps: int) -> bytes:
+    assert len(block) == 64, f"sha1_compress requires 64 bytes, got {len(block)}"
+    return struct.pack(">5I", *_sha1_block(list(_SHA1_IV), block, steps))
+
+
 def sha1_hash(msg: bytes, steps: int) -> bytes:
-    h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0]
+    h = list(_SHA1_IV)
     p = _md_pad(msg, 64, 8, True)
     for off in range(0, len(p), 64):
-        w = list(struct.unpack(">16I", p[off : off + 64]))
-        for i in range(16, steps):
-            w.append(rol32(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1))
-        a, b, c, d, e = h
-        for i in range(steps):
-            if i < 20:
-                f, k = (b & c) | ((~b & M32) & d), 0x5A827999
-            elif i < 40:
-                f, k = b ^ c ^ d, 0x6ED9EBA1
-            elif i < 60:
-                f, k = (b & c) | (b & d) | (c & d), 0x8F1BBCDC
-            else:
-                f, k = b ^ c ^ d, 0xCA62C1D6
-            a, b, c, d, e = (rol32(a, 5) + f + e + k + w[i]) & M32, a, rol32(b, 30), c, d
-        h = [(x + y) & M32 for x, y in zip(h, (a, b, c, d, e))]
+        h = _sha1_block(h, p[off : off + 64], steps)
     return struct.pack(">5I", *h)
 
 
@@ -336,6 +348,7 @@ ALGOS = {
     "md5-compress": (md5_chain, 64),
     "md5-padded": (md5_hash, 64),
     "sha1": (sha1_hash, 80),
+    "sha1-compress": (sha1_compress, 80),
     "sha256": (sha256_hash, 64),
     "sha224": (sha224_hash, 64),
     "sha512": (sha512_hash, 80),
@@ -395,7 +408,7 @@ def audit_repo(root: Path) -> tuple[int, int]:
         ("md5", "preimages.json", "md5-compress"),
         ("md5", "two_block_preimages.json", "md5-compress"),
         ("md5", "padded_preimages.json", "md5-padded"),
-        ("sha1", "preimages.json", "sha1"),
+        ("sha1", "preimages.json", None),
         ("sha256", "preimages.json", "sha256"),
         ("sha224", "preimages.json", "sha224"),
         ("sha512", "preimages.json", "sha512"),
@@ -417,7 +430,10 @@ def audit_repo(root: Path) -> tuple[int, int]:
         for row in rows:
             algo = algo_fixed
             if algo is None:
-                algo = "md4-compress-roll" if row.get("convention") == "rolling_with_feedforward" else "md4-compress-phys"
+                if fam == "sha1":
+                    algo = "sha1-compress" if row.get("mode") == "sha1-compress" else "sha1"
+                else:
+                    algo = "md4-compress-roll" if row.get("convention") == "rolling_with_feedforward" else "md4-compress-phys"
             if "m1_hex" in row and "m2_hex" in row:
                 data = bytes.fromhex(row["m1_hex"] + row["m2_hex"])
             else:

@@ -280,5 +280,101 @@
     "qualification": "1 canonical + 20/20 pre-committed random (sha1-n21-0..19)",
     "role": "random_target_19",
     "solve_time_s": 7.29
+  },
+  {
+    "hash": "sha1",
+    "steps": 21,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "8234a0407e114d820924381c4ab341130924381cd9bc517f70314f06ab52153151b5948d87b496aaeb5c7ac831a3e667bdf7ea1e87afd6",
+    "label": "sha1-n21-1blk-zero",
+    "solver": "sha1_n21_1blk_solver.c",
+    "solve_time_s": 13.944,
+    "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 21,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "c1cf10a22c25af676309532dc62d621fef52e587",
+    "message_hex": "9d4914c3369731a265e1af1a1e88837f65e1af1a6c7d19d54f708b1a5b99178ecb739a36b4c94e1160cbd8601ceefe00562651244f8d15",
+    "label": "sha1-n21-1blk-0",
+    "solver": "sha1_n21_1blk_solver.c",
+    "solve_time_s": 25.27,
+    "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 21,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "fc9c10600dcf79360ec7ca62d62f11e14b362d93",
+    "message_hex": "6fa2c085bdbb652a81922e1ae0f70df281922e1aa4f3d01a3150e6642b90a37540b4c1c07f293da37869c9e433ce07109aad6b2ac4c6d8",
+    "label": "sha1-n21-1blk-1",
+    "solver": "sha1_n21_1blk_solver.c",
+    "solve_time_s": 6.203,
+    "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 21,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "e622e405410b2a65bea7ba5c8715bbe0c030cc7c",
+    "message_hex": "aeef3b6a13788367efe6adcd1fb1b0fcefe6adcda929d616d86e34c308a2bba1c8c877ffedd23d47761423ed87713386830adc893410ab",
+    "label": "sha1-n21-1blk-2",
+    "solver": "sha1_n21_1blk_solver.c",
+    "solve_time_s": 31.316,
+    "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "57b01cb680c805ad050edf851ee8b38076c0b525447438007234fd2ce047eee3e047eee3dd3fbe89900cfb5c133e4f5f7234fd2ce047eee30807f7c144d007c6",
+    "label": "sha1-n22-unpad-zero",
+    "solver": "sha1_n22_unpad_solver.c",
+    "solve_time_s": 150.303,
+    "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "590fd718679bf1b8aea357be79365a1e9e86f2c2",
+    "message_hex": "0d6b6ee80c912331dfd5addace552f4c19e049897d0e319bbf34556c625d216b625d216b86de428d82576eea693ada82bf34556c625d216bcc3caa0a33a01377",
+    "label": "sha1-n22-unpad-0",
+    "solver": "sha1_n22_unpad_solver.c",
+    "solve_time_s": 161.57,
+    "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "2938630f5d65ce85db90d3a6bb7009140c1cce71",
+    "message_hex": "dd5c31e588c9e2650fe2f2d6eb80b3bcfae42974f686a12f354abfab1db2bbbb1db2bbbbe7afae13c55daf68bfddb38e354abfab1db2bbbb67b463fd26e478d5",
+    "label": "sha1-n22-unpad-1",
+    "solver": "sha1_n22_unpad_solver.c",
+    "solve_time_s": 36.832,
+    "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "d54a3d0a566d1d6afcda2da2319f9c22cbd33969",
+    "message_hex": "02919f766c7ce380502f5c45fc276f7d9f97da82f210a7689e363fac2fe892b72fe892b7e51dbd184d6c4dabc1484de99e363fac2fe892b717f943d29757bf26",
+    "label": "sha1-n22-unpad-2",
+    "solver": "sha1_n22_unpad_solver.c",
+    "solve_time_s": 150.253,
+    "threads": 3
   }
 ]

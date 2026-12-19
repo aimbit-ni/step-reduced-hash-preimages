@@ -1,12 +1,14 @@
 # Preimages for Step-Reduced SHA-0 (FIPS 180)
 
-Verified full-hash preimages and standalone portable C11 CPU solver for step-reduced **FIPS 180 (1993) SHA-0** (`80` full steps, standard IV, standard big-endian Merkle–Damgård padding, full 160-bit targets):
+Verified preimages and standalone portable C11 CPU solvers for step-reduced **FIPS 180 (1993) SHA-0** (`80` full steps, standard IV, full 160-bit targets):
 
-- **2-block padded (`padded_full_hash`, 119 B):** 21 steps (`4` entries in [`preimages.json`](preimages.json)).
+- **1-block unpadded (`sha0-compress`, 64 B):** `N = 22 / 80` (`27.50%`, `4` entries).
+- **1-block padded (`padded_full_hash`, 55 B):** `N = 21 / 80` (`26.25%`, `4` entries).
+- **2-block padded (`padded_full_hash`, 119 B):** `N = 21 / 80` (`26.25%`, `4` entries).
 
 ```bash
-python3 -B ../../verify.py --family sha0     # FIPS 180 vectors + all 4 SHA-0 preimages + neg controls
-make -C solver all test                      # compiles and self-tests sha0_n21
+python3 -B ../../verify.py --family sha0     # FIPS 180 vectors + all 12 SHA-0 preimages + neg controls
+make -C solver all test                      # compiles and self-tests all 3 SHA-0 solvers
 ```
 
 ---
@@ -15,7 +17,9 @@ make -C solver all test                      # compiles and self-tests sha0_n21
 
 | Mode | Steps (`N / 80`) | Input Size | Solver | Targets Solved | Hardware | Measured Time (3T Apple M1 Max) |
 |---|---:|---:|---|---|---|---|
-| **2-block padded** | **21 / 80** (26.25%) | 119 B | [`solver/sha0_n21.c`](solver/sha0_n21.c) | 1 canonical zero + **3 / 3** random `SHA-256` targets | 3 CPU threads, `< 1 KB` RAM | `3.081 s` (zero); `5.371–9.778 s` (**`7.583 s` median**) |
+| **1-block unpadded** (`sha0-compress`) | **22 / 80** (27.50%) | 64 B | [`solver/sha0_n22_unpad_solver.c`](solver/sha0_n22_unpad_solver.c) | `1` zero + **3 / 3** random `SHA-256` | 3 CPU threads, `< 1 KB` RAM | `91.771–1146.269 s` (`845.048 s` zero) |
+| **1-block padded** (`padded_full_hash`) | **21 / 80** (26.25%) | 55 B | [`solver/sha0_n21_1blk_solver.c`](solver/sha0_n21_1blk_solver.c) | `1` zero + **3 / 3** random `SHA-256` | 3 CPU threads, `< 1 KB` RAM | `3.090–128.444 s` (**`18.34 s` median**) |
+| **2-block padded** (`padded_full_hash`) | **21 / 80** (26.25%) | 119 B | [`solver/sha0_n21.c`](solver/sha0_n21.c) | `1` zero + **3 / 3** random `SHA-256` | 3 CPU threads, `< 1 KB` RAM | `3.081–9.778 s` (**`7.58 s` median**) |
 
 ---
 

@@ -1,9 +1,9 @@
 # Preimages for Step-Reduced HAVAL-256/4
 
-Verified **1-block padded** (`padded_full_hash`, 117 bytes in a single 128-byte block) preimages and standalone portable C11 solver for step-reduced **HAVAL-256/4** (4 passes, 128 full steps), covering `N = 45..52` steps (up to 40.63%).
+Verified **1-block padded** (`117 B`) and **2-block padded** (`245 B`) full-hash preimages (`padded_full_hash`) and standalone portable C11/NEON CPU solvers for step-reduced **HAVAL-256/4** (4 passes, 128 full steps), covering `N = 45..53` steps (up to 41.41%).
 
 ```bash
-python3 -B ../../verify.py --family haval-256-4   # self-tests + 18/18 verified preimages + neg controls
+python3 -B ../../verify.py --family haval-256-4   # self-tests + 22/22 verified preimages + neg controls
 ```
 
 ## Specification
@@ -15,6 +15,8 @@ python3 -B ../../verify.py --family haval-256-4   # self-tests + 18/18 verified 
 
 ## Verified Preimages & Scope
 
+- **2-block padded (245 B, [`preimages.json`](preimages.json)):** `4` entries:
+  - **`N = 53` (41.41%):** `1` canonical zero (`104.347 s`) + `3 / 3` random `SHA-256` targets solved in **`148.360 s`, `170.478 s`, `271.220 s`** (`159.42 s` overall median, 3T Apple M1 Max, `0 MB` RAM, [`solver/haval4_n53_2block.c`](solver/haval4_n53_2block.c) `--mode 256`).
 - **1-block padded (117 B, [`preimages.json`](preimages.json)):** `18` entries:
   - `N = 45..48`: `1` canonical witness per step (each qualified on `4/4` unseen targets on CPU).
   - `N = 49..50`: `4` unseen-target witnesses per step (`N = 50`: `9.61–40.58 s`, 3T).
@@ -23,6 +25,7 @@ python3 -B ../../verify.py --family haval-256-4   # self-tests + 18/18 verified 
 
 ## Files
 
-- [`preimages.json`](preimages.json) — 18 verified 1-block padded (117 B) preimages (`N = 45..52`)
-- [`solver/haval4_n52_solver.c`](solver/haval4_n52_solver.c) — standalone portable C11 arbitrary-target CPU solver for `N = 52`
+- [`preimages.json`](preimages.json) — 22 verified padded preimages (`4` 2-block `N = 53`, `18` 1-block `N = 45..52`)
+- [`solver/haval4_n53_2block.c`](solver/haval4_n53_2block.c) — standalone portable C11/NEON arbitrary-target CPU solver for 2-block padded `N = 53` (`--mode 256` / `--mode 128`)
+- [`solver/haval4_n52_solver.c`](solver/haval4_n52_solver.c) — standalone portable C11 arbitrary-target CPU solver for 1-block padded `N = 52`
 - [`BENCHMARKS.md`](BENCHMARKS.md) — directly observed CPU solve timings

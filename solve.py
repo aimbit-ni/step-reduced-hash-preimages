@@ -484,6 +484,25 @@ SPECS: tuple[SolverSpec, ...] = (
         max_threads=3,
     ),
     SolverSpec(
+        "has160-n23-2blk", "has160", "2-block padded (119 B)", 23, 80, 20, "medium",
+        "families/has160/solver/has160_n23_2blk_solver.c",
+        _pos_target(with_threads=True, with_seed=True),
+        lambda m, n: has160.has160_padded(n, m),
+    ),
+    SolverSpec(
+        "sha1-n21-1blk", "sha1", "1-block padded (55 B)", 21, 80, 20, "medium",
+        "families/sha1/solver/sha1_n21_1blk_solver.c",
+        _pos_target(with_threads=True, with_seed=True),
+        lambda m, n: sha1.sha1_padded(n, m),
+        mini_algo="sha1",
+    ),
+    SolverSpec(
+        "sha0-n21-1blk", "sha0", "1-block padded (55 B)", 21, 80, 20, "medium",
+        "families/sha0/solver/sha0_n21_1blk_solver.c",
+        _pos_target(with_threads=True, with_seed=True),
+        lambda m, n: sha0.sha0_padded(n, m),
+    ),
+    SolverSpec(
         "haval256-3-n53", "haval-256-3", "1-block padded (117 B)", 53, 96, 32, "medium",
         "families/haval-256-3/solver/haval3_n53_1block.c",
         _flag_target(extra=("--mode", "256"), with_threads=True, with_seed=True),
@@ -552,6 +571,13 @@ SPECS: tuple[SolverSpec, ...] = (
         mini_algo="sha384",
     ),
     SolverSpec(
+        "sha384-n19-1blk", "sha384", "1-block padded (111 B)", 19, 80, 48, "medium",
+        "families/sha384/solver/sha384_n19_1block.c",
+        _flag_target(with_threads=True, with_seed=True),
+        lambda m, n: sha512.sha384_padded(n, m),
+        mini_algo="sha384",
+    ),
+    SolverSpec(
         "md5-n30-1blk", "md5", "1-block padded (55 B)", 30, 64, 16, "medium",
         "families/md5/solver/md5_1blk_padded_n30.c",
         _flag_target(with_threads=True, with_seed=True),
@@ -559,6 +585,38 @@ SPECS: tuple[SolverSpec, ...] = (
         mini_algo="md5-padded",
     ),
     # --- Heavy (~1 to ~10 min) ---
+    SolverSpec(
+        "sha1-n22", "sha1", "1-block unpadded (64 B)", 22, 80, 20, "heavy",
+        "families/sha1/solver/sha1_n22_unpad_solver.c",
+        _pos_target(with_threads=True, with_seed=False),
+        lambda m, n: sha1.sha1_compress(n, m),
+        mini_algo="sha1-compress",
+    ),
+    SolverSpec(
+        "sha0-n22", "sha0", "1-block unpadded (64 B)", 22, 80, 20, "heavy",
+        "families/sha0/solver/sha0_n22_unpad_solver.c",
+        _pos_target(with_threads=True, with_seed=False),
+        lambda m, n: sha0.sha0_compress(n, m),
+    ),
+    SolverSpec(
+        "ripemd128-n17", "ripemd-128", "1-block unpadded (64 B)", 17, 64, 16, "heavy",
+        "families/ripemd-128/solver/ripemd128_n17_compress_solver.c",
+        _flag_target(with_threads=True, with_seed=False),
+        lambda m, n: ripemd.ripemd128_compress(n, m),
+        max_threads=3,
+    ),
+    SolverSpec(
+        "haval256-4-n53", "haval-256-4", "2-block padded (245 B)", 53, 128, 32, "heavy",
+        "families/haval-256-4/solver/haval4_n53_2block.c",
+        _flag_target(extra=("--mode", "256"), with_threads=True, with_seed=True),
+        lambda m, n: haval.haval2564_padded(n, m),
+    ),
+    SolverSpec(
+        "haval128-4-n53", "haval-128-4", "2-block padded (245 B)", 53, 128, 16, "heavy",
+        "families/haval-256-4/solver/haval4_n53_2block.c",
+        _flag_target(extra=("--mode", "128"), with_threads=True, with_seed=True),
+        lambda m, n: haval.haval1284_padded(n, m),
+    ),
     SolverSpec(
         "sha3-384-n2", "sha3-384", "2-block padded (207 B)", 2, 24, 48, "heavy",
         "families/sha3-384/solver/sha3_384_n2.c",
@@ -645,7 +703,7 @@ DEMO_DEEP_PRESETS = (
 
 _MSG_PATTERNS = (
     re.compile(r'"block_hex"\s*:\s*"([0-9a-fA-F]{16,})"'),
-    re.compile(r"(?:^|\s)(?:MESSAGE_HEX|MSG_HEX|BLOCK64_HEX|BLOCK_HEX|PREIMAGE)\s*[:=]\s*([0-9a-fA-F]{16,})"),
+    re.compile(r"(?:^|\s)(?:MESSAGE_HEX|MSG_HEX|BLOCK64_HEX|BLOCK64|BLOCK_HEX|PREIMAGE_HEX|PREIMAGE)\s*[:=]\s*([0-9a-fA-F]{16,})"),
     re.compile(r"(?:^|\s)MSG\d+\s*=\s*([0-9a-fA-F]{16,})"),
     re.compile(r"(?:^|\s)(?:msg_hex|block_hex|preimage|message)\s*[:=]\s*([0-9a-fA-F]{16,})"),
     re.compile(r"(?:^|\s)(?:msg|block)=([0-9a-fA-F]{16,})"),

@@ -46,5 +46,53 @@
     "solver": "sha384_n19_2block.c",
     "solve_time_s": 76.327,
     "threads": 3
+  },
+  {
+    "hash": "sha384",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "967ac8c5edbe6cab6c88b4176b15e98b2f677bd9b5a5571d679d6b54655ea93295e78b9369f450724737c6bfcaeab970a1062de22be6ecd17af5038a26b8c4d541b81ca0c5ecd350fa5c3dd365e205b24a626caa396e2011599a77a3311ad1dccf3e6458f9666a986d133dc025aa4b",
+    "label": "sha384-n19-1b-zero",
+    "solver": "sha384_n19_1block.c",
+    "solve_time_s": 4.657,
+    "threads": 3
+  },
+  {
+    "hash": "sha384",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "9954a26d3208228bbabb64b974446789c509d2179ae76e659333270f9c813a161018447dcdf01353af382437fb539104",
+    "message_hex": "4b0bf3585be822e64fe618aa4d84aaec3c0e04ecfd8e42f4a64c5c54c827e52eb7b60f4a8f88f2d5ba872b59e9ffbfa573522889936db654eaa0a2342f53bfc26f7d25ba8266e29416d6767322e7fd0d1e97d6ee64b32691bd96e88900e5999a22995a0e0d892e30f041b5d197a3e1",
+    "label": "sha384-n19-1b-cpu-target-0",
+    "solver": "sha384_n19_1block.c",
+    "solve_time_s": 42.209,
+    "threads": 3
+  },
+  {
+    "hash": "sha384",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "80164360bf6a5508fa5a8dca14ddcfa71f4ab2924a3d18e09f0c0d0e0b3792d29a692900d0dc3ca61bd5d1afb26881a2",
+    "message_hex": "35d6befe477b75c2a6bf452544c875334019c382ad38c9ae8cc5b19f364141a6d97deb14d0c0cdc70564f92ec8e082214705a22de7390bb1b938cd4e7f9ac4d9024819a69c3cc26a93e729d67e5ba6b40ffbbb22a393fcebe1736baab7c28dfe6d788fc29c4974485264be4cdd4d50",
+    "label": "sha384-n19-1b-cpu-target-1",
+    "solver": "sha384_n19_1block.c",
+    "solve_time_s": 72.872,
+    "threads": 3
+  },
+  {
+    "hash": "sha384",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "f2fbd91ee4b9f3a308572a416b2a55c7af8747cab02664d7d3e7fc97d7c670c428f24fc1b52ded6842b60144dcd491a9",
+    "message_hex": "5d65fc7b6c14a408b280cd11d68872d89e2b2560fc654e3f50dad93f6105acb3c8e02eb87f74ec75a4c078187055ada8d5a3ca9131546b8e29f478f3ccb221b1c066890a3443bd6fcd6fbd997e4d0d4293f2cbc8fffd351c124824b63ff35d082220196e99e08e1a0c6af8ee55fc82",
+    "label": "sha384-n19-1b-cpu-target-2",
+    "solver": "sha384_n19_1block.c",
+    "solve_time_s": 125.944,
+    "threads": 3
   }
 ]

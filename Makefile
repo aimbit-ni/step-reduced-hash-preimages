@@ -26,9 +26,14 @@ test-solvers:
 	$(PYTHON) -B families/md5/solve.py --steps 31 --seed 1 --limit 15
 	$(CC) -O3 -std=c11 -Wall -Wextra -Wpedantic -pthread -o families/sha1/solver/sha1_n21 families/sha1/solver/sha1_n21.c
 	./families/sha1/solver/sha1_n21 --self-test
+	$(CC) -O3 -std=c11 -Wall -Wextra -Wpedantic -pthread -o families/sha1/solver/sha1_n21_1blk_solver families/sha1/solver/sha1_n21_1blk_solver.c
+	./families/sha1/solver/sha1_n21_1blk_solver --self-test
+	$(CC) -O3 -std=c11 -Wall -Wextra -Wpedantic -pthread -o families/sha1/solver/sha1_n22_unpad_solver families/sha1/solver/sha1_n22_unpad_solver.c
+	./families/sha1/solver/sha1_n22_unpad_solver --self-test
 	$(MAKE) -C families/sha0/solver test
 	$(MAKE) -C families/sm3/solver test
 	$(MAKE) -C families/sha512/solver test-fast
+	$(MAKE) -C families/sha384/solver test
 	$(MAKE) -C families/has160/solver test
 	$(MAKE) -C families/blake2s/solver test
 	$(MAKE) -C families/blake2b/solver test
@@ -86,7 +91,7 @@ clean:
 	$(MAKE) -C families/jh-256/solver clean
 	$(MAKE) -C families/tiger/solver clean
 	rm -f families/md5/solver/z29 families/md5/solver/z30 families/md5/solver/z31
-	rm -f families/sha1/solver/sha1_n21
+	rm -f families/sha1/solver/sha1_n21 families/sha1/solver/sha1_n21_1blk_solver families/sha1/solver/sha1_n22_unpad_solver
 	rm -f families/md5/solver/n33t/emit_c families/md5/solver/n33t/n33t_laeufer
 	find . -type d -name '__pycache__' -exec rm -rf {} +
 	find . -type f \( -name '*.pyc' -o -name '*.o' \) -delete
