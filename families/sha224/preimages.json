@@ -1,0 +1,46 @@
+[
+  {
+    "hash": "sha224",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "00000000000000000000000000000000000000000000000000000000",
+    "message_hex": "6c5db40339c53392b560a6b3f962415ceae18e59489a80d69b262cfc3101829fb1d45b9a85cf4c8da97700dac4af855c935deb7f585301",
+    "label": "sha224-n19-1b-zero",
+    "solver": "sha224_n19_1block.c",
+    "threads": 3
+  },
+  {
+    "hash": "sha224",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "fe3ee7947a597b42114dcf5a66eee4a02cf32228e459b7a16196b49d",
+    "message_hex": "d31268cde7c89212548c9be0d0898dbb12924308666bb5849c24bbda00f509e48ea06f3887b5069382cfbe4187e4b2b51fd18b41cb4681",
+    "label": "sha224-n19-1b-cpu-target-0",
+    "solver": "sha224_n19_1block.c",
+    "threads": 3
+  },
+  {
+    "hash": "sha224",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "aeb63858fcd720d2cf18939729ffc54052e8b1afb4529cc662752f37",
+    "message_hex": "6b7b06f2f5e2b5531bb21f6c8261357483b69db0a0ac570abe386732df1d9c5c34bdca3bc1ad0c886a0d8efc04a54a016c4f394cb46a75",
+    "label": "sha224-n19-1b-cpu-target-1",
+    "solver": "sha224_n19_1block.c",
+    "threads": 3
+  },
+  {
+    "hash": "sha224",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "20d44ff2e707b1ee58662ef032e9388c259f1e1c45b5ba032d1cd03b",
+    "message_hex": "5f96ee6ca93a2e5c89fd63dcd5b935248f064c159fd7181bc1dd4459941f5d8c9f4655d62e5f996d8848f0efeeb76692def957e9e686e6",
+    "label": "sha224-n19-1b-cpu-target-2",
+    "solver": "sha224_n19_1block.c",
+    "threads": 3
+  }
+]

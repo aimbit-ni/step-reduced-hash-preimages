@@ -1,4 +1,4 @@
-"""Step-reduced FIPS 180-4 SHA-256 reference implementation, self-test, and verifier."""
+"""Step-reduced FIPS 180-4 SHA-256 and SHA-224 reference implementations, self-test, and verifiers."""
 from __future__ import annotations
 
 import hashlib
@@ -11,6 +11,11 @@ from .common import MASK32, check_neg_controls, md_pad
 SHA256_IV = (
     0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
     0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19,
+)
+
+SHA224_IV = (
+    0xC1059ED8, 0x367CD507, 0x3070DD17, 0xF70E5939,
+    0xFFC00B31, 0x68581511, 0x64F98FA7, 0xBEFA4FA4,
 )
 
 SHA256_K = (
@@ -44,9 +49,8 @@ def _rotr32(x: int, n: int) -> int:
     return ((x >> n) | (x << (32 - n))) & MASK32
 
 
-def sha256_padded(n: int, msg: bytes) -> bytes:
-    """Standard FIPS 180-4 SHA-256 truncated to `n` steps per 64-byte block."""
-    h = list(SHA256_IV)
+def _sha256_family_padded(n: int, msg: bytes, iv: tuple[int, ...], out_words: int) -> bytes:
+    h = list(iv)
     padded = md_pad(msg, big_endian=True)
     steps = min(n, 64)
     for off in range(0, len(padded), 64):
@@ -66,7 +70,17 @@ def sha256_padded(n: int, msg: bytes) -> bytes:
             hh, g, f, e = g, f, e, (d + t1) & MASK32
             d, c, b, a = c, b, a, (t1 + t2) & MASK32
         h = [(x + y) & MASK32 for x, y in zip(h, (a, b, c, d, e, f, g, hh))]
-    return struct.pack(">8I", *h)
+    return struct.pack(f">{out_words}I", *h[:out_words])
+
+
+def sha256_padded(n: int, msg: bytes) -> bytes:
+    """Standard FIPS 180-4 SHA-256 truncated to `n` steps per 64-byte block."""
+    return _sha256_family_padded(n, msg, SHA256_IV, 8)
+
+
+def sha224_padded(n: int, msg: bytes) -> bytes:
+    """Standard FIPS 180-4 SHA-224 truncated to `n` steps per 64-byte block."""
+    return _sha256_family_padded(n, msg, SHA224_IV, 7)
 
 
 def self_test() -> None:
@@ -74,9 +88,11 @@ def self_test() -> None:
         got = sha256_padded(64, msg).hex()
         assert got == want, f"FIPS 180-4 SHA-256 mismatch for {msg!r}: {got} != {want}"
         assert got == hashlib.sha256(msg).hexdigest()
+        assert sha224_padded(64, msg).hex() == hashlib.sha224(msg).hexdigest()
     for length in (55, 56, 64, 119):
         probe = bytes((37 * i + 11) & 0xFF for i in range(length))
         assert sha256_padded(64, probe).hex() == hashlib.sha256(probe).hexdigest()
+        assert sha224_padded(64, probe).hex() == hashlib.sha224(probe).hexdigest()
 
 
 def verify_sha256(fdir: Path) -> tuple[int, int]:
@@ -86,6 +102,22 @@ def verify_sha256(fdir: Path) -> tuple[int, int]:
         total += 1
         passed, _ = check_neg_controls(
             lambda m, s: sha256_padded(s, m),
+            bytes.fromhex(e["message_hex"]),
+            e["steps"],
+            64,
+            e["target_hex"],
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_sha224(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        passed, _ = check_neg_controls(
+            lambda m, s: sha224_padded(s, m),
             bytes.fromhex(e["message_hex"]),
             e["steps"],
             64,

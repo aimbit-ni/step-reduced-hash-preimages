@@ -1,4 +1,4 @@
-"""Step-reduced FIPS 180-4 SHA-512 reference implementation, self-test, and verifier."""
+"""Step-reduced FIPS 180-4 SHA-512, SHA-384, and SHA-512/256 reference implementations and verifiers."""
 from __future__ import annotations
 
 import hashlib
@@ -15,6 +15,20 @@ SHA512_IV = (
     0x3C6EF372FE94F82B, 0xA54FF53A5F1D36F1,
     0x510E527FADE682D1, 0x9B05688C2B3E6C1F,
     0x1F83D9ABFB41BD6B, 0x5BE0CD19137E2179,
+)
+
+SHA384_IV = (
+    0xCBBB9D5DC1059ED8, 0x629A292A367CD507,
+    0x9159015A3070DD17, 0x152FECD8F70E5939,
+    0x67332667FFC00B31, 0x8EB44A8768581511,
+    0xDB0C2E0D64F98FA7, 0x47B5481DBEFA4FA4,
+)
+
+SHA512_256_IV = (
+    0x22312194FC2BF72C, 0x9F555FA3C84C64C2,
+    0x2393B86B6F53B151, 0x963877195940EABD,
+    0x96283EE2A88EFFE3, 0xBE5E1E2553863992,
+    0x2B0199FC2C85B8AA, 0x0EB72DDC81C52CA2,
 )
 
 SHA512_K = (
@@ -57,9 +71,8 @@ def _sha512_pad(msg: bytes) -> bytes:
     return bytes(buf)
 
 
-def sha512_padded(n: int, msg: bytes) -> bytes:
-    """Standard FIPS 180-4 SHA-512 truncated to `n` steps per 128-byte block."""
-    h = list(SHA512_IV)
+def _sha512_family_padded(n: int, msg: bytes, iv: tuple[int, ...], out_words: int) -> bytes:
+    h = list(iv)
     padded = _sha512_pad(msg)
     steps = min(n, 80)
     for off in range(0, len(padded), 128):
@@ -79,7 +92,22 @@ def sha512_padded(n: int, msg: bytes) -> bytes:
             hh, g, f, e = g, f, e, (d + t1) & MASK64
             d, c, b, a = c, b, a, (t1 + t2) & MASK64
         h = [(x + y) & MASK64 for x, y in zip(h, (a, b, c, d, e, f, g, hh))]
-    return struct.pack(">8Q", *h)
+    return struct.pack(f">{out_words}Q", *h[:out_words])
+
+
+def sha512_padded(n: int, msg: bytes) -> bytes:
+    """Standard FIPS 180-4 SHA-512 truncated to `n` steps per 128-byte block."""
+    return _sha512_family_padded(n, msg, SHA512_IV, 8)
+
+
+def sha384_padded(n: int, msg: bytes) -> bytes:
+    """Standard FIPS 180-4 SHA-384 truncated to `n` steps per 128-byte block."""
+    return _sha512_family_padded(n, msg, SHA384_IV, 6)
+
+
+def sha512_256_padded(n: int, msg: bytes) -> bytes:
+    """Standard FIPS 180-4 SHA-512/256 truncated to `n` steps per 128-byte block."""
+    return _sha512_family_padded(n, msg, SHA512_256_IV, 4)
 
 
 def self_test() -> None:
@@ -93,9 +121,9 @@ def self_test() -> None:
         bytes((29 * i + 7) & 0xFF for i in range(239)),
     )
     for msg in probes:
-        got = sha512_padded(80, msg).hex()
-        want = hashlib.sha512(msg).hexdigest()
-        assert got == want, f"FIPS 180-4 SHA-512 mismatch for len={len(msg)}: {got} != {want}"
+        assert sha512_padded(80, msg).hex() == hashlib.sha512(msg).hexdigest()
+        assert sha384_padded(80, msg).hex() == hashlib.sha384(msg).hexdigest()
+        assert sha512_256_padded(80, msg).hex() == hashlib.new("sha512_256", msg).hexdigest()
 
 
 def verify_sha512(fdir: Path) -> tuple[int, int]:
@@ -105,6 +133,38 @@ def verify_sha512(fdir: Path) -> tuple[int, int]:
         total += 1
         passed, _ = check_neg_controls(
             lambda m, s: sha512_padded(s, m),
+            bytes.fromhex(e["message_hex"]),
+            e["steps"],
+            80,
+            e["target_hex"],
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_sha384(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        passed, _ = check_neg_controls(
+            lambda m, s: sha384_padded(s, m),
+            bytes.fromhex(e["message_hex"]),
+            e["steps"],
+            80,
+            e["target_hex"],
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_sha512_256(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        passed, _ = check_neg_controls(
+            lambda m, s: sha512_256_padded(s, m),
             bytes.fromhex(e["message_hex"]),
             e["steps"],
             80,

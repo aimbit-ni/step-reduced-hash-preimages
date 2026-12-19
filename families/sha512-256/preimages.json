@@ -1,0 +1,50 @@
+[
+  {
+    "hash": "sha512-256",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "59aeb036d0dcf527a120e8330edc950061529cc21e4ef228ddc347db1de525c3fb32b49bcd26884759d1418bd9947e1f7a89faba631d96e9ea901514d165d2713c8e58e9e322e10a055bb208252deac1e84611cb3fb89f8e3793b277ba77c69428cb0ab964436b5670c8d1bcf9cfb9",
+    "label": "sha512-256-n19-1b-zero",
+    "solver": "sha512_256_n19_1block.c",
+    "solve_time_s": 1.477,
+    "threads": 3
+  },
+  {
+    "hash": "sha512-256",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "56de5485ee9a50631fa838bc7bd0e0689caee4f4881074ec7c9f91516f3184d0",
+    "message_hex": "680016df5f49a17577f1d618db6969821547b3c42272f5bbfe2da82b1f6865abc9fae06348700d526058ad02bb0f58f795b489a94ea450ab5c591a909a3d2fc22416058ad43d4db6a6a403b308f1b76cf9cfd633c1c2e7a050a8d64d6f78b812b241b94d7dfd8e980df834f928ff74",
+    "label": "sha512-256-n19-1b-cpu-target-0",
+    "solver": "sha512_256_n19_1block.c",
+    "solve_time_s": 27.986,
+    "threads": 3
+  },
+  {
+    "hash": "sha512-256",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "a0c5f1a7d9bfe996348dfef68842e4341f39650f925bdaa55a05c0bd105b06a1",
+    "message_hex": "e95c17e8842c71e57db589f98216df0320f3d711455832450f5c7ea3f3a2f3c18b7a54617a5b8590f1b198d342ea4de97bab7a9781054d311487ecb66c40181adc494bb35b63491f1b8947bb038969bf4eb97214fe2f820c0525cddd8deaec8c940b7254205081ef5bbada4f5a9b93",
+    "label": "sha512-256-n19-1b-cpu-target-1",
+    "solver": "sha512_256_n19_1block.c",
+    "solve_time_s": 0.138,
+    "threads": 3
+  },
+  {
+    "hash": "sha512-256",
+    "steps": 19,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "27538071900ad9e6df6eb31fb59bc7c27da32fa77eba4541ef048a5f4e015eb3",
+    "message_hex": "57f6642d44612a67b785878098691a1dde9b65536368f16be5b0554ee5a43cd16753e1e804c6c8246937eb5eae0c36db70ee8654198794297fdfb50d17792d710b85df41814488b2204a44ce2fe5a9b4f5020835ff4197f39c4ee55c3fea5aea872e1e88ee50c2a8599e041ef8e9a4",
+    "label": "sha512-256-n19-1b-cpu-target-2",
+    "solver": "sha512_256_n19_1block.c",
+    "solve_time_s": 1.029,
+    "threads": 3
+  }
+]

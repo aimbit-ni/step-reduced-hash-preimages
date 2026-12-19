@@ -1,0 +1,50 @@
+[
+  {
+    "hash": "haval-256-5",
+    "steps": 52,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "3bc9e1ef59e401ffed7543092d76abb7974a7ab9be6b31e7d5f86c61ad3c24f0b1c4d1b446374b068f4c7b39124c46f5a3e6996cb7e748fbef4fd5c4750aa69762267195a12d3c73ea3e49560e4ea6a585b84554065eee55cbab6eceffffffff69b5aa7cd50a3585000000009edde86c01000000d2",
+    "label": "haval2565-n52-zero",
+    "solver": "haval5_n52_1block.c",
+    "solve_time_s": 12.053,
+    "threads": 3
+  },
+  {
+    "hash": "haval-256-5",
+    "steps": 52,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "d5a810049e178e71d4ff2186b91451a6385b59babfe912879ff0409594748c3d",
+    "message_hex": "e7699cdc160c37e7860d3c289d92e580b92be02e4f477b62759c5a6b0cd7af295dd4dfaee38b545ca51fbf5c9f9f59b4e63e250dc22ecc945dfcbcfa6e56ff8bf2ee89a8a98fbea274725fe585514ab91018fb752046988069311c1affffffffd70b9bd7773dd5c900000000f874feaa0100000084",
+    "label": "haval2565-n52-cpu-target-0",
+    "solver": "haval5_n52_1block.c",
+    "solve_time_s": 38.609,
+    "threads": 3
+  },
+  {
+    "hash": "haval-256-5",
+    "steps": 52,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "445290cafff7cb5df16bfc2d0bd490bd7d3164ccf3c8bf863f29fa99aa56310c",
+    "message_hex": "f6a4801359c3ffadd216a029790d9a8f249082f88cff82fa87f83f6ae1187037711e7ee715cfe6a9b5a6adae9efbb1b42fc954809d7af01ba516553c64bf6993754ee201486f34d7fbe6331e6306095d5e9e320552695116c6ae1082ffffffffdd9cbc110f41cc6a00000000141f210f0100000040",
+    "label": "haval2565-n52-cpu-target-1",
+    "solver": "haval5_n52_1block.c",
+    "solve_time_s": 62.167,
+    "threads": 3
+  },
+  {
+    "hash": "haval-256-5",
+    "steps": 52,
+    "mode": "padded_full_hash",
+    "message_bytes": 117,
+    "target_hex": "54d45ecc1b1807d2027d52a1e0c9d8e7dfd22101f0b564b6ff64b2b8877afc3f",
+    "message_hex": "d6162d9359d42a301c6828a79c1b93e7f6cae2e9f358cde869e25d2aaec99308a4bab738e421da9e9f2f7d33670363fabac439a3203d5671e78436bd90626a7e0620e1fb17f4ef515569721ee5d82c16eac968026ddbe7632a78091affffffffeabd72cef557aecc0000000071628948010000006a",
+    "label": "haval2565-n52-cpu-target-2",
+    "solver": "haval5_n52_1block.c",
+    "solve_time_s": 6.016,
+    "threads": 3
+  }
+]

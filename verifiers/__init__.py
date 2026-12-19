@@ -1,9 +1,9 @@
-"""Unified zero-dependency verifier package for all 26 step-reduced hash families."""
+"""Unified zero-dependency verifier package for all 32 step-reduced hash families."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import ascon, blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha3, sha512, sm3, whirlpool
+from . import ascon, blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha3, sha512, sm3, tiger, whirlpool
 
 FAMILIES = (
     "md5",
@@ -13,6 +13,8 @@ FAMILIES = (
     "haval-128-3",
     "haval-256-4",
     "haval-128-4",
+    "haval-256-5",
+    "haval-128-5",
     "has160",
     "ripemd-320",
     "ripemd-256",
@@ -22,7 +24,10 @@ FAMILIES = (
     "sha0",
     "sha1v",
     "sha256",
+    "sha224",
     "sha512",
+    "sha384",
+    "sha512-256",
     "sm3",
     "blake2s",
     "blake2b",
@@ -32,6 +37,7 @@ FAMILIES = (
     "shake128",
     "ascon-xof128",
     "whirlpool",
+    "tiger",
 )
 
 _VERIFIERS = {
@@ -42,6 +48,8 @@ _VERIFIERS = {
     "haval-128-3": haval.verify_haval1283,
     "haval-256-4": haval.verify_haval2564,
     "haval-128-4": haval.verify_haval1284,
+    "haval-256-5": haval.verify_haval2565,
+    "haval-128-5": haval.verify_haval1285,
     "has160": has160.verify_has160,
     "ripemd-320": ripemd.verify_ripemd320,
     "ripemd-256": ripemd.verify_ripemd256,
@@ -51,7 +59,10 @@ _VERIFIERS = {
     "sha0": sha0.verify_sha0,
     "sha1v": sha1v.verify_sha1v,
     "sha256": sha256.verify_sha256,
+    "sha224": sha256.verify_sha224,
     "sha512": sha512.verify_sha512,
+    "sha384": sha512.verify_sha384,
+    "sha512-256": sha512.verify_sha512_256,
     "sm3": sm3.verify_sm3,
     "blake2s": blake.verify_blake2s,
     "blake2b": blake.verify_blake2b,
@@ -61,6 +72,7 @@ _VERIFIERS = {
     "shake128": sha3.verify_shake128,
     "ascon-xof128": ascon.verify_ascon_xof128,
     "whirlpool": whirlpool.verify_whirlpool,
+    "tiger": tiger.verify_tiger,
 }
 
 
@@ -80,12 +92,13 @@ def self_test() -> None:
     sha3.self_test()
     ascon.self_test()
     whirlpool.self_test()
+    tiger.self_test()
     print(
         "self-test ok: RFC 1321 (MD5 + Zaikin N29), RFC 1320 (MD4), RFC 1319 (MD2), "
-        "TTAS HAS-160, RIPEMD-320/256/160/128, HAVAL-256/128 (3-pass & 4-pass), "
-        "FIPS 180 SHA-0, FIPS 180-4 SHA-1/SHA-256/SHA-512, GB/T 32905-2016 SM3, "
-        "RFC 7693 BLAKE2s/BLAKE2b & BLAKE3, FIPS 202 SHA-3/SHAKE128, NIST SP 800-232 Ascon, "
-        "ISO/IEC 10118-3 Whirlpool"
+        "TTAS HAS-160, RIPEMD-320/256/160/128, HAVAL-256/128 (3/4/5-pass), "
+        "FIPS 180 SHA-0, FIPS 180-4 SHA-1/SHA-256/SHA-224/SHA-512/SHA-384/SHA-512/256, "
+        "GB/T 32905-2016 SM3, RFC 7693 BLAKE2s/BLAKE2b & BLAKE3, FIPS 202 SHA-3/SHAKE128, "
+        "NIST SP 800-232 Ascon, ISO/IEC 10118-3 Whirlpool, Tiger"
     )
 
 
