@@ -1,5 +1,5 @@
 /*
- * n33t_bitdp.c — Two-Stage Bit-DP + Explicit-C19 Algebraic Breakthrough Solver
+ * n33t_bitdp.c — Two-Stage Bit-DP + Explicit-C19 Algebraic Solver
  * for 1-block (64-byte) 33-step MD5 Arbitrary-Target Preimages (CPU-first, C11 + NEON/SSE4.1).
  *
  * Algebraic improvements over baseline N33-T (n33t_portable.c: C19 Bit-DP + forward Q17 sweep

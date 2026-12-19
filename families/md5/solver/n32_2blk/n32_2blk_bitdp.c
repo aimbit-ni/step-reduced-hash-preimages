@@ -1,8 +1,8 @@
 /*
- * n32_2blk_bitdp.c — Two-Stage Bit-DP Algebraic Breakthrough Solver for
+ * n32_2blk_bitdp.c — Two-Stage Bit-DP Algebraic Solver for
  * 2-block (128-byte) 32-step MD5 Preimages (CPU-first, ARM64 NEON / x86_64 SSE4.1).
  *
- * Breakthrough over baseline n32_2blk (W0=8, 256 4-block guesses, ~2^40 work, 7,690s on 3T M1 Max):
+ * Algebraic improvement over baseline n32_2blk (W0=8, 256 4-block guesses, ~2^40 work, 7,690s on 3T M1 Max):
  *   Replaces forward Q17 sweep + W0=8 (256 guesses) with exact Two-Stage Bit-DP:
  *     Stage 1: 4-state (b, c) signed-digit Bit-DP finding ALL delta = Q7 - Q6 with wt(Q6 ^ Q7) <= W0
  *              (W0 = 2 => <= 4 guesses [64x fewer!], W0 = 3 => <= 8 guesses [32x fewer!])
@@ -657,7 +657,7 @@ static uint32_t check_c16_31_mask(const uint32_t *Q) {
 }
 
 /* ============================================================================
- * TWO-STAGE EXACT BIT-DP (THE ALGEBRAIC BREAKTHROUGH)
+ * TWO-STAGE EXACT BIT-DP SOLVER
  * ============================================================================ */
 
 /* --- Stage 2 LUT: 3-carry Q6 -> Q17 (Q15 = 0xFFFFFFFF in n32_2blk -> q15_b = 1 always!) ---
