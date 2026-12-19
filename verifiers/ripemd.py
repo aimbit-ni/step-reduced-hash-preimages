@@ -1,4 +1,4 @@
-"""Step-reduced RIPEMD-320, RIPEMD-256, RIPEMD-160, and RIPEMD-128 reference implementations and verifiers."""
+"""Step-reduced RIPEMD-320, RIPEMD-256, RIPEMD-160, RIPEMD-128, and Original RIPEMD (1992) verifiers."""
 from __future__ import annotations
 
 import json
@@ -40,6 +40,19 @@ _RMD160_SL = _RMD256_SL + (9, 15, 5, 11, 6, 8, 13, 12, 5, 12, 13, 14, 11, 8, 5, 
 _RMD160_SR = _RMD256_SR + (8, 5, 12, 9, 12, 5, 14, 6, 8, 13, 6, 5, 15, 13, 11, 11)
 _RMD160_KL = (0x00000000, 0x5A827999, 0x6ED9EBA1, 0x8F1BBCDC, 0xA953FD4E)
 _RMD160_KR = (0x50A28BE6, 0x5C4DD124, 0x6D703EF3, 0x7A6D76E9, 0x00000000)
+
+_RMD0_RL = (
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    7, 4, 13, 1, 10, 6, 15, 3, 12, 0, 9, 5, 14, 2, 11, 8,
+    3, 10, 2, 4, 9, 15, 8, 1, 14, 7, 0, 6, 11, 13, 5, 12,
+)
+_RMD0_SL = (
+    11, 14, 15, 12, 5, 8, 7, 9, 11, 13, 14, 15, 6, 7, 9, 8,
+    7, 6, 8, 13, 11, 9, 7, 15, 7, 12, 15, 9, 7, 11, 13, 12,
+    11, 13, 14, 7, 14, 9, 13, 15, 6, 8, 13, 6, 12, 5, 7, 5,
+)
+_RMD0_KL = (0x00000000, 0x5A827999, 0x6ED9EBA1)
+_RMD0_KR = (0x50A28BE6, 0x00000000, 0x5C4DD124)
 
 
 def _rmd_f(rnd: int, x: int, y: int, z: int) -> int:
@@ -282,6 +295,52 @@ def ripemd320_padded(n: int, msg: bytes) -> bytes:
     return struct.pack("<10I", *h)
 
 
+def _rmd0_f(rnd: int, x: int, y: int, z: int) -> int:
+    if rnd == 0:
+        return ((x & y) | ((~x & MASK32) & z)) & MASK32
+    if rnd == 1:
+        return ((x & y) | (x & z) | (y & z)) & MASK32
+    return (x ^ y ^ z) & MASK32
+
+
+def _rmd0_compress_state(h: list[int], block: bytes, steps: int) -> list[int]:
+    m = struct.unpack("<16I", block)
+    al, bl, cl, dl = h
+    ar, br, cr, dr = h
+    for t in range(min(steps, 48)):
+        rnd = t // 16
+        w = m[_RMD0_RL[t]]
+        s = _RMD0_SL[t]
+        tl = rotl32((al + _rmd0_f(rnd, bl, cl, dl) + w + _RMD0_KL[rnd]) & MASK32, s)
+        al, dl, cl, bl = dl, cl, bl, tl
+        tr = rotl32((ar + _rmd0_f(rnd, br, cr, dr) + w + _RMD0_KR[rnd]) & MASK32, s)
+        ar, dr, cr, br = dr, cr, br, tr
+    return [
+        (h[1] + cl + dr) & MASK32,
+        (h[2] + dl + ar) & MASK32,
+        (h[3] + al + br) & MASK32,
+        (h[0] + bl + cr) & MASK32,
+    ]
+
+
+def ripemd0_compress(n: int, block: bytes) -> bytes:
+    """Single 64-byte block Original RIPEMD (RIPE 1992) compression truncated to `n` steps per branch."""
+    if len(block) != 64:
+        raise ValueError(f"block must be 64 bytes, got {len(block)}")
+    h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476]
+    return struct.pack("<4I", *_rmd0_compress_state(h, block, min(n, 48)))
+
+
+def ripemd0_padded(n: int, msg: bytes) -> bytes:
+    """Original RIPEMD (RIPE 1992) truncated to `n` steps per branch (48 full)."""
+    h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476]
+    padded = md_pad(msg, big_endian=False)
+    steps = min(n, 48)
+    for off in range(0, len(padded), 64):
+        h = _rmd0_compress_state(h, padded[off : off + 64], steps)
+    return struct.pack("<4I", *h)
+
+
 def self_test() -> None:
     assert ripemd320_padded(80, b"").hex() == "22d65d5661536cdc75c1fdf5c6de7b41b9f27325ebc61e8557177d705a0ec880151c3a32a00899b8"
     assert ripemd320_padded(80, b"abc").hex() == "de4c01b3054f8930a79d09ae738e92301e5a17085beffdc1b8d116713e74f82fa942d64cdbc4682d"
@@ -293,6 +352,8 @@ def self_test() -> None:
     assert ripemd128_padded(64, b"").hex() == "cdf26213a150dc3ecb610f18f6b38b46"
     assert ripemd128_padded(64, b"abc").hex() == "c14a12199c66e4ba84636b0f69144c77"
     assert ripemd128_padded(64, b"message digest").hex() == "9e327b3d6e523062afc1132d7df9d1b8"
+    assert ripemd0_padded(48, b"").hex() == "9f73aa9b372a9dacfb86a6108852e2d9"
+    assert ripemd0_padded(48, b"abc").hex() == "3f14bad4c2f9b0ea805e5485d3d6882d"
 
 
 def verify_ripemd320(fdir: Path) -> tuple[int, int]:
@@ -353,6 +414,23 @@ def verify_ripemd128(fdir: Path) -> tuple[int, int]:
         )
         passed, _ = check_neg_controls(
             fn, bytes.fromhex(e["message_hex"]), e["steps"], 64, e["target_hex"]
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_ripemd0(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        fn = (
+            (lambda m, s: ripemd0_compress(s, m))
+            if e.get("mode") == "ripemd0-compress"
+            else (lambda m, s: ripemd0_padded(s, m))
+        )
+        passed, _ = check_neg_controls(
+            fn, bytes.fromhex(e["message_hex"]), e["steps"], 48, e["target_hex"]
         )
         ok += int(passed)
     return ok, total

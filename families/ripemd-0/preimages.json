@@ -1,0 +1,50 @@
+[
+  {
+    "hash": "ripemd-0",
+    "steps": 18,
+    "mode": "ripemd0-compress",
+    "message_bytes": 64,
+    "target_hex": "00000000000000000000000000000000",
+    "message_hex": "68ad2e4714bc59749348f8ba5d36b49a815aa17aac480000529c73d1d5d8c8f320f698ee686f9670cf2ed949c4a9ed1aee25a1b43d7c2e4d8bdfc70874aaf227",
+    "label": "rmd0-n18-zero",
+    "solve_time_s": 4.017,
+    "threads": 3,
+    "solver": "rmd0_unpadded_n18.c"
+  },
+  {
+    "hash": "ripemd-0",
+    "steps": 18,
+    "mode": "ripemd0-compress",
+    "message_bytes": 64,
+    "target_hex": "2c17a6fa0933a0390526976d9e32987f",
+    "message_hex": "ec551a04bc626a8a7f8a4f7b2afb2d3e9bf8a6b374ef0000a17655f30fbb541560e2193d7c472e911c91e2649543d2b0f0fb7d78d7b3afb6f908520711a9f65f",
+    "label": "rmd0-n18-cpu-target-0",
+    "solve_time_s": 2.465,
+    "threads": 3,
+    "solver": "rmd0_unpadded_n18.c"
+  },
+  {
+    "hash": "ripemd-0",
+    "steps": 18,
+    "mode": "ripemd0-compress",
+    "message_bytes": 64,
+    "target_hex": "3c35eb8b970334ca97f6448e1d703fb8",
+    "message_hex": "7b724c2deda9f1f629385a043c8376ac6c5408ca2b780000b76bd785ac7a624783366ad0ca55cc94b5276e0929ae42b6d8564c0b060f70c2b2b62f955435d02c",
+    "label": "rmd0-n18-cpu-target-1",
+    "solve_time_s": 5.141,
+    "threads": 3,
+    "solver": "rmd0_unpadded_n18.c"
+  },
+  {
+    "hash": "ripemd-0",
+    "steps": 18,
+    "mode": "ripemd0-compress",
+    "message_bytes": 64,
+    "target_hex": "3753d1e51852f647c8f4aa986801fc36",
+    "message_hex": "ab3188f365e3d8ba5a3d04e8bcd43cee13ceb245366c0000db1bd7b94345de388002fcf3e9bb73abe430d8c28792083bd1de9f585dc16d6bce9c23ff027dfade",
+    "label": "rmd0-n18-cpu-target-2",
+    "solve_time_s": 25.338,
+    "threads": 3,
+    "solver": "rmd0_unpadded_n18.c"
+  }
+]
