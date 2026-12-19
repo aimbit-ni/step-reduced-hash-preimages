@@ -87,6 +87,45 @@ def ripemd256_padded(n: int, msg: bytes) -> bytes:
     return struct.pack("<8I", *h)
 
 
+def ripemd160_compress(n: int, block: bytes) -> bytes:
+    """Single 64-byte block RIPEMD-160 compression truncated to `n` steps per branch (no padding)."""
+    if len(block) != 64:
+        raise ValueError(f"block must be 64 bytes, got {len(block)}")
+    h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0]
+    m = struct.unpack("<16I", block)
+    left, right = list(h), list(h)
+    for step in range(min(n, 80)):
+        rnd = step // 16
+        al, bl, cl, dl, el = left
+        tl = (
+            rotl32(
+                (al + _rmd_f(rnd, bl, cl, dl) + m[_RMD160_RL[step]] + _RMD160_KL[rnd]) & MASK32,
+                _RMD160_SL[step],
+            )
+            + el
+        ) & MASK32
+        left = [el, tl, bl, rotl32(cl, 10), dl]
+        ar, br, cr, dr, er = right
+        tr = (
+            rotl32(
+                (ar + _rmd_f(4 - rnd, br, cr, dr) + m[_RMD160_RR[step]] + _RMD160_KR[rnd]) & MASK32,
+                _RMD160_SR[step],
+            )
+            + er
+        ) & MASK32
+        right = [er, tr, br, rotl32(cr, 10), dr]
+    al, bl, cl, dl, el = left
+    ar, br, cr, dr, er = right
+    out = [
+        (h[1] + cl + dr) & MASK32,
+        (h[2] + dl + er) & MASK32,
+        (h[3] + el + ar) & MASK32,
+        (h[4] + al + br) & MASK32,
+        (h[0] + bl + cr) & MASK32,
+    ]
+    return struct.pack("<5I", *out)
+
+
 def ripemd160_padded(n: int, msg: bytes) -> bytes:
     h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0]
     padded = md_pad(msg, big_endian=False)
@@ -290,8 +329,13 @@ def verify_ripemd160(fdir: Path) -> tuple[int, int]:
     total = 0
     for e in json.loads((fdir / "preimages.json").read_text()):
         total += 1
+        fn = (
+            (lambda m, s: ripemd160_compress(s, m))
+            if e.get("mode") == "ripemd160-compress"
+            else (lambda m, s: ripemd160_padded(s, m))
+        )
         passed, _ = check_neg_controls(
-            lambda m, s: ripemd160_padded(s, m), bytes.fromhex(e["message_hex"]), e["steps"], 80, e["target_hex"]
+            fn, bytes.fromhex(e["message_hex"]), e["steps"], 80, e["target_hex"]
         )
         ok += int(passed)
     return ok, total

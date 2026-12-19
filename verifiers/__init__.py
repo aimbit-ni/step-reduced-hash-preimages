@@ -1,9 +1,9 @@
-"""Unified zero-dependency verifier package for all 25 step-reduced hash families."""
+"""Unified zero-dependency verifier package for all 26 step-reduced hash families."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import ascon, blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha3, sha512, sm3
+from . import ascon, blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha3, sha512, sm3, whirlpool
 
 FAMILIES = (
     "md5",
@@ -31,6 +31,7 @@ FAMILIES = (
     "sha3-224",
     "shake128",
     "ascon-xof128",
+    "whirlpool",
 )
 
 _VERIFIERS = {
@@ -59,6 +60,7 @@ _VERIFIERS = {
     "sha3-224": sha3.verify_sha3_224,
     "shake128": sha3.verify_shake128,
     "ascon-xof128": ascon.verify_ascon_xof128,
+    "whirlpool": whirlpool.verify_whirlpool,
 }
 
 
@@ -77,11 +79,13 @@ def self_test() -> None:
     blake.self_test()
     sha3.self_test()
     ascon.self_test()
+    whirlpool.self_test()
     print(
         "self-test ok: RFC 1321 (MD5 + Zaikin N29), RFC 1320 (MD4), RFC 1319 (MD2), "
         "TTAS HAS-160, RIPEMD-320/256/160/128, HAVAL-256/128 (3-pass & 4-pass), "
         "FIPS 180 SHA-0, FIPS 180-4 SHA-1/SHA-256/SHA-512, GB/T 32905-2016 SM3, "
-        "RFC 7693 BLAKE2s/BLAKE2b & BLAKE3, FIPS 202 SHA-3/SHAKE128, NIST SP 800-232 Ascon"
+        "RFC 7693 BLAKE2s/BLAKE2b & BLAKE3, FIPS 202 SHA-3/SHAKE128, NIST SP 800-232 Ascon, "
+        "ISO/IEC 10118-3 Whirlpool"
     )
 
 

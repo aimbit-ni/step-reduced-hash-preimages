@@ -80,5 +80,53 @@
     "qualification": "4/4 random (T4 GPU, 2^40.0 AddVar)",
     "role": "random_sha256_4",
     "solve_time_s": 121.0
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 13,
+    "mode": "ripemd160-compress",
+    "message_bytes": 64,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "2a3574f847688f74b55be14a3278e09f6c0c8a1b2e9c38b6805e65fcc1f212c84a5571b85183fe381ec8df869383c3a76ee8d1156bfb9f35e50bc97eaea4b1f8",
+    "label": "ripemd160-n13-compress-zero",
+    "solve_time_s": 1.301,
+    "threads": 3,
+    "solver": "ripemd160_n13_compress_solver.c"
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 13,
+    "mode": "ripemd160-compress",
+    "message_bytes": 64,
+    "target_hex": "04acbf77cb63c3d9578b643391e646cb926c650c",
+    "message_hex": "b1892040ee0fabb8b38d8f1f3ba0f7653176c42d72589cfa7f2c2e64a3f2b6f7ccda3c4998f31df2db6cb45fd53597275f1641ef69fce6d62beb0a066da66d94",
+    "label": "ripemd160-n13-compress-cpu-target-0",
+    "solve_time_s": 12.183,
+    "threads": 3,
+    "solver": "ripemd160_n13_compress_solver.c"
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 13,
+    "mode": "ripemd160-compress",
+    "message_bytes": 64,
+    "target_hex": "9619b552bc4c8de481e46f2fe9b620e6a9a4a062",
+    "message_hex": "c0fabe62c67283b22ef7d2df7406a661977f7698e70388f2c942a230cb33a39ae9aac6e564e0c70521de3dff3dd6e347f94553c2c6fd5b6634c9d27ec914e205",
+    "label": "ripemd160-n13-compress-cpu-target-1",
+    "solve_time_s": 10.809,
+    "threads": 3,
+    "solver": "ripemd160_n13_compress_solver.c"
+  },
+  {
+    "hash": "ripemd-160",
+    "steps": 13,
+    "mode": "ripemd160-compress",
+    "message_bytes": 64,
+    "target_hex": "31956427fd8b9e2831b5663743de6a46c66a6833",
+    "message_hex": "8e99a03cd4a72eebe3022a41b0d551553ca8fdb5f547e9a1939ed716ca7b43ac2fb7d711b2c8311133e7a52e9d4a956b14c561f435aab2f7811a691ccbd3fbe8",
+    "label": "ripemd160-n13-compress-cpu-target-2",
+    "solve_time_s": 4.584,
+    "threads": 3,
+    "solver": "ripemd160_n13_compress_solver.c"
   }
 ]
