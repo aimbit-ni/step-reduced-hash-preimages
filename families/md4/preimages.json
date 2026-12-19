@@ -178,8 +178,64 @@
     "steps": 34,
     "convention": "physical_no_feedforward",
     "target_hex": "38a6f1292f6919039e4c9fcc71d050a5",
-    "note": "Q12..Q14,Q16..Q18,Q20..Q22,Q24..Q26=Q31, 4-word reduced CNF (CaDiCaL153), uniform 128-bit target Random(202609270834)",
+    "note": "Periodic Round-2 group M=Q31=0x0319692f (md4_n34.c, full 2^32 sweep: 10T 1.016 s [4.23 B/s], 1T 6.924 s [0.62 B/s], q27=0x6c846919, zero SAT)",
     "block_hex": "2ee1ad7f2ee1ad7f2ee1ad7f6225bbb5527f6317527f6317527f6317f35b488cbd40cc36bd40cc36bd40cc3655844545f3794262bb4dbee193bebeb8916dd9d5"
+  },
+  {
+    "steps": 34,
+    "convention": "physical_no_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Periodic Round-2 group M=v (md4_n34.c, 8T M1 Max: 1.153 s, 4.51 B/s, anchor=0x9e3779b9, q27=0x34b268b5), canonical all-zero target",
+    "block_hex": "2c82d59c2c82d59c2c82d59c85982f1ec24e0036c24e0036c24e003626e76dbdb1aedd45b1aedd45b1aedd4509a03dde1f011d136911fe8e14fe94572ef9c267"
+  },
+  {
+    "steps": 34,
+    "convention": "physical_no_feedforward",
+    "target_hex": "0bd357843dc76c8d6035a928a38d56c8",
+    "note": "Periodic Round-2 group M=Q31=0x8d6cc73d (md4_n34.c, 8T M1 Max: 0.139 s, 4.45 B/s, q27=0x23b52136), SHA-256('md4-phys-n34-0')[:16]",
+    "block_hex": "d490513cd490513cd490513cf6d396cb265e0f77265e0f77265e0f776b491c0950ae6a2950ae6a2950ae6a2946b28fc41c8c7911722d6b2437b47d352d6b27b3"
+  },
+  {
+    "steps": 34,
+    "convention": "physical_no_feedforward",
+    "target_hex": "f1ff55518d5ffecdb5fbde9c4ad2747a",
+    "note": "Periodic Round-2 group M=Q31=0xcdfe5f8d (md4_n34.c, 8T M1 Max: 0.133 s, 4.43 B/s, q27=0x22530807), SHA-256('md4-phys-n34-1')[:16]",
+    "block_hex": "3e9340c33e9340c33e9340c359feed9149baf07749baf07749baf077394030b37cc667d07cc667d07cc667d0506e0a4ff78bf59f8f1f4fc034287babad35cab9"
+  },
+  {
+    "steps": 34,
+    "convention": "physical_no_feedforward",
+    "target_hex": "82c1c8e34f5398a47a0eebf48303176f",
+    "note": "Periodic Round-2 group M=Q31=0xa498534f (md4_n34.c, 8T M1 Max: 0.806 s, 4.51 B/s, q27=0xd8479742), SHA-256('md4-phys-n34-2')[:16]",
+    "block_hex": "32eadf5032eadf5032eadf50d49676d663a271d963a271d963a271d986b66fedf22b1f04f22b1f04f22b1f044c1118656236dbd8c6bcb9bcf7cf59856c756796"
+  },
+  {
+    "steps": 34,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Periodic Round-2 group M=Q31=0xefcdab8a (md4_n34.c, 8T M1 Max: 0.304 s, 4.48 B/s, q27=0x4fbdaa42), canonical all-zero target",
+    "block_hex": "c4e4db23c4e4db23c4e4db231eb35d54af9c601daf9c601daf9c601daa3e5b9728165a8b28165a8b28165a8b01aebec1f2206d8d27bfc014e9c340f7947b5e80"
+  },
+  {
+    "steps": 34,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "670a2c165cf754a501f895fbdce9753b",
+    "note": "Periodic Round-2 group M=v (md4_n34.c, 8T M1 Max: 1.586 s, 4.36 B/s, anchor=0x9e3779b9, q27=0x9b85b88d), SHA-256('md4-roll-n34-0')[:16]",
+    "block_hex": "2c82d59c2c82d59c2c82d59c5ddb23dcc24e0036c24e0036c24e003627b90befb1aedd45b1aedd45b1aedd45e0bff82009f0a3a1931cadb93988483bb4648228"
+  },
+  {
+    "steps": 34,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "808a71e585983c2b9295d907697b8ae9",
+    "note": "Periodic Round-2 group M=v (md4_n34.c, 8T M1 Max: 1.259 s, 4.28 B/s, anchor=0x9e3779b9, q27=0x3fb86e56), SHA-256('md4-roll-n34-1')[:16]",
+    "block_hex": "2c82d59c2c82d59c2c82d59c6d336324c24e0036c24e0036c24e0036f97998c8b1aedd45b1aedd45b1aedd459dfc4bac950193a76af999f473f2db2f85bbb642"
+  },
+  {
+    "steps": 34,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "190ee7a5999cf0f65483756cbf024cef",
+    "note": "Periodic Round-2 group M=Q31=0xdf19ae49 (md4_n34.c, 8T M1 Max: 0.846 s, 4.29 B/s, q27=0xd793e320), SHA-256('md4-roll-n34-2')[:16]",
+    "block_hex": "9e5f2d239e5f2d239e5f2d23d781eda847f7423647f7423647f742367f5e1f0eacb6390cacb6390cacb6390cef68e772194bc4b99d876962d1019ad400d48e21"
   },
   {
     "steps": 35,
@@ -243,6 +299,174 @@
     "target_hex": "7abd2948b1764e4093ee2e60b1995d63",
     "note": "Round-1 10-binding family G40W (md4_n40.c, 2^32.0 sweep), random SHA-256 target md4-phys-n40-3 (8T: 4.740 s)",
     "block_hex": "72b5f93d56d40d5379777777eda8642076543210bce6e3220100000001000000000000005cdac16501000000010000000000000005f8ec140000000002a6c160"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 12.010 s, 1.31 B/s), canonical all-zero target",
+    "block_hex": "00000000010000007977777784f5e40e01000000ffffffffffffffff5bc80380010000000100000000000000f822bb89010000000100000072ac0967e795077c"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "47a8d89d1d92351d98530910683658f0",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 3.661 s, 1.32 B/s), SHA-256('md4-phys-n41-0')[:16]",
+    "block_hex": "0000000001000000797777770292d2b101000000ffffffffffffffff340da6b401000000010000000000000088ec65ce0100000001000000e9c2029b3006f55a"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e3128095bf3721a62a3c16aa80e3250b",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 1.830 s, 1.28 B/s), SHA-256('md4-phys-n41-1')[:16]",
+    "block_hex": "000000000100000079777777511428ee01000000ffffffffffffffff37182d2201000000010000000000000031755f35010000000100000041b4aa1ed3cfee4f"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "85ae2ec8ecaa19f025d3946de182f00c",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 2.329 s, 1.33 B/s), SHA-256('md4-phys-n41-2')[:16]",
+    "block_hex": "0000000001000000797777771f94b60501000000ffffffffffffffff68289ef2010000000100000000000000c3f23a940100000001000000ff3c10784fa0b4d6"
+  },
+  {
+    "steps": 41,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 0.008 s, 1.14 B/s), canonical all-zero target",
+    "block_hex": "000000000100000079777777228484db01000000ffffffffffffffffc6518400010000000100000000000000f69cb4ab010000000100000016b7ec50a7868ad5"
+  },
+  {
+    "steps": 41,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "f533178a533de4cd77ed7dff50b28a74",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 2.404 s, 1.30 B/s), SHA-256('md4-roll-n41-0')[:16]",
+    "block_hex": "000000000100000079777777ba86186a01000000ffffffffffffffff7e0729a80100000001000000000000008d2e4b0a0100000001000000c099d16cbd7f401c"
+  },
+  {
+    "steps": 41,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "6a73a97bb9addb0ea8f0cc7b25a2bedf",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 0.019 s, 1.28 B/s), SHA-256('md4-roll-n41-1')[:16]",
+    "block_hex": "00000000010000007977777776d7b1dc01000000ffffffffffffffff6b1131ff010000000100000000000000179c33cc0100000001000000c641789f21abbc8d"
+  },
+  {
+    "steps": 41,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "7e8a8fe3716b3ca326d1a2f360af3ef4",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 13.893 s, 1.32 B/s), SHA-256('md4-roll-n41-2')[:16]",
+    "block_hex": "000000000100000079777777229e52a301000000ffffffffffffffff2d02ee3701000000010000000000000035c3e2bd0100000001000000fe5a585c8d07c102"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 2.286 s, 1.29 B/s), canonical all-zero target",
+    "block_hex": "0000000001000000797777770db1ba7d01000000ffffffffffffffff4024c548010000000100000000000000a773f6da010000000100000046fb3c9173d1deb0"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3e8b33a62692505035a90984947219b6",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 0.345 s, 1.29 B/s), SHA-256('md4-phys-n42-0')[:16]",
+    "block_hex": "000000000100000079777777c71c956d01000000ffffffffffffffffc6d245ba0100000001000000000000000f6df4310100000001000000a1f833c5de584829"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "604d518f76a4a1694d3ae746c7623fa8",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 7.893 s, 1.30 B/s), SHA-256('md4-phys-n42-1')[:16]",
+    "block_hex": "00000000010000007977777710912a1b01000000ffffffffffffffffe2a43b4d010000000100000000000000062000ef0100000001000000e48a9396bc4607b9"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "4db641fbc4e6abe45dea19a9edbf2507",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 3.704 s, 1.33 B/s), SHA-256('md4-phys-n42-2')[:16]",
+    "block_hex": "000000000100000079777777150b1dae01000000ffffffffffffffff102913a10100000001000000000000004f39446b010000000100000031ebf583c58036da"
+  },
+  {
+    "steps": 42,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 2.005 s, 1.27 B/s), canonical all-zero target",
+    "block_hex": "00000000010000007977777748a143b901000000ffffffffffffffff1590345001000000010000000000000049b6088e0100000001000000d81c2f518c483a8f"
+  },
+  {
+    "steps": 42,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "e7571d8a20e788fbd4bfcce6981c1c63",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 1.824 s, 1.22 B/s), SHA-256('md4-roll-n42-0')[:16]",
+    "block_hex": "000000000100000079777777dd612eaa01000000ffffffffffffffff673c7bd50100000001000000000000000f86d5650100000001000000732a6c11193a03c0"
+  },
+  {
+    "steps": 42,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "6c32d91509d42f5434e9f291f1608518",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 0.893 s, 1.24 B/s), SHA-256('md4-roll-n42-1')[:16]",
+    "block_hex": "00000000010000007977777790e6da9b01000000ffffffffffffffff28d8d4bb0100000001000000000000004d94579e0100000001000000fb2a5069d70c806c"
+  },
+  {
+    "steps": 42,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "46abc68e57a500bedfca86d6f93f2bc7",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 3.827 s, 1.33 B/s), SHA-256('md4-roll-n42-2')[:16]",
+    "block_hex": "0000000001000000797777772f9adc2401000000ffffffffffffffff4fcb68d1010000000100000000000000d472bbbb0100000001000000f65636d6781c758c"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 1.012 s, 1.24 B/s), canonical all-zero target",
+    "block_hex": "0000000001000000797777772de46e3d01000000ffffffffffffffffdf190bae010000000100000000000000fc8510dd010000000100000004e2b701ee6fe2fe"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "ad55ef88c721b143b369f8b6f19808a6",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 4.470 s, 1.22 B/s), SHA-256('md4-phys-n43-0')[:16]",
+    "block_hex": "000000000100000079777777b123c50101000000ffffffffffffffff1b6b762801000000010000000000000021d72d010100000001000000659cda38ffb1507e"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "140e614363e0b6c8693dce1a15775815",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 0.006 s, 1.38 B/s), SHA-256('md4-phys-n43-1')[:16]",
+    "block_hex": "0000000001000000797777773252b34101000000ffffffffffffffff2892a2100100000001000000000000002b95ca120100000001000000e30b48f6e33c3ee1"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "b95e34b6c91cc96e2410ec35fbce3e67",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 7.415 s, 1.33 B/s), SHA-256('md4-phys-n43-2')[:16]",
+    "block_hex": "00000000010000007977777721f5f5ea01000000ffffffffffffffffc776ea97010000000100000000000000adefa2970100000001000000dbd01b516116298d"
+  },
+  {
+    "steps": 43,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "00000000000000000000000000000000",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 1.117 s, 1.31 B/s), canonical all-zero target",
+    "block_hex": "000000000100000079777777acbff08601000000ffffffffffffffffc42124380100000001000000000000002daf5ff70100000001000000155067328a3d806a"
+  },
+  {
+    "steps": 43,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "9a8304a2e9101dbeb39faf18bb763e7b",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 1.353 s, 1.26 B/s), SHA-256('md4-roll-n43-0')[:16]",
+    "block_hex": "000000000100000079777777350701d001000000ffffffffffffffff71a6ac640100000001000000000000005a10ab070100000001000000efd15ff05f141894"
+  },
+  {
+    "steps": 43,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "6179163779c11802a12a422f62bf4f01",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 2.595 s, 1.27 B/s), SHA-256('md4-roll-n43-1')[:16]",
+    "block_hex": "00000000010000007977777750953ca101000000ffffffffffffffff887cb5f50100000001000000000000004d472b870100000001000000f3e0ef510499a88a"
+  },
+  {
+    "steps": 43,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "ace972ea5c3d83159030e72a8f9c478b",
+    "note": "Round-1 11-binding family G44W (md4_g44w.c NEON, 2^32.0 sweep, 8T M1 Max: 1.636 s, 1.33 B/s), SHA-256('md4-roll-n43-2')[:16]",
+    "block_hex": "000000000100000079777777b65a107401000000ffffffffffffffff2bf384eb01000000010000000000000099ec9fe90100000001000000cf979a733f667595"
   },
   {
     "steps": 44,

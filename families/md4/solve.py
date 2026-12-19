@@ -139,7 +139,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("target_pos", nargs="?", help="128-bit target digest (32 hex chars, little-endian)")
     ap.add_argument("--setting", choices=("compress", "1blk-padded", "2blk-padded"), default="compress")
-    ap.add_argument("--steps", type=int, choices=(32, 33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45))
+    ap.add_argument("--steps", type=int, choices=tuple(range(32, 46)))
     ap.add_argument("--target", dest="target_opt", help="128-bit target digest (32 hex chars)")
     ap.add_argument("--target-text", help="derive unbiased 128-bit target from any string via SHA-256")
     ap.add_argument("--random", action="store_true", help="draw a fresh random 128-bit target from os.urandom")
@@ -218,12 +218,15 @@ def main() -> int:
             print(f"target={target_hex}\nmessage={checked['message_hex']}")
         return 0
 
-    if args.steps >= 40:
+    if args.steps == 34 or args.steps >= 40:
         if args.iv:
-            ap.error("--iv is only supported for N=32..39")
+            ap.error("--iv is only supported for N=32,33,35..39")
         rolling = args.mode == "rolling"
         t0 = time.perf_counter()
-        if args.steps == 45:
+        if args.steps == 34:
+            exe = compile_single("md4_n34.c", force_build=args.build)
+            cmd = [str(exe), args.mode, target_hex, str(args.threads), str(max(args.seed, 0))]
+        elif args.steps == 45:
             exe = compile_single("md4_g45w.c", force_build=args.build)
             cmd = [str(exe), args.mode, target_hex, str(args.threads), "3", "8"]
         else:

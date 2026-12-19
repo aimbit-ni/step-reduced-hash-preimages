@@ -70,11 +70,14 @@ def _has160_compress_state(h: list[int], block: bytes, steps: int) -> list[int]:
 
 
 def has160_compress(n: int, block: bytes) -> bytes:
-    """Single 64-byte block HAS-160 compression truncated to `n` steps (no padding)."""
-    if len(block) != 64:
-        raise ValueError(f"block must be 64 bytes, got {len(block)}")
-    out = _has160_compress_state(list(HAS160_IV), block, min(n, 80))
-    return struct.pack("<5I", *out)
+    """Unpadded 64*k-byte HAS-160 compression chain truncated to `n` steps per block (no padding)."""
+    if len(block) < 64 or len(block) % 64 != 0:
+        raise ValueError(f"unpadded block(s) must be a positive multiple of 64 bytes, got {len(block)}")
+    h = list(HAS160_IV)
+    steps = min(n, 80)
+    for off in range(0, len(block), 64):
+        h = _has160_compress_state(h, block[off : off + 64], steps)
+    return struct.pack("<5I", *h)
 
 
 def has160_padded(n: int, msg: bytes) -> bytes:
@@ -100,7 +103,7 @@ def verify_has160(fdir: Path) -> tuple[int, int]:
         total += 1
         fn = (
             (lambda m, s: has160_compress(s, m))
-            if e.get("mode") == "has160-compress"
+            if e.get("mode") in ("has160-compress", "has160-compress-2blk")
             else (lambda m, s: has160_padded(s, m))
         )
         passed, _ = check_neg_controls(

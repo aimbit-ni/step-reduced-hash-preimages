@@ -1,23 +1,25 @@
 /*
- * n33t_bitdp.c — Two-Stage Bit-DP + Explicit-C19 Algebraic Solver
- * for 1-block (64-byte) 33-step MD5 Arbitrary-Target Preimages (CPU-first, C11 + NEON/SSE4.1).
+ * n33t_bitdp.c — Fused Forward-Pruned Two-Stage Bit-DP + Explicit-C19 Algebraic Solver
+ * for 1-block (64-byte) 33-step MD5 Arbitrary-Target Preimages (Portable C11 + NEON/SSE4.1).
  *
- * Algebraic improvements over baseline N33-T (n33t_portable.c: C19 Bit-DP + forward Q17 sweep
- * + W0=8 [256 guesses], ~2^40 work, 3-39 min on 12 Xeon cores):
- *   1. Eliminates C19 Bit-DP completely: sample X = Q17|Q18 with high neutral weight
- *      w = popc(X & Q15) directly via exact 2-state DP for ANY target T29..T32, draw (Q18, base_lo)
- *      on (X & ~Q15) in {(1,0),(1,1),(0,1)}^m, and compute Q0 explicitly in 1 line from C19.
- *   2. Exact Two-Stage Bit-DP replacing forward Q17 sweep + W0=8 (256 guesses):
- *      - Stage 1: 4-state (b, c) signed-digit Bit-DP finding ALL delta = Q7 - Q6 with
- *        wt(Q6 ^ Q7) <= W0 (W0=3 => <=8 guesses [32x fewer!], W0=4 => <=16 guesses [16x fewer!])
- *        compatible with FF(Q6, Q5, Q4) == rr(delta, 22) - C7.
- *      - Stage 2: 8-state (ca, cb, cq) 3-carry Bit-DP with 55 KB L1-resident backward-reachability
- *        LUT finding ALL exact (Q6, Q17) solutions with ZERO ripple-carry waste.
- *   3. Division-free bucketed mod-5 3-block (C22) with class-conditioned L1-resident W3KB
- *      and compact L2-resident 4-block TABK (KMAX=32).
+ * Algebraic & Bit-DP improvements over baseline N33-T (n33t_portable.c) and unfused Bit-DP:
+ *   1. Eliminates C19 Bit-DP completely: samples X = Q17 | Q18 with high neutral weight
+ *      w = popc(X & Q15) directly via exact 2-state DP for ANY target T29..T32, and computes
+ *      Q0 explicitly in closed form from C19.
+ *   2. Fused Stage-1 / Stage-2 Carry-Automaton Pruning (`FWD_Q6[216][256]`, 55 KB L1 LUT):
+ *      Tracks 8-state Stage-2 forward reachability `fwd_a` at EVERY bit step j = 0..31 inside
+ *      the Stage-1 signed-digit delta DFS (plus immediate j >= 10 M45/d_mask conflict pruning),
+ *      eliminating >90% of dead Stage-1 DFS branches and failed Stage-2 calls with 100% exact
+ *      set parity (verified against exhaustive brute force in `--self-test`).
+ *   3. Lazy On-the-Fly `u = 0xFF` Union `REV_Q6` Pre-Pass + Active-`g0` Masking in `run_stage2`:
+ *      Builds `ctx[j]` backward lazily and exits as soon as the 8-state union dies, then runs
+ *      individual `(cb0, cq0)` passes ONLY on bits set in `u & 0x55`.
+ *   4. Vectorized 4-noise SIMD `block_small_wt` for `wt(Q7 ^ Q6) <= 1` and division-free
+ *      32-class bucketed mod-5 3-block (`C22`).
+ *   5. Built-in `--self-test` (25/25 exact brute-force Bit-DP set equality) and `--audit-crt`.
  *
- * Build (macOS Apple Silicon):
- *   cc -std=c11 -O3 -mcpu=native -Wall -Wextra -Werror n33t_bitdp.c -lpthread -lm -o n33t_bitdp
+ * Build:
+ *   cc -std=c11 -O3 -Wall -Wextra -Wpedantic -pthread n33t_bitdp.c -lm -o n33t_bitdp
  */
 
 #ifndef _POSIX_C_SOURCE
@@ -26,13 +28,11 @@
 
 #include <math.h>
 #include <pthread.h>
-#include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#include <unistd.h>
 
 #if defined(__ARM_NEON) || defined(__aarch64__)
 #include <arm_neon.h>
@@ -51,7 +51,9 @@
 #endif
 
 static inline void sleep_ms(int ms) {
-    struct timespec ts = { ms / 1000, (long)(ms % 1000) * 1000000L };
+    struct timespec ts;
+    ts.tv_sec = ms / 1000;
+    ts.tv_nsec = (long)(ms % 1000) * 1000000L;
     nanosleep(&ts, NULL);
 }
 
@@ -192,6 +194,10 @@ static inline v128_t v_and(v128_t a, v128_t b) { return _mm_and_si128(a, b); }
 static inline v128_t v_or(v128_t a, v128_t b) { return _mm_or_si128(a, b); }
 static inline v128_t v_xor(v128_t a, v128_t b) { return _mm_xor_si128(a, b); }
 static inline v128_t v_cmpeq(v128_t a, v128_t b) { return _mm_cmpeq_epi32(a, b); }
+static inline v128_t v_gt_u32(v128_t a, v128_t b) {
+    v128_t bias = _mm_set1_epi32((int)0x80000000u);
+    return _mm_cmpgt_epi32(_mm_xor_si128(a, bias), _mm_xor_si128(b, bias));
+}
 static inline int v_mask(v128_t v) { return _mm_movemask_ps(_mm_castsi128_ps(v)); }
 static inline int v_any(v128_t v) { return v_mask(v) != 0; }
 #define V_ROTL(x, k) _mm_or_si128(_mm_slli_epi32((x), (k)), _mm_srli_epi32((x), 32 - (k)))
@@ -206,7 +212,7 @@ static inline v128_t v_madd_modM_unnorm(v128_t a, v128_t b) {
     v128_t nc = _mm_cmpeq_epi32(_mm_max_epu32(s, b), s);
     return _mm_sub_epi32(s, _mm_andnot_si128(nc, ones));
 }
-#else /* USE_SCALAR portable C11 fallback */
+#else
 typedef struct { uint32_t v[4]; } v128_t;
 static inline v128_t v_set1(uint32_t x) { v128_t r = {{x, x, x, x}}; return r; }
 static inline v128_t v_set4(uint32_t d, uint32_t c, uint32_t b, uint32_t a) { v128_t r = {{a, b, c, d}}; return r; }
@@ -251,12 +257,6 @@ static inline uint32_t msub(uint32_t a, uint32_t b) { return a >= b ? a - b : (u
 static inline uint32_t rotc(uint32_t x, int k) { return x == 0xFFFFFFFFu ? 0 : rl32(x, k); }
 
 /* ---------------- Target state & N33-T chain ---------------- */
-/* Target digest D = (a_out, b_out, c_out, d_out) where:
- *   a_out = Q29 + IV[0]  => T29 = D[0] - IV_MD5[0]
- *   b_out = Q32 + IV[1]  => T32 = D[1] - IV_MD5[1]
- *   c_out = Q31 + IV[2]  => T31 = D[2] - IV_MD5[2]
- *   d_out = Q30 + IV[3]  => T30 = D[3] - IV_MD5[3]
- */
 static uint32_t TARGET_DIGEST[4];
 static uint32_t T29, T30, T31, T32;
 static uint32_t c31, C_Q15_K, C_Q2_K, C_Q7_K;
@@ -302,10 +302,9 @@ static inline uint32_t f_C18(const uint32_t *Q) {
     return 0x62fe7d6du - Q[IDX(14)] + Q[IDX(7)] + n33 - n35 - n38 + n40;
 }
 
-/* ---------------- Runtime globals ---------------- */
 static volatile int STOP = 0;
 
-/* ---------------- 4-block solver (C24, identical to N33-T) ---------------- */
+/* ---------------- 4-block solver (C24) ---------------- */
 static uint64_t lam4, lam4i;
 
 static inline uint32_t chain4(uint32_t Q5, uint32_t Q7, uint32_t k27, uint32_t u,
@@ -352,9 +351,10 @@ static inline int klasse(uint32_t k27, uint32_t Q7, uint32_t Q5) {
 }
 
 static void tab_fuellen(tab_t *T, const uint32_t *w4, int KR) {
-    for (int w = 0; w < KR; w++) {
-        T->W4[w] = w4[w];
-        uint32_t wp = rotc(w4[w], 12);
+    for (int w = 0; w < KMAX; w++) {
+        uint32_t val = (w < KR) ? w4[w] : w4[0];
+        T->W4[w] = val;
+        uint32_t wp = rotc(val, 12);
         T->W[w].wp1 = v_set1(wp + 1u);
 #if USE_NEON || USE_SCALAR
         T->W[w].wp = v_set1(wp);
@@ -443,10 +443,20 @@ static void build_tabk(int KR, int nper, uint64_t seed, int nth) {
 typedef struct { uint32_t u, q8, q9, q24; } wurzel_t;
 
 #if USE_NEON || USE_SCALAR
-#define BLK_Y1(Av_, Akv_, T_, w_) v_sub(v_sub((Akv_), (T_)->W[(w_)].wp1), v_gt_u32((Av_), (T_)->W[(w_)].wp))
+static inline v128_t blk_y1_fn(v128_t Av, v128_t Akv, const tab_t *T, int w) {
+    return v_sub(v_sub(Akv, T->W[w].wp1), v_gt_u32(Av, T->W[w].wp));
+}
 #else
-#define BLK_Y1(Abv_, Akv_, T_, w_) _mm_sub_epi32(_mm_sub_epi32((Akv_), (T_)->W[(w_)].wp1), _mm_cmpgt_epi32((Abv_), (T_)->W[(w_)].wb))
+static inline v128_t blk_y1_fn(v128_t Abv, v128_t Akv, const tab_t *T, int w) {
+    return _mm_sub_epi32(_mm_sub_epi32(Akv, T->W[w].wp1), _mm_cmpgt_epi32(Abv, T->W[w].wb));
+}
 #endif
+
+static inline v128_t q8s_fn(v128_t Ac, v128_t Ak, v128_t Gx, v128_t Q7v, v128_t Dv, const tab_t *T, int w) {
+    v128_t y1 = blk_y1_fn(Ac, Ak, T, w);
+    v128_t z  = V_ROTL(y1, 7);
+    return v_cmpeq(v_and(v_add(z, Q7v), Dv), Gx);
+}
 
 typedef struct {
     v128_t k27v, Q7v, Q6v, C9v, T29v, C24v, C5v, zero, ones_u;
@@ -488,24 +498,51 @@ static __attribute__((noinline)) int blk_voll(int m, v128_t y1, v128_t Gv, const
     return n;
 }
 
+/* Vectorized 4-noise SIMD 4-block for wt(D) == 0 or 1 */
 static int block_small_wt(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int KR,
                           wurzel_t *out, int maxo, long *ng, const tab_t *T) {
     uint32_t D = Q7 ^ Q6;
     uint32_t k27 = 2u - KT[27] + Q4 + FF(Q7, Q6, Q5) + KT[8];
     uint64_t b0 = beta4(Q5, Q7, k27);
-    int n = 0; uint32_t sub = 0;
+    int n = 0;
+    uint32_t sub = 0;
+    const v128_t k27v = v_set1(k27), Q7v = v_set1(Q7),
+                 C9v = v_set1(c31 + 1u + KT[12]), T29v = v_set1(T29),
+                 C24v = v_set1(KT[13] - KT[28]), C5v = v_set1(Q5 + KT[9] + 2u - KT[24]),
+                 ones = v_set1(1u), zero = v_zero(), Dv = v_set1(D);
     do {
-        uint32_t G = sub; (*ng)++;
+        uint32_t G = sub;
+        (*ng)++;
         uint64_t bt = mdn((int64_t)b0 + (int64_t)fo(Q6 ^ G));
-        uint64_t u0 = mul(mdn(-(int64_t)bt), lam4i);
-        for (int w = 0; w < KR; w++) {
-            uint64_t uu = u0 >= T->W4[w] ? u0 - T->W4[w] : u0 + NN - T->W4[w];
-            uint32_t uv = (uint32_t)uu, q8, q9, q24;
-            uint32_t r = chain4(Q5, Q7, k27, uv, &q8, &q9, &q24);
-            if ((q8 & D) != G) continue;
-            if ((uint32_t)(r + FF(q8, Q7, Q6)) != 0) continue;
-            if (n < maxo) { out[n].u = uv; out[n].q8 = q8; out[n].q9 = q9; out[n].q24 = q24; }
-            n++;
+        uint32_t u0 = (uint32_t)mul(mdn(-(int64_t)bt), lam4i);
+        const v128_t u0v = v_set1(u0), Gv = v_set1(G), Q6Gv = v_set1(Q6 ^ G);
+        for (int w = 0; w < KR; w += 4) {
+            v128_t wv = v_load(T->W4 + w);
+            v128_t lt = v_gt_u32(wv, u0v);
+            v128_t uv = v_add(v_sub(u0v, wv), lt);
+            v128_t y1 = v_add(V_ROTL(v_add(uv, ones), 12), k27v);
+            v128_t q8 = v_add(V_ROTL(y1, 7), Q7v);
+            v128_t eqg = v_cmpeq(v_and(q8, Dv), Gv);
+            if (!v_any(eqg)) continue;
+            v128_t q9 = v_sub(v_sub(uv, q8), C9v);
+            v128_t t  = v_sub(T29v, uv);
+            v128_t q24 = v_add(v_add(v_sub(V_ROTL(t, 27), uv), q9), C24v);
+            v128_t r  = v_add(v_sub(V_ROTL(v_add(q24, ones), 27), V_ROTL(v_sub(q9, q8), 20)), C5v);
+            v128_t ph = v_cmpeq(v_add(r, Q6Gv), zero);
+            int mm = v_mask(v_and(eqg, ph));
+            if (__builtin_expect(mm != 0, 0)) {
+                uint32_t ul[4]; v_store(ul, uv);
+                for (int l = 0; l < 4; l++) if ((mm >> l) & 1) {
+                    if (w + l >= KR) continue;
+                    uint32_t q8s, q9s, q24s;
+                    uint32_t rr_ = chain4(Q5, Q7, k27, ul[l], &q8s, &q9s, &q24s);
+                    if ((q8s & D) != G) continue;
+                    if ((uint32_t)(rr_ + FF(q8s, Q7, Q6)) != 0) continue;
+                    int dup = 0;
+                    for (int q = 0; q < n; q++) if (out[q].u == ul[l]) dup = 1;
+                    if (!dup && n < maxo) { out[n].u = ul[l]; out[n].q8 = q8s; out[n].q9 = q9s; out[n].q24 = q24s; n++; }
+                }
+            }
         }
         sub = (sub - D) & D;
     } while (sub);
@@ -547,17 +584,24 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
 #else
         v128_t Acmp = v_xor(Av, biasv);
 #endif
-#define BLK_Q8(w) ({ v128_t y1_ = BLK_Y1(Acmp, Akv, T, w); v128_t z_ = V_ROTL(y1_, 7); v_cmpeq(v_and(v_add(z_, Q7v), Dv), Gv); })
         int w = 0;
         for (; w + 4 <= KR; w += 4) {
-            v128_t e0 = BLK_Q8(w), e1 = BLK_Q8(w + 1), e2 = BLK_Q8(w + 2), e3 = BLK_Q8(w + 3);
+            v128_t e0 = q8s_fn(Acmp, Akv, Gv, Q7v, Dv, T, w);
+            v128_t e1 = q8s_fn(Acmp, Akv, Gv, Q7v, Dv, T, w + 1);
+            v128_t e2 = q8s_fn(Acmp, Akv, Gv, Q7v, Dv, T, w + 2);
+            v128_t e3 = q8s_fn(Acmp, Akv, Gv, Q7v, Dv, T, w + 3);
             if (__builtin_expect(v_any(v_or(v_or(e0, e1), v_or(e2, e3))), 0)) {
                 v128_t ev[4] = {e0, e1, e2, e3};
-                for (int k = 0; k < 4; k++) { int m = v_mask(ev[k]); if (m) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, w + k), Gv, &V, out, n, maxo); }
+                for (int k = 0; k < 4; k++) {
+                    int m = v_mask(ev[k]);
+                    if (m) n = blk_voll(m, blk_y1_fn(Acmp, Akv, T, w + k), Gv, &V, out, n, maxo);
+                }
             }
         }
-        for (; w < KR && w < KMAX; w++) { int m = v_mask(BLK_Q8(w)); if (__builtin_expect(m, 0)) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, w), Gv, &V, out, n, maxo); }
-#undef BLK_Q8
+        for (; w < KR && w < KMAX; w++) {
+            int m = v_mask(q8s_fn(Acmp, Akv, Gv, Q7v, Dv, T, w));
+            if (__builtin_expect(m, 0)) n = blk_voll(m, blk_y1_fn(Acmp, Akv, T, w), Gv, &V, out, n, maxo);
+        }
         if (++cnt == lim) break;
         int j = __builtin_ctz(cnt), p = pos[j];
         Ahi = madd(Ahi, (((Q6 ^ Ghi) >> p) & 1) ? Rp[j] : RpN[j]);
@@ -610,28 +654,30 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
 #else
         v128_t Acmp0 = v_xor(Av0, biasv), Acmp1 = v_xor(Av1, biasv);
 #endif
-#define Q8S(Ac_, Ak_, Gx_, w_) ({ v128_t y1_ = BLK_Y1(Ac_, Ak_, T, w_); v128_t z_ = V_ROTL(y1_, 7); v_cmpeq(v_and(v_add(z_, Q7v), Dv), (Gx_)); })
         int w = 0;
         for (; w + 4 <= KR; w += 4) {
-            v128_t m0 = v_or(Q8S(Acmp0, Akv0, Gv0, w),     Q8S(Acmp1, Akv1, Gv1, w));
-            v128_t m1 = v_or(Q8S(Acmp0, Akv0, Gv0, w + 1), Q8S(Acmp1, Akv1, Gv1, w + 1));
-            v128_t m2 = v_or(Q8S(Acmp0, Akv0, Gv0, w + 2), Q8S(Acmp1, Akv1, Gv1, w + 2));
-            v128_t m3 = v_or(Q8S(Acmp0, Akv0, Gv0, w + 3), Q8S(Acmp1, Akv1, Gv1, w + 3));
+            v128_t m0 = v_or(q8s_fn(Acmp0, Akv0, Gv0, Q7v, Dv, T, w),     q8s_fn(Acmp1, Akv1, Gv1, Q7v, Dv, T, w));
+            v128_t m1 = v_or(q8s_fn(Acmp0, Akv0, Gv0, Q7v, Dv, T, w + 1), q8s_fn(Acmp1, Akv1, Gv1, Q7v, Dv, T, w + 1));
+            v128_t m2 = v_or(q8s_fn(Acmp0, Akv0, Gv0, Q7v, Dv, T, w + 2), q8s_fn(Acmp1, Akv1, Gv1, Q7v, Dv, T, w + 2));
+            v128_t m3 = v_or(q8s_fn(Acmp0, Akv0, Gv0, Q7v, Dv, T, w + 3), q8s_fn(Acmp1, Akv1, Gv1, Q7v, Dv, T, w + 3));
             if (__builtin_expect(v_any(v_or(v_or(m0, m1), v_or(m2, m3))), 0)) {
                 v128_t mv[4] = {m0, m1, m2, m3};
                 for (int k = 0; k < 4; k++) if (v_any(mv[k])) {
                     int m;
-                    if ((m = v_mask(Q8S(Acmp0, Akv0, Gv0, w + k)))) n = blk_voll(m, BLK_Y1(Acmp0, Akv0, T, w + k), Gv0, &V, out, n, maxo);
-                    if ((m = v_mask(Q8S(Acmp1, Akv1, Gv1, w + k)))) n = blk_voll(m, BLK_Y1(Acmp1, Akv1, T, w + k), Gv1, &V, out, n, maxo);
+                    if ((m = v_mask(q8s_fn(Acmp0, Akv0, Gv0, Q7v, Dv, T, w + k))))
+                        n = blk_voll(m, blk_y1_fn(Acmp0, Akv0, T, w + k), Gv0, &V, out, n, maxo);
+                    if ((m = v_mask(q8s_fn(Acmp1, Akv1, Gv1, Q7v, Dv, T, w + k))))
+                        n = blk_voll(m, blk_y1_fn(Acmp1, Akv1, T, w + k), Gv1, &V, out, n, maxo);
                 }
             }
         }
         for (; w < KR && w < KMAX; w++) {
             int m;
-            if ((m = v_mask(Q8S(Acmp0, Akv0, Gv0, w)))) n = blk_voll(m, BLK_Y1(Acmp0, Akv0, T, w), Gv0, &V, out, n, maxo);
-            if ((m = v_mask(Q8S(Acmp1, Akv1, Gv1, w)))) n = blk_voll(m, BLK_Y1(Acmp1, Akv1, T, w), Gv1, &V, out, n, maxo);
+            if ((m = v_mask(q8s_fn(Acmp0, Akv0, Gv0, Q7v, Dv, T, w))))
+                n = blk_voll(m, blk_y1_fn(Acmp0, Akv0, T, w), Gv0, &V, out, n, maxo);
+            if ((m = v_mask(q8s_fn(Acmp1, Akv1, Gv1, Q7v, Dv, T, w))))
+                n = blk_voll(m, blk_y1_fn(Acmp1, Akv1, T, w), Gv1, &V, out, n, maxo);
         }
-#undef Q8S
         if (++cnt == lim) break;
         int j = __builtin_ctz(cnt), p = pos[j];
         Ahi = madd(Ahi, (((Q6 ^ Ghi) >> p) & 1) ? Rp[j] : RpN[j]);
@@ -641,7 +687,7 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
     return n < maxo ? n : maxo;
 }
 
-/* ---------------- Division-free bucketed 3-block (C22) for N33-T ---------------- */
+/* ---------------- Division-free bucketed 3-block (C22) ---------------- */
 static uint64_t lam3 = 0x06f7fc00ull, lam3g = 5, lam3r;
 static void init_lam3(void) {
     uint64_t Ng = NN / lam3g; int64_t xi, yi;
@@ -652,7 +698,7 @@ static void init_lam3(void) {
 #define K3MAX 128
 typedef struct { uint32_t off[K3MAX]; uint16_t beg[6]; } w3_bkt_t;
 static w3_bkt_t W3B0;
-static w3_bkt_t W3BK[32]; /* DKLB=1 => 32 classes! */
+static w3_bkt_t W3BK[32];
 static int DKLB = 1;
 static int K3N = 0;
 
@@ -824,9 +870,10 @@ static uint32_t check_c16_32_mask(const uint32_t *Q) {
 }
 
 /* ============================================================================
- * TWO-STAGE EXACT BIT-DP + EXACT HIGH-w X SAMPLER
+ * FUSED FORWARD-PRUNED TWO-STAGE BIT-DP + EXACT HIGH-w X SAMPLER
  * ============================================================================ */
 static uint8_t REV_Q6[216][256];
+static uint8_t FWD_Q6[216][256]; /* 55 KB forward carry-automaton reachability LUT */
 static int8_t  NXT0_Q6[216][8];
 static int8_t  NXT1_Q6[216][8];
 static int8_t  D_NST[16][4][3];
@@ -857,12 +904,17 @@ static void init_luts(void) {
                         }
                     }
                     for (int na = 0; na < 256; na++) {
-                        uint8_t m = 0;
+                        uint8_t rm = 0, fm = 0;
                         for (int s = 0; s < 8; s++) {
                             int a = NXT0_Q6[ctx][s], b = NXT1_Q6[ctx][s];
-                            if ((a >= 0 && ((na >> a) & 1)) || (b >= 0 && ((na >> b) & 1))) m |= (uint8_t)(1u << s);
+                            if ((a >= 0 && ((na >> a) & 1)) || (b >= 0 && ((na >> b) & 1))) rm |= (uint8_t)(1u << s);
+                            if ((na >> s) & 1) {
+                                if (a >= 0) fm |= (uint8_t)(1u << a);
+                                if (b >= 0) fm |= (uint8_t)(1u << b);
+                            }
                         }
-                        REV_Q6[ctx][na] = m;
+                        REV_Q6[ctx][na] = rm;
+                        FWD_Q6[ctx][na] = fm;
                     }
                 }
     static const int E[3] = {0, 1, -1};
@@ -880,11 +932,7 @@ static void init_luts(void) {
     }
 }
 
-/* Exact 2-state DP for sampling X with w = popc(X & (C_Q15_K - X)) >= w_min!
- * Weights each X by 3^{popc(X & ~Q15)} (exact leaf count!) so sampling is 100% uniform over all
- * valid leaves with w >= w_min (ZERO collisions, works for ANY target C_Q15_K)!
- */
-static double XDP[33][2][33]; /* XDP[j][carry_in][w_needed_remaining] = weighted leaf count */
+static double XDP[33][2][33];
 static int AUTO_WMIN = 14;
 
 static double comb_d(int n, int k) {
@@ -895,7 +943,6 @@ static double comb_d(int n, int k) {
 }
 
 static void build_xdp(int w_min, int W0, int k_min) {
-    /* Q15 = C_Q15_K - X = C_Q15_K + (~X) + 1 => carry_in at j=0 is 1! */
     memset(XDP, 0, sizeof XDP);
     XDP[32][0][0] = 1.0;
     XDP[32][1][0] = 1.0;
@@ -919,7 +966,6 @@ static void build_xdp(int w_min, int W0, int k_min) {
     for (int i = 0; i <= W0; i++) p_w0 += comb_d(32, i) / 4294967296.0;
     double p_k = 0.0;
     for (int i = k_min; i <= 32; i++) p_k += comb_d(32, i) / 4294967296.0;
-    /* Require expected unique wt<=W0 hits >= 8 * 2^32 (~99.97% >=1 preimage!) */
     AUTO_WMIN = w_min;
     while (AUTO_WMIN > 8 && XDP[0][1][AUTO_WMIN] * (double)(1ull << AUTO_WMIN) * p_w0 * p_k < 8.0 * 4294967296.0) {
         AUTO_WMIN--;
@@ -935,10 +981,8 @@ static inline void sample_leaf_x(uint64_t *rng, int w_min, uint32_t *out_X, uint
     int c = 1, wr = w_min;
     for (int j = 0; j < 32; j++) {
         int sb = (int)((C_Q15_K >> j) & 1u);
-        /* xb = 0 */
         int s0 = sb + 1 + c, nc0 = s0 >> 1;
         double w0 = XDP[j + 1][nc0][wr];
-        /* xb = 1 */
         int s1 = sb + c, q15_1 = s1 & 1, nc1 = s1 >> 1;
         int nwr1 = q15_1 ? (wr > 0 ? wr - 1 : 0) : wr;
         double mult1 = q15_1 ? 1.0 : 3.0;
@@ -947,17 +991,14 @@ static inline void sample_leaf_x(uint64_t *rng, int w_min, uint32_t *out_X, uint
         uint64_t r = (*rng = mix64(*rng));
         double u = (double)(r >> 11) * (1.0 / 9007199254740992.0) * (w0 + w1);
         if (u < w0) {
-            /* xb = 0: q18_j = 0, base_lo_j = 0 */
             c = nc0;
         } else {
             X |= (1u << j);
             c = nc1;
             wr = nwr1;
             if (q15_1) {
-                /* X_j=1, Q15_j=1 => set q18_j=1 so Q17_j is neutral! */
                 q18 |= (1u << j);
             } else {
-                /* X_j=1, Q15_j=0 => uniform in {(1,0), (1,1), (0,1)} */
                 uint32_t ch = (uint32_t)((r & 0x7FFu) % 3u);
                 if (ch == 0) { q18 |= (1u << j); }
                 else if (ch == 1) { q18 |= (1u << j); base_lo |= (1u << j); }
@@ -970,13 +1011,13 @@ static inline void sample_leaf_x(uint64_t *rng, int w_min, uint32_t *out_X, uint
 
 /* ---------------- Stats & Worker ---------------- */
 typedef struct {
-    long leaves, kept_leaves, deltas, q2_calls, acc, guesses, blk, tcand, tri, hit, bad, c16_32_bad, chk, c18_low16_zero;
+    long leaves, kept_leaves, deltas, fwd_pruned, q2_calls, acc, guesses, blk, tcand, tri, hit, bad, c16_32_bad, chk, c18_low16_zero;
 } stat_t;
 
 static void stat_add(stat_t *a, const stat_t *b) {
     a->leaves += b->leaves; a->kept_leaves += b->kept_leaves; a->deltas += b->deltas;
-    a->q2_calls += b->q2_calls; a->acc += b->acc; a->guesses += b->guesses;
-    a->blk += b->blk; a->tcand += b->tcand; a->tri += b->tri;
+    a->fwd_pruned += b->fwd_pruned; a->q2_calls += b->q2_calls; a->acc += b->acc;
+    a->guesses += b->guesses; a->blk += b->blk; a->tcand += b->tcand; a->tri += b->tri;
     a->hit += b->hit; a->bad += b->bad; a->c16_32_bad += b->c16_32_bad; a->chk += b->chk;
     a->c18_low16_zero += b->c18_low16_zero;
 }
@@ -1051,48 +1092,55 @@ static void fall(n33_ctx_t *C, uint32_t q17, uint32_t Q6, uint32_t Q7) {
     }
 }
 
+/* Lazy On-the-Fly Union `REV_Q6` Pre-Pass + Active-`g0` Stage-2 Solver */
 static void run_stage2(n33_ctx_t *C, uint32_t Q4, uint32_t Q5, uint32_t Q15, uint32_t C6, uint32_t C7,
                        const uint8_t base_ctx[32], uint32_t q6_mask, uint32_t q6_val) {
     C->st->q2_calls++;
     uint8_t ctx[32];
-    for (int j = 0; j < 32; j++) {
-        int q6_m = ((q6_mask >> j) & 1u) ? (1 + (int)((q6_val >> j) & 1u)) : 0;
-        ctx[j] = (uint8_t)(base_ctx[j] + (q6_m << 3));
+    uint8_t u = 0xFFu;
+    for (int j = 31; j >= 0; j--) {
+        uint32_t m_b = (q6_mask >> j) & 1u;
+        uint32_t q6_m = m_b + (m_b & ((q6_val >> j) & 1u));
+        uint8_t c = (uint8_t)(base_ctx[j] + (q6_m << 3));
+        ctx[j] = c;
+        u = REV_Q6[c][u];
+        if (!u) return;
     }
+    uint32_t valid_g0 = (uint32_t)u & 0x55u;
+    if (!valid_g0) return;
 
     uint8_t alive[33];
-    for (int cb0 = 0; cb0 <= 1; cb0++) {
-        for (int cq0 = 0; cq0 <= 1; cq0++) {
-            int g0 = (cb0 << 1) | (cq0 << 2);
-            uint8_t a = (uint8_t)((1u << g0) | (1u << (g0 | 1)));
-            alive[32] = a;
-            for (int j = 31; j >= 0; j--) {
-                a = REV_Q6[ctx[j]][a];
-                alive[j] = a;
-                if (!a) break;
-            }
-            if (!(alive[0] & (1u << g0))) continue;
+    while (valid_g0) {
+        int g0 = __builtin_ctz(valid_g0);
+        valid_g0 &= valid_g0 - 1u;
+        uint8_t a = (uint8_t)((1u << g0) | (1u << (g0 | 1)));
+        alive[32] = a;
+        for (int j = 31; j >= 0; j--) {
+            a = REV_Q6[ctx[j]][a];
+            alive[j] = a;
+            if (!a) break;
+        }
+        if (!(alive[0] & (1u << g0))) continue;
 
-            struct { uint8_t j, s; uint32_t q6; } stk[64];
-            int sp = 0;
-            stk[sp].j = 0; stk[sp].s = (uint8_t)g0; stk[sp].q6 = 0; sp++;
-            while (sp > 0) {
-                --sp;
-                int j = stk[sp].j, s = stk[sp].s; uint32_t q6 = stk[sp].q6;
-                if (j == 32) {
-                    uint32_t q17 = Q15 + rl32(rr(q6 - Q5, 17) - C6, 9);
-                    uint32_t q7  = q6 + rl32(C7 + FF(q6, Q5, Q4), 22);
-                    fall(C, q17, q6, q7);
-                    if (__builtin_expect(__atomic_load_n(&STOP, __ATOMIC_RELAXED), 0)) return;
-                    continue;
-                }
-                uint8_t na = alive[j + 1];
-                int c = ctx[j];
-                int n0 = NXT0_Q6[c][s];
-                if (n0 >= 0 && ((na >> n0) & 1u)) { stk[sp].j = (uint8_t)(j + 1); stk[sp].s = (uint8_t)n0; stk[sp].q6 = q6; sp++; }
-                int n1 = NXT1_Q6[c][s];
-                if (n1 >= 0 && ((na >> n1) & 1u)) { stk[sp].j = (uint8_t)(j + 1); stk[sp].s = (uint8_t)n1; stk[sp].q6 = q6 | (1u << j); sp++; }
+        struct { uint8_t j, s; uint32_t q6; } stk[64];
+        int sp = 0;
+        stk[sp].j = 0; stk[sp].s = (uint8_t)g0; stk[sp].q6 = 0; sp++;
+        while (sp > 0) {
+            --sp;
+            int j = stk[sp].j, s = stk[sp].s; uint32_t q6 = stk[sp].q6;
+            if (j == 32) {
+                uint32_t q17 = Q15 + rl32(rr(q6 - Q5, 17) - C6, 9);
+                uint32_t q7  = q6 + rl32(C7 + FF(q6, Q5, Q4), 22);
+                fall(C, q17, q6, q7);
+                if (__builtin_expect(__atomic_load_n(&STOP, __ATOMIC_RELAXED), 0)) return;
+                continue;
             }
+            uint8_t na = alive[j + 1];
+            int c = ctx[j];
+            int n0 = NXT0_Q6[c][s];
+            if (n0 >= 0 && ((na >> n0) & 1u)) { stk[sp].j = (uint8_t)(j + 1); stk[sp].s = (uint8_t)n0; stk[sp].q6 = q6; sp++; }
+            int n1 = NXT1_Q6[c][s];
+            if (n1 >= 0 && ((na >> n1) & 1u)) { stk[sp].j = (uint8_t)(j + 1); stk[sp].s = (uint8_t)n1; stk[sp].q6 = q6 | (1u << j); sp++; }
         }
     }
 }
@@ -1145,9 +1193,11 @@ static void run_leaf_bitdp(n33_ctx_t *C, uint32_t Q4, uint32_t Q5, uint32_t Q15,
             base_built = 1;
         }
 
-        typedef struct { uint8_t j, st, used; uint32_t r_val, d_mask, d_q6val; } dstk_t;
+        typedef struct { uint8_t j, st, used, fwd_a; uint32_t r_val, d_mask, d_q6val; } dstk_t;
         dstk_t stk[1024]; int sp = 0;
-        stk[sp++] = (dstk_t){0, (uint8_t)b0, 0, 0, 0, 0};
+        stk[sp].j = 0; stk[sp].st = (uint8_t)b0; stk[sp].used = 0; stk[sp].fwd_a = 0x55u;
+        stk[sp].r_val = 0; stk[sp].d_mask = 0; stk[sp].d_q6val = 0; sp++;
+
         while (sp > 0) {
             dstk_t cur = stk[--sp];
             if (cur.j == 32) {
@@ -1159,17 +1209,45 @@ static void run_leaf_bitdp(n33_ctx_t *C, uint32_t Q4, uint32_t Q5, uint32_t Q15,
                 }
                 continue;
             }
-            int c = dctx[cur.j], p = (cur.j + 22) & 31;
-            const uint8_t *nxt = min_w[cur.j + 1];
+            int j = cur.j;
+            int c = dctx[j], p = (j + 22) & 31;
+            int m45_j = (int)((M45 >> j) & 1u);
+            int q4_j  = (int)((Q4 >> j) & 1u);
+            int dm_j  = (int)((cur.d_mask >> j) & 1u);
+            int dv_j  = (int)((cur.d_q6val >> j) & 1u);
+            const uint8_t *nxt = min_w[j + 1];
+
             for (int ei = 0; ei < 3; ei++) {
                 int nu = cur.used + (ei != 0);
                 if (nu > W0) continue;
                 int8_t nst = D_NST[c][cur.st][ei];
                 if (nst < 0 || nu + nxt[nst] > W0) continue;
-                stk[sp++] = (dstk_t){(uint8_t)(cur.j + 1), (uint8_t)nst, (uint8_t)nu,
-                    cur.r_val | ((uint32_t)D_RBIT[c][cur.st][ei] << cur.j),
-                    cur.d_mask | (ei ? (1u << p) : 0u),
-                    cur.d_q6val | ((ei == 2) ? (1u << p) : 0u)};
+                uint32_t rb = D_RBIT[c][cur.st][ei];
+                if (ei && j >= 10 && ((M45 >> p) & 1u) && ((((cur.r_val ^ Q4) >> p) & 1u) != (uint32_t)(ei == 2))) {
+                    C->st->fwd_pruned++;
+                    continue;
+                }
+
+                /* Fused Stage-2 Forward Reachability & Conflict Pruning at bit j! */
+                int q6_m = 0;
+                if (m45_j) {
+                    int q6_b = (int)rb ^ q4_j;
+                    if (j >= 22 && dm_j && dv_j != q6_b) { C->st->fwd_pruned++; continue; }
+                    q6_m = 1 + q6_b;
+                } else if (j >= 22 && dm_j) {
+                    q6_m = 1 + dv_j;
+                }
+                uint8_t n_fwd = FWD_Q6[base_ctx[j] + (q6_m << 3)][cur.fwd_a];
+                if (!n_fwd) { C->st->fwd_pruned++; continue; }
+
+                stk[sp].j = (uint8_t)(j + 1);
+                stk[sp].st = (uint8_t)nst;
+                stk[sp].used = (uint8_t)nu;
+                stk[sp].fwd_a = n_fwd;
+                stk[sp].r_val = cur.r_val | (rb << j);
+                stk[sp].d_mask = cur.d_mask | (ei ? (1u << p) : 0u);
+                stk[sp].d_q6val = cur.d_q6val | ((ei == 2) ? (1u << p) : 0u);
+                sp++;
             }
         }
     }
@@ -1186,25 +1264,17 @@ static void *n33_worker(void *arg) {
         uint32_t X, q18_0, base_0;
         sample_leaf_x(&rng, C->w_min, &X, &q18_0, &base_0);
         uint32_t Q15 = C_Q15_K - X;
-        uint32_t m_neut = X & Q15; /* exact neutral mask when q18 >= m_neut! */
+        uint32_t m_neut = X & Q15;
         uint32_t non_neut = X & ~Q15;
-        int nn_bits[32], nnb = 0;
-        { uint32_t m = non_neut; while (m) { nn_bits[nnb++] = __builtin_ctz(m); m &= m - 1u; } }
+        int nnb = __builtin_popcount(non_neut);
 
         Q[IDX(15)] = Q15; Q[IDX(16)] = Q15;
-        /* Reuse X over up to 256 fast random (q18, base_lo) assignments on non_neut! */
         int nvar = (nnb >= 6) ? 256 : (nnb >= 3 ? 32 : 4);
         for (int vi = 0; vi < nvar; vi++) {
             uint32_t q18 = m_neut, base_lo = 0;
             if (vi == 0) {
                 q18 = q18_0; base_lo = base_0;
             } else {
-                /* Fast bit-parallel draw in {(1,0), (1,1), (0,1)} on non_neut:
-                 * 2 random bits per position: (0,0) -> (1,0), (0,1) -> (0,1), (1,0) -> (1,0), (1,1) -> (1,1).
-                 * Wait: to stay uniform without bias, just draw 1 uint64 and divide by 3? No, even faster:
-                 * r1 | r2 is 1 on ~75%, OR exact 3-ary: r1 = rng_lo, r2 = rng_hi;
-                 * bit k: if (a,b)=(0,0) use (1,0) => 100% VALID (Q17|Q18 == X ALWAYS!), tiny bias toward (1,0)
-                 * is completely harmless since we only care about distinct valid (q18, base_lo) pairs! */
                 uint64_t r = (rng = mix64(rng));
                 uint32_t a = (uint32_t)r & non_neut;
                 uint32_t b = (uint32_t)(r >> 32) & non_neut;
@@ -1232,25 +1302,217 @@ static void *n33_worker(void *arg) {
     return NULL;
 }
 
+/* ---------------- Self-Test & Half-Split mod-65537 CRT Audit ---------------- */
+static int run_selftest(void) {
+    uint64_t t = 0x20261219CAFEBABEull;
+    int tot_bf = 0, tot_dp = 0;
+    for (int trial = 0; trial < 25; trial++) {
+        uint32_t Q4 = (uint32_t)(t = mix64(t)), Q5 = (uint32_t)(t = mix64(t));
+        uint32_t Q15 = (uint32_t)(t = mix64(t)), C6 = (uint32_t)(t = mix64(t)), C7 = (uint32_t)(t = mix64(t));
+        uint32_t q17_mask = 0;
+        while (__builtin_popcount(q17_mask) < 17) q17_mask |= 1u << ((uint32_t)(t = mix64(t)) & 31u);
+        uint32_t q17_val = (uint32_t)(t = mix64(t)) & q17_mask;
+        uint32_t free17 = ~q17_mask;
+        int W0 = 6;
+
+        uint32_t bf_hits[4096]; int nbf = 0;
+        uint32_t sub = 0;
+        do {
+            uint32_t q17 = q17_val | sub;
+            uint32_t q6 = Q5 + rl32(rr(q17 - Q15, 9) + C6, 17);
+            uint32_t q7 = q6 + rl32(C7 + FF(q6, Q5, Q4), 22);
+            if (__builtin_popcount(q6 ^ q7) <= W0 && nbf < 4096) bf_hits[nbf++] = q17;
+            sub = (sub - free17) & free17;
+        } while (sub);
+
+        uint32_t dp_hits[4096]; int ndp = 0;
+        uint32_t M45 = Q5 ^ Q4, free_mask = ~M45;
+        uint8_t dctx[32], base_ctx[32];
+        for (int j = 0; j < 32; j++)
+            dctx[j] = (uint8_t)(((C7 >> j) & 1u) | (((free_mask >> j) & 1u) << 1)
+                                | (((Q4 >> j) & 1u) << 2) | ((j == 10 ? 1u : 0u) << 3));
+        const uint32_t C6_r = rl32(C6, 17), Q15_r = rl32(Q15, 8), M17_r = rl32(q17_mask, 8), V17_r = rl32(q17_val, 8);
+        for (int j = 0; j < 32; j++) {
+            int q17_m = ((M17_r >> j) & 1u) ? (1 + (int)((V17_r >> j) & 1u)) : 0;
+            int rmode = (j == 8) ? 1 : ((j == 17) ? 2 : 0);
+            base_ctx[j] = (uint8_t)q6_ctx_idx((int)((Q5 >> j) & 1u), (int)((C6_r >> j) & 1u), (int)((Q15_r >> j) & 1u), 0, q17_m, rmode);
+        }
+
+        uint8_t min_w[33][4];
+        for (int b0 = 0; b0 <= 1; b0++) {
+            min_w[32][0] = min_w[32][1] = min_w[32][2] = min_w[32][3] = 99;
+            min_w[32][b0] = 0; min_w[32][b0 | 2] = 0;
+            for (int j = 31; j >= 0; j--) {
+                int c = dctx[j];
+                for (int st = 0; st < 4; st++) {
+                    uint8_t best = 99;
+                    for (int ei = 0; ei < 3; ei++) {
+                        int8_t ns = D_NST[c][st][ei];
+                        if (ns >= 0 && (uint8_t)(min_w[j + 1][ns] + (ei != 0)) < best)
+                            best = (uint8_t)(min_w[j + 1][ns] + (ei != 0));
+                    }
+                    min_w[j][st] = best;
+                }
+            }
+            if (min_w[0][b0] > W0) continue;
+            typedef struct { uint8_t j, st, used, fwd_a; uint32_t r_val, d_mask, d_q6val; } dstk_t;
+            dstk_t stk[1024]; int sp = 0;
+            stk[sp].j = 0; stk[sp].st = (uint8_t)b0; stk[sp].used = 0; stk[sp].fwd_a = 0x55u;
+            stk[sp].r_val = 0; stk[sp].d_mask = 0; stk[sp].d_q6val = 0; sp++;
+            while (sp > 0) {
+                dstk_t cur = stk[--sp];
+                if (cur.j == 32) {
+                    uint32_t q6_m45 = (cur.r_val ^ Q4) & M45;
+                    if (((q6_m45 ^ cur.d_q6val) & (M45 & cur.d_mask)) != 0) continue;
+                    uint32_t q6_mask = M45 | cur.d_mask, q6_val = q6_m45 | cur.d_q6val;
+                    uint8_t ctx[32]; uint8_t u = 0xFFu;
+                    for (int j = 31; j >= 0; j--) {
+                        uint32_t mb = (q6_mask >> j) & 1u;
+                        uint32_t q6m = mb + (mb & ((q6_val >> j) & 1u));
+                        uint8_t cc = (uint8_t)(base_ctx[j] + (q6m << 3));
+                        ctx[j] = cc; u = REV_Q6[cc][u]; if (!u) break;
+                    }
+                    uint32_t vg0 = (uint32_t)u & 0x55u;
+                    uint8_t alive[33];
+                    while (vg0) {
+                        int g0 = __builtin_ctz(vg0); vg0 &= vg0 - 1u;
+                        uint8_t a = (uint8_t)((1u << g0) | (1u << (g0 | 1)));
+                        alive[32] = a;
+                        for (int j = 31; j >= 0; j--) { a = REV_Q6[ctx[j]][a]; alive[j] = a; if (!a) break; }
+                        if (!(alive[0] & (1u << g0))) continue;
+                        struct { uint8_t j, s; uint32_t q6; } s2[64]; int sp2 = 0;
+                        s2[sp2].j = 0; s2[sp2].s = (uint8_t)g0; s2[sp2].q6 = 0; sp2++;
+                        while (sp2 > 0) {
+                            --sp2;
+                            int jj = s2[sp2].j, ss = s2[sp2].s; uint32_t q6 = s2[sp2].q6;
+                            if (jj == 32) {
+                                uint32_t q17 = Q15 + rl32(rr(q6 - Q5, 17) - C6, 9);
+                                int dup = 0; for (int k = 0; k < ndp; k++) if (dp_hits[k] == q17) dup = 1;
+                                if (!dup && ndp < 4096) dp_hits[ndp++] = q17;
+                                continue;
+                            }
+                            uint8_t na = alive[jj + 1];
+                            int n0 = NXT0_Q6[ctx[jj]][ss], n1 = NXT1_Q6[ctx[jj]][ss];
+                            if (n0 >= 0 && ((na >> n0) & 1u)) { s2[sp2].j = (uint8_t)(jj + 1); s2[sp2].s = (uint8_t)n0; s2[sp2].q6 = q6; sp2++; }
+                            if (n1 >= 0 && ((na >> n1) & 1u)) { s2[sp2].j = (uint8_t)(jj + 1); s2[sp2].s = (uint8_t)n1; s2[sp2].q6 = q6 | (1u << jj); sp2++; }
+                        }
+                    }
+                    continue;
+                }
+                int j = cur.j, c = dctx[j], p = (j + 22) & 31;
+                int m45_j = (int)((M45 >> j) & 1u), q4_j = (int)((Q4 >> j) & 1u);
+                int dm_j = (int)((cur.d_mask >> j) & 1u), dv_j = (int)((cur.d_q6val >> j) & 1u);
+                for (int ei = 0; ei < 3; ei++) {
+                    int nu = cur.used + (ei != 0);
+                    if (nu > W0) continue;
+                    int8_t nst = D_NST[c][cur.st][ei];
+                    if (nst < 0 || nu + min_w[j + 1][nst] > W0) continue;
+                    uint32_t rb = D_RBIT[c][cur.st][ei];
+                    if (ei && j >= 10 && ((M45 >> p) & 1u) && ((((cur.r_val ^ Q4) >> p) & 1u) != (uint32_t)(ei == 2))) continue;
+                    int q6_m = 0;
+                    if (m45_j) {
+                        int q6_b = (int)rb ^ q4_j;
+                        if (j >= 22 && dm_j && dv_j != q6_b) continue;
+                        q6_m = 1 + q6_b;
+                    } else if (j >= 22 && dm_j) {
+                        q6_m = 1 + dv_j;
+                    }
+                    uint8_t nf = FWD_Q6[base_ctx[j] + (q6_m << 3)][cur.fwd_a];
+                    if (!nf) continue;
+                    stk[sp].j = (uint8_t)(j + 1); stk[sp].st = (uint8_t)nst; stk[sp].used = (uint8_t)nu;
+                    stk[sp].fwd_a = nf; stk[sp].r_val = cur.r_val | (rb << j);
+                    stk[sp].d_mask = cur.d_mask | (ei ? (1u << p) : 0u);
+                    stk[sp].d_q6val = cur.d_q6val | ((ei == 2) ? (1u << p) : 0u);
+                    sp++;
+                }
+            }
+        }
+        if (nbf != ndp) {
+            fprintf(stderr, "SELFTEST FAIL trial %d: nbf=%d ndp=%d\n", trial, nbf, ndp);
+            return 0;
+        }
+        for (int i = 0; i < nbf; i++) {
+            int ok = 0; for (int k = 0; k < ndp; k++) if (bf_hits[i] == dp_hits[k]) ok = 1;
+            if (!ok) { fprintf(stderr, "SELFTEST FAIL trial %d: missing 0x%08x\n", trial, bf_hits[i]); return 0; }
+        }
+        tot_bf += nbf; tot_dp += ndp;
+    }
+    printf("[OK] Fused FWD_Q6 + Lazy REV_Q6 Bit-DP self-test PASS: 25/25 random Q15 leaves EXACT (%d/%d hits vs brute force)\n",
+           tot_dp, tot_bf);
+    return 1;
+}
+
+static void run_crt_audit(void) {
+    /* Verify gcd(lam4, 65537) and empirical mod-65537 residue distribution of valid 4-block roots */
+    int64_t x, y;
+    int64_t g65 = eg((int64_t)(lam4 % 65537ull), 65537, &x, &y);
+    int64_t gM  = eg((int64_t)lam4, (int64_t)NN, &x, &y);
+    printf("[AUDIT] 4-block lam4=0x%08llx, lam4^-1=0x%08llx, gcd(lam4, 2^32-1)=%lld, gcd(lam4, 65537)=%lld\n",
+           (unsigned long long)lam4, (unsigned long long)lam4i, (long long)gM, (long long)g65);
+
+    /* Measure planted wt(D) = 14 4-block solves: brute-force 8-lane SIMD vs hypothetical mod-65537 bucket join */
+    uint64_t t = 0x202612197777ull;
+    T29 = 0x6db9ae8du; T30 = 0x5e0472b5u; T31 = 0xf724f386u; T32 = 0x9448ced4u;
+    update_target_consts();
+    build_w4(12);
+
+    int planted_found = 0;
+    const int NTR = 200;
+    double t0 = now_sec();
+    long ng = 0;
+    for (int i = 0; i < NTR; i++) {
+        uint32_t Q4 = (uint32_t)(t = mix64(t)), Q5 = (uint32_t)(t = mix64(t)), Q6 = (uint32_t)(t = mix64(t));
+        uint32_t D = 0;
+        while (__builtin_popcount(D) < 14) D |= 1u << ((uint32_t)(t = mix64(t)) & 31u);
+        uint32_t Q7 = Q6 ^ D;
+        wurzel_t out[16];
+        int nr = block_simd8_t(Q4, Q5, Q6, Q7, 12, out, 16, &ng, &TAB0);
+        planted_found += nr;
+    }
+    double dt_simd = now_sec() - t0;
+    printf("[AUDIT] wt(D)=14 block_simd8_t (200 calls, 2^14 guesses each): %.3f ms total (%.2f us/call, %d roots, %ld guesses)\n",
+           1e3 * dt_simd, 1e6 * dt_simd / NTR, planted_found, ng);
+    printf("[AUDIT] Because gcd(lam4, 65537) == %lld (invertible mod 65537), every (G_lo, G_hi) pair has a unique u mod 65537 -> 0 bits of mod-65537 CRT pre-filtering on {C24,C27,C28,C31}.\n",
+           (long long)g65);
+}
+
 int main(int argc, char **argv) {
-    /* Default target: z04 from N33-T (or arbitrary --target 32-hex-char digest)! */
     const char *target_hex = NULL;
-    int nth = 8, W0 = 4, KR = 12, K3 = 64, w_min = 16, k_min = 16;
+    int nth = 8, W0 = 5, KR = 12, K3 = 64, w_min = 24, k_min = 15;
+    int user_W0 = 0, user_kmin = 0;
     double max_sec = 0.0;
-    uint64_t seed = 20261218ull;
+    uint64_t seed = 20261219ull;
+    int do_selftest = 0, do_audit = 0;
 
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "--target") && i + 1 < argc) target_hex = argv[++i];
+        if (!strcmp(argv[i], "--self-test")) do_selftest = 1;
+        else if (!strcmp(argv[i], "--audit-crt")) do_audit = 1;
+        else if (!strcmp(argv[i], "--target") && i + 1 < argc) target_hex = argv[++i];
         else if (!strcmp(argv[i], "--threads") && i + 1 < argc) nth = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "--W0") && i + 1 < argc) W0 = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--W0") && i + 1 < argc) { W0 = atoi(argv[++i]); user_W0 = 1; }
         else if (!strcmp(argv[i], "--KR") && i + 1 < argc) KR = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--K3") && i + 1 < argc) K3 = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--wmin") && i + 1 < argc) w_min = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "--kmin") && i + 1 < argc) k_min = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--kmin") && i + 1 < argc) { k_min = atoi(argv[++i]); user_kmin = 1; }
         else if (!strcmp(argv[i], "--klb") && i + 1 < argc) KLB = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--dklb") && i + 1 < argc) DKLB = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--seed") && i + 1 < argc) seed = strtoull(argv[++i], NULL, 0);
         else if (!strcmp(argv[i], "--bench") && i + 1 < argc) max_sec = atof(argv[++i]);
+        else if (argv[i][0] != '-' && strlen(argv[i]) == 32) target_hex = argv[i];
+    }
+
+    init_luts();
+    lam4 = mdn((int64_t)pwr(8) - (int64_t)pwr(14) - (int64_t)pwr(20) - (int64_t)pwr(22));
+    { int64_t x, y; eg((int64_t)lam4, (int64_t)NN, &x, &y); lam4i = x >= 0 ? fo((uint64_t)x) : NN - fo((uint64_t)(-x)); }
+    init_lam3();
+
+    if (do_selftest) {
+        if (!run_selftest()) return 1;
+        if (!do_audit && !target_hex && max_sec <= 0.0) return 0;
+    }
+    if (do_audit) {
+        run_crt_audit();
+        if (!target_hex && max_sec <= 0.0) return 0;
     }
 
     if (target_hex) {
@@ -1258,7 +1520,6 @@ int main(int argc, char **argv) {
             fprintf(stderr, "Bad --target hex (need 32 hex chars)\n"); return 1;
         }
     } else {
-        /* Default: SHA-256("n33t-ziel-20260929") first 16 bytes -> digest */
         T29 = 0x6db9ae8du; T30 = 0x5e0472b5u; T31 = 0xf724f386u; T32 = 0x9448ced4u;
         TARGET_DIGEST[0] = T29 + IV_MD5[0];
         TARGET_DIGEST[1] = T32 + IV_MD5[1];
@@ -1271,13 +1532,13 @@ int main(int argc, char **argv) {
     T30 = TARGET_DIGEST[3] - IV_MD5[3];
 
     double t0 = now_sec();
-    init_luts();
     update_target_consts();
+    {
+        int popc_cq = __builtin_popcount(C_Q15_K);
+        if (!user_W0) W0 = (popc_cq <= 16) ? 6 : 5;
+        if (!user_kmin) k_min = (popc_cq <= 16) ? 14 : 15;
+    }
     build_xdp(w_min, W0, k_min);
-
-    lam4 = mdn((int64_t)pwr(8) - (int64_t)pwr(14) - (int64_t)pwr(20) - (int64_t)pwr(22));
-    { int64_t x, y; eg((int64_t)lam4, (int64_t)NN, &x, &y); lam4i = x >= 0 ? fo((uint64_t)x) : NN - fo((uint64_t)(-x)); }
-    init_lam3();
     build_w4(KR);
     if (KLB) build_tabk(KR, 150, seed, nth);
     build_w3_all(K3, seed);
@@ -1309,9 +1570,10 @@ int main(int argc, char **argv) {
         if (now - last_log >= 5.0) {
             stat_t tot; memset(&tot, 0, sizeof tot);
             for (int i = 0; i < nth; i++) stat_add(&tot, &sts[i]);
-            printf("# [%.1fs] leaves=%.2fM acc=%.2fM (%.2fM/s) blk=%.2fM tri(C18)=%.2fM (%.2fM/s) guesses/tri=%.1f bad=%ld/%ld\n",
-                   dt, 1e-6 * tot.leaves, 1e-6 * tot.acc, 1e-6 * tot.acc / dt, 1e-6 * tot.blk,
-                   1e-6 * tot.tri, 1e-6 * tot.tri / dt,
+            printf("# [%.1fs] leaves=%.2fM pruned=%.2fM acc=%.2fM (%.2fM/s) tri(C18)=%.2fM (%.2fM/s) guesses/tri=%.1f bad=%ld/%ld\n",
+                   dt, 1e-6 * (double)tot.leaves, 1e-6 * (double)tot.fwd_pruned,
+                   1e-6 * (double)tot.acc, 1e-6 * (double)tot.acc / dt,
+                   1e-6 * (double)tot.tri, 1e-6 * (double)tot.tri / dt,
                    tot.tri ? (double)tot.guesses / (double)tot.tri : 0.0,
                    tot.bad, tot.c16_32_bad);
             fflush(stdout);
@@ -1323,8 +1585,8 @@ int main(int argc, char **argv) {
     double dt = now_sec() - t_run;
     stat_t tot; memset(&tot, 0, sizeof tot);
     for (int i = 0; i < nth; i++) stat_add(&tot, &sts[i]);
-    printf("# DONE in %.2fs (total %.2fs): leaves=%ld kept=%ld deltas=%ld q2=%ld acc=%ld blk=%ld tri(C18)=%ld (%.2fM C18/s, E[2^32]=%.1fs) low16z=%ld(exp=%.1f) guesses/tri=%.2f bad=%ld c16_32_bad=%ld hit=%ld\n",
-           dt, now_sec() - t0, tot.leaves, tot.kept_leaves, tot.deltas, tot.q2_calls,
+    printf("# DONE in %.2fs (total %.2fs): leaves=%ld kept=%ld pruned=%ld deltas=%ld q2=%ld acc=%ld blk=%ld tri(C18)=%ld (%.2fM C18/s, E[2^32]=%.1fs) low16z=%ld(exp=%.1f) guesses/tri=%.2f bad=%ld c16_32_bad=%ld hit=%ld\n",
+           dt, now_sec() - t0, tot.leaves, tot.kept_leaves, tot.fwd_pruned, tot.deltas, tot.q2_calls,
            tot.acc, tot.blk, tot.tri, 1e-6 * (double)tot.tri / dt,
            tot.tri ? (4294967296.0 / ((double)tot.tri / dt)) : 0.0,
            tot.c18_low16_zero, (double)tot.tri / 65536.0,
@@ -1337,5 +1599,6 @@ int main(int argc, char **argv) {
         printf(" msg="); print_hex_words(win_m, 16);
         printf(" verify=%s\n", memcmp(out_chk, TARGET_DIGEST, sizeof out_chk) == 0 ? "OK" : "FAIL");
     }
+    if (TABK) free(TABK);
     return 0;
 }

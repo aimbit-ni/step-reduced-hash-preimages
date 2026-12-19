@@ -116,5 +116,93 @@
     "target_hex": "5f9cd1785d8af5e642c832f549466c94b5542d0d",
     "message_hex": "ec05a571e131da1d64c3b524f4acc1fbbed117bb9bd74b1925065ca20ee476f41a3ed2d57d0336bb1061acbd9e0a5cfca717d882130404112c2850fef69fc2002187df60b80300003bd1fb12f8bb7399000000008cc61fa48cc61fa43dc0caa3ed59e3201071952280c8021a7680f7f507fac7b2000000",
     "solver": "has160_n23_2blk_solver.c"
+  },
+  {
+    "label": "has160-n24-unpad-zero",
+    "steps": 24,
+    "mode": "has160-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 0.372,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "a312999665fdb830ae081ebea8f203b1db5339b872a11c619b0f8a1a13ee8f19170a86c9a78d0d9a9706cb0cbeae8188d6403253e7792c004d807ad82dc42e23",
+    "solver": "has160_n24_unpad_solver.c"
+  },
+  {
+    "label": "has160-n24-unpad-0",
+    "steps": 24,
+    "mode": "has160-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 2.535,
+    "target_hex": "706accd7865a07c0bff6da17d49b69ac6f0da36e",
+    "message_hex": "8fc54a8b631bb752b0d1fc02dc8f6f3bb40fc761395e2a3817bc931628ac5b105355d2cf830f849b65d7641dd7147033ab06643fa01366019a4b0d240f83fbb4",
+    "solver": "has160_n24_unpad_solver.c"
+  },
+  {
+    "label": "has160-n24-unpad-1",
+    "steps": 24,
+    "mode": "has160-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 2.65,
+    "target_hex": "afce984a9c2f5b3167f87d6900694245e683216c",
+    "message_hex": "076fe6e3451bb730b5b3e66f8db0a645fb7e3ad2fc51f85fc999b83cf603f7a2edbf6903bfd5ab72018a78d8be658de221e791cd7ea6ceae6b9cd883e1feb1a4",
+    "solver": "has160_n24_unpad_solver.c"
+  },
+  {
+    "label": "has160-n24-unpad-2",
+    "steps": 24,
+    "mode": "has160-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 1.83,
+    "target_hex": "23e296b49eb8f360617363723942abddfb4cd0cb",
+    "message_hex": "1f5147a3651bb73094abd28befc518db18e467ba284c7b538e6a96405e0cb47868dc7602350bdc59f1b145d97dffd08a7551f2aa2e50c3de45780701af7fcbb8",
+    "solver": "has160_n24_unpad_solver.c"
+  },
+  {
+    "label": "has160-n24-2blk-unpad-zero",
+    "steps": 24,
+    "mode": "has160-compress-2blk",
+    "length": 128,
+    "threads": 8,
+    "time_s": 7.912,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "beae81885ed47fdd5c3f6b44d472544e91d4a317e34d8a9354936a92505274bc6d630297081ccde23337294ae554f418042c9e77b63c4594f8075c8210c46db8a8433e9f69e2b1aea56d0b5aa2ba6127182af1c0445f6564113912d36ebbd06d731624b13499a0a24876fe7a71c8406e488eae64ff723e8e8b53dd3295162a73",
+    "solver": "has160_n24_unpad_solver.c"
+  },
+  {
+    "label": "has160-n24-2blk-unpad-0",
+    "steps": 24,
+    "mode": "has160-compress-2blk",
+    "length": 128,
+    "threads": 8,
+    "time_s": 1.102,
+    "target_hex": "033778beb7820c745ef894f245a6c42a53866754",
+    "message_hex": "c9d2eaa92ccfc9f5aa8b37db4af4c2643b94ad6d2c3764b2ebe95386fdcc7b726a00bf6e0c5a3ddd0fcbffba6d6429adb503d5d83e4a2cd6016013b8c24834a50003108b5f7833b942f812f4c3e93e72a77e639e475481a2aae00020f03f3965b07779429589d2a8c1656075f80650278341f36c92bc9f010024cb1d630e0634",
+    "solver": "has160_n24_unpad_solver.c"
+  },
+  {
+    "label": "has160-n24-2blk-unpad-1",
+    "steps": 24,
+    "mode": "has160-compress-2blk",
+    "length": 128,
+    "threads": 8,
+    "time_s": 19.574,
+    "target_hex": "5487ed5be13f2f4a0ac7888cc4157375d2d5fb5e",
+    "message_hex": "7405aac85b877fba5bd0a9b295e19a721608f6ab1ab72705a56529751a9f9da98ac5c4668f5ab318dccca07ff45abfb36c8deabd6e65b4c0be90c0b7eee051909b5d8b24e8b4303978719167fae2a50c168be481cb8addddf3ce8c7bd85d9514242941a2b1e9304dcd248e56fe3fd4b8b7edbc69f167ae46231a31dccedf793c",
+    "solver": "has160_n24_unpad_solver.c"
+  },
+  {
+    "label": "has160-n24-2blk-unpad-2",
+    "steps": 24,
+    "mode": "has160-compress-2blk",
+    "length": 128,
+    "threads": 8,
+    "time_s": 8.222,
+    "target_hex": "4fae31862f2c5c260f23e231fc2481e1c28383c1",
+    "message_hex": "c45aa665cdeb21c57d68f24cc83c98a354cc4ba1372f401b67d511bc0ec9a0c9b8f96950680501414ed3f5f4d5cbf2a84ca91f15fd476c5b7758798a88225939b640b5cff8fa2f10980f8512b29f6e2f65cd18ae6a39bf49f225e2cee4684d4ccfb52be5a63b8846b8f7287d9d3737bee4589f3ad0d9bddebb3edf67a3438372",
+    "solver": "has160_n24_unpad_solver.c"
   }
 ]

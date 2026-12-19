@@ -16,8 +16,9 @@ n33t_portable: n33t_portable.c
 n33t_bitdp: n33t_bitdp.c
 	$(CC) $(CFLAGS) $(ARCH_FLAGS) -o $@ $< $(LDFLAGS)
 
-test: n33t_portable
+test: n33t_portable n33t_bitdp
 	./n33t_portable selftest
+	./n33t_bitdp --self-test
 	STOPP_BEI_TREFFER=1 ./n33t_portable --threads 3 --target c4cea7f7dda504d8b75ea9758e90f2a3 lauf 1002 152350 60 8 16 64 30 30 > z02_test.log
 	@blk=$$(awk '/^TREFFER / { for (i=1; i<=NF; i++) if ($$i ~ /^block=/) { sub(/^block=/, "", $$i); print $$i; exit } }' z02_test.log); \
 	echo "Recovered block: $$blk"; \

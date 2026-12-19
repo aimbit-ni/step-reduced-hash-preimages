@@ -46,5 +46,53 @@
     "solve_time_s": 0.0,
     "threads": 1,
     "solver": ""
+  },
+  {
+    "hash": "blake-512",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "955e68ccfc3c099949332006156cf65ba0044228ada1ec6d58a327831d645618accfce9a69aecd3dd82064a29965a411d4d20db48352973c3ae9dc86a979e1ebfc85fb9b03bc2009f389176f34d0c54fe4601a4c4f316722ae5769d988f58ad4fd3ab3f65a5403b5d28d2b9bd82102",
+    "label": "sha3-blake512-8g-1blk-zero",
+    "solve_time_s": 0.002371,
+    "threads": 1,
+    "solver": "blake512_g8_1blk_solver.c"
+  },
+  {
+    "hash": "blake-512",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "c39ec50d7bd53523e5dfd748b89def670d37dc8f149c2d4da82ecf5d74b96fad4205c495f9799e4b91425cf9df9c80864914d45e57760f831c5669ee2d08144d",
+    "message_hex": "b5656022861344a6ed6c3c4d0a45da49542896d63ce106aa0c9115e189520de03e401f5a2b86b93a25e5959f756ee45e2079c54920e3672b763bd2df2c059431b69cf8e123d82371b57570e54b910922d67e16df8610a07c1bf5770643d017da335487bc45fdce7aed68c57e736a3b",
+    "label": "sha3-blake512-8g-1blk-sha256-1",
+    "solve_time_s": 0.000006,
+    "threads": 1,
+    "solver": "blake512_g8_1blk_solver.c"
+  },
+  {
+    "hash": "blake-512",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "be8ec579e60b3bfb4e261aee201988e4505de68e246b2816dc9705cbe0d41d3882a9204d2671cc678d66ee94c175a98b0efc8363ffa92a7101c39f490ca692ae",
+    "message_hex": "5934564094393efd9f05ded4a5806e3e6bebbf7768acd890aafe6d4e9384a3210a0636b11a7d0cced336f8f59872db114c223bed787348e3549487fca741fdc2c76f546374227a09a8d2421a53c28b1890edfb7780b0a22829d4ae22d3808be161f17f9379d9d8e1037947e975f18e",
+    "label": "sha3-blake512-8g-1blk-sha256-2",
+    "solve_time_s": 0.001646,
+    "threads": 1,
+    "solver": "blake512_g8_1blk_solver.c"
+  },
+  {
+    "hash": "blake-512",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 111,
+    "target_hex": "9ae7eb045cab816491adbc6e97dbca4189173ab9c2e45e29327e6aa9f2796a6915402f7bfe641d512cc21511a201f1c6e7941ce7e64d33364757183de583c4cc",
+    "message_hex": "c0fe8c44d63466bd2f29157199639a382c86d5fcf13e61f2e921caa46c533040accfce9a69aecd3dd82064a29965a41180319e34d6f03a1870a6e3760983633099ee3d80634cdffff31e5807c67f8dd66069733de58513726b89fa6547baa6f09dea2a85c99dc23b6750edb392229a",
+    "label": "sha3-blake512-8g-1blk-sha256-3",
+    "solve_time_s": 0.002334,
+    "threads": 1,
+    "solver": "blake512_g8_1blk_solver.c"
   }
 ]

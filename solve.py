@@ -81,7 +81,7 @@ class SolverSpec:
 
 
 def _md5_z_cmd(steps: int) -> Callable[[Path, str, int, int], list[str]]:
-    tuning = {29: ["1024", "262144"], 30: ["1024", "131072"], 31: ["256", "1048576", "6"]}
+    tuning = {29: ["1024", "262144"], 30: ["1024", "131072"], 31: ["256", "262144", "6"]}
 
     def _build(exe: Path, target_hex: str, threads: int, seed: int) -> list[str]:
         _ = threads
@@ -146,6 +146,13 @@ def _md4_1blk_cmd() -> Callable[[Path, str, int, int], list[str]]:
     return _build
 
 
+def _md4_n34_cmd(mode: str = "physical") -> Callable[[Path, str, int, int], list[str]]:
+    def _build(exe: Path, target_hex: str, threads: int, seed: int) -> list[str]:
+        return [str(exe), mode, target_hex, str(threads), str(seed)]
+
+    return _build
+
+
 def _md4_solve_cmd(steps: int, mode: str = "physical") -> Callable[[Path, str, int, int], list[str]]:
     def _build(exe: Path, target_hex: str, threads: int, seed: int) -> list[str]:
         cmd = [
@@ -192,6 +199,13 @@ SPECS: tuple[SolverSpec, ...] = (
     SolverSpec(
         "blake-512-8g", "blake-512", "2-block padded (239 B, 8G)", 8, 128, 64, "instant",
         "families/blake-512/solver/blake512_g8_2blk_solver.c",
+        _flag_target(with_threads=False, with_seed=True),
+        lambda m, n: blake.blake512_gsteps(n, m),
+        max_threads=1,
+    ),
+    SolverSpec(
+        "blake-512-8g-1blk", "blake-512", "1-block padded (111 B, 8G)", 8, 128, 64, "instant",
+        "families/blake-512/solver/blake512_g8_1blk_solver.c",
         _flag_target(with_threads=False, with_seed=True),
         lambda m, n: blake.blake512_gsteps(n, m),
         max_threads=1,
@@ -316,6 +330,16 @@ SPECS: tuple[SolverSpec, ...] = (
         mini_algo="md5-compress",
     ),
     SolverSpec(
+        "md5-n32-2blk", "md5", "2-block unpadded (128 B)", 32, 64, 16, "heavy",
+        "families/md5/solver/n32_2blk/n32_2blk.c",
+        _flag_target(extra=("solve",), with_threads=True, with_seed=True),
+        lambda m, n: md5.md5_compress_chain(m, n),
+        extra_srcs=("families/md5/solver/n32_2blk/n32_2blk_m1.c",),
+        max_threads=3,
+        simd_x86_sse41=True,
+        mini_algo="md5-compress",
+    ),
+    SolverSpec(
         "md4-n39", "md4", "1-block unpadded physical (64 B)", 39, 48, 16, "fast",
         "families/md4/solver/main.c",
         _md4_solve_cmd(39, "physical"),
@@ -327,6 +351,13 @@ SPECS: tuple[SolverSpec, ...] = (
             "families/md4/solver/solver_n35.c",
             "families/md4/solver/solver_n36_39.c",
         ),
+        mini_algo="md4-compress-phys",
+    ),
+    SolverSpec(
+        "md4-n34", "md4", "1-block unpadded physical (64 B)", 34, 48, 16, "fast",
+        "families/md4/solver/md4_n34.c",
+        _md4_n34_cmd("physical"),
+        lambda m, n: md4.md4_compress_physical(m, n, feed_forward=False),
         mini_algo="md4-compress-phys",
     ),
     SolverSpec(
@@ -490,6 +521,18 @@ SPECS: tuple[SolverSpec, ...] = (
         lambda m, n: has160.has160_padded(n, m),
     ),
     SolverSpec(
+        "has160-n24", "has160", "1-block unpadded (64 B)", 24, 80, 20, "fast",
+        "families/has160/solver/has160_n24_unpad_solver.c",
+        _pos_target(with_threads=True, with_seed=True),
+        lambda m, n: has160.has160_compress(n, m),
+    ),
+    SolverSpec(
+        "has160-n24-2blk", "has160", "2-block unpadded (128 B)", 24, 80, 20, "medium",
+        "families/has160/solver/has160_n24_unpad_solver.c",
+        _flag_target(extra=("--blocks", "2"), with_threads=True, with_seed=True),
+        lambda m, n: has160.has160_compress(n, m),
+    ),
+    SolverSpec(
         "sha1-n21-1blk", "sha1", "1-block padded (55 B)", 21, 80, 20, "medium",
         "families/sha1/solver/sha1_n21_1blk_solver.c",
         _pos_target(with_threads=True, with_seed=True),
@@ -557,6 +600,13 @@ SPECS: tuple[SolverSpec, ...] = (
         lambda m, n: ripemd.ripemd256_padded(n, m),
     ),
     SolverSpec(
+        "sha512-n19-1blk", "sha512", "1-block padded (111 B)", 19, 80, 64, "medium",
+        "families/sha512/solver/sha512_n19_1block.c",
+        _flag_target(with_threads=True, with_seed=True),
+        lambda m, n: sha512.sha512_padded(n, m),
+        mini_algo="sha512",
+    ),
+    SolverSpec(
         "sha512-n19-2blk", "sha512", "2-block padded (239 B)", 19, 80, 64, "medium",
         "families/sha512/solver/sha512_n19_2block.c",
         _pos_target(with_threads=True, with_seed=True),
@@ -586,16 +636,16 @@ SPECS: tuple[SolverSpec, ...] = (
     ),
     # --- Heavy (~1 to ~10 min) ---
     SolverSpec(
-        "sha1-n22", "sha1", "1-block unpadded (64 B)", 22, 80, 20, "heavy",
-        "families/sha1/solver/sha1_n22_unpad_solver.c",
-        _pos_target(with_threads=True, with_seed=False),
+        "sha1-n22", "sha1", "1-block unpadded (64 B)", 22, 80, 20, "fast",
+        "families/sha1/solver/sha1_n22_resonance_solver.c",
+        _pos_target(with_threads=True, with_seed=True),
         lambda m, n: sha1.sha1_compress(n, m),
         mini_algo="sha1-compress",
     ),
     SolverSpec(
-        "sha0-n22", "sha0", "1-block unpadded (64 B)", 22, 80, 20, "heavy",
-        "families/sha0/solver/sha0_n22_unpad_solver.c",
-        _pos_target(with_threads=True, with_seed=False),
+        "sha0-n22", "sha0", "1-block unpadded (64 B)", 22, 80, 20, "fast",
+        "families/sha0/solver/sha0_n22_resonance_solver.c",
+        _pos_target(with_threads=True, with_seed=True),
         lambda m, n: sha0.sha0_compress(n, m),
     ),
     SolverSpec(
@@ -703,7 +753,7 @@ DEMO_DEEP_PRESETS = (
 
 _MSG_PATTERNS = (
     re.compile(r'"block_hex"\s*:\s*"([0-9a-fA-F]{16,})"'),
-    re.compile(r"(?:^|\s)(?:MESSAGE_HEX|MSG_HEX|BLOCK64_HEX|BLOCK64|BLOCK_HEX|PREIMAGE_HEX|PREIMAGE)\s*[:=]\s*([0-9a-fA-F]{16,})"),
+    re.compile(r"(?:^|\s)(?:MESSAGE_HEX|MSG_HEX|BLOCK64_HEX|BLOCK64|BLOCK_HEX|PREIMAGE_HEX|PREIMAGE|M1M2)\s*[:=]\s*([0-9a-fA-F]{16,})"),
     re.compile(r"(?:^|\s)MSG\d+\s*=\s*([0-9a-fA-F]{16,})"),
     re.compile(r"(?:^|\s)(?:msg_hex|block_hex|preimage|message)\s*[:=]\s*([0-9a-fA-F]{16,})"),
     re.compile(r"(?:^|\s)(?:msg|block)=([0-9a-fA-F]{16,})"),

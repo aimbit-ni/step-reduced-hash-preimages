@@ -376,5 +376,53 @@
     "solver": "sha1_n22_unpad_solver.c",
     "solve_time_s": 150.253,
     "threads": 3
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "221bf5cbc73382a1920b4fdcf114d7bf01cec5dcf107601f01cec5dc863b6962fd3a9d2a58b9b0b44feaf9723d442124297d3b3feabf78801a58ddc2a7c641b6",
+    "label": "sha1-n22-resonance-zero",
+    "solver": "sha1_n22_resonance_solver.c",
+    "solve_time_s": 3.674,
+    "threads": 8
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "cb600be0d22f77e6fa668cd62a41f32e58821ead",
+    "message_hex": "8cc7c0dec27edb909993e62fe02f0945c04acaf800b5f000c04acaf8d86e5f87a9e5a0b541386c84a08b04c29ea2774977a86a7ddfe3e4da7e2dc5d592f058bc",
+    "label": "sha1-n22-test-0",
+    "solver": "sha1_n22_resonance_solver.c",
+    "solve_time_s": 1.937,
+    "threads": 8
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "ad66ff1ccbd6506ecc25089c4e9ab3fdc4b4e6c5",
+    "message_hex": "0b464e720a4a9fc9a7e72f2cdff101bcaf98614b3a77cbf4af98614b7ea4d0535c1c63de8a89db2ee6c72ce7be1ffdeb9dbb5476097fb4c77db8f65d50aa2295",
+    "label": "sha1-n22-test-1",
+    "solver": "sha1_n22_resonance_solver.c",
+    "solve_time_s": 4.284,
+    "threads": 8
+  },
+  {
+    "hash": "sha1",
+    "steps": 22,
+    "mode": "sha1-compress",
+    "message_bytes": 64,
+    "target_hex": "29f08d5242811ab88c759920bd117091c01caa93",
+    "message_hex": "2d96e4d5409121bd7a9d621c10393c23f797f6b06f2686f6f797f6b08ddc30592f80f9c6cc5a73d29798d5c66f9d63d9ef884dbec6e2b0263e5a022b9f279f0b",
+    "label": "sha1-n22-test-2",
+    "solver": "sha1_n22_resonance_solver.c",
+    "solve_time_s": 4.754,
+    "threads": 8
   }
 ]

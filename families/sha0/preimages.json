@@ -126,5 +126,49 @@
     "target_hex": "7058af8fb6525234a873ab2cb42552c061ac000a",
     "message_hex": "1ae835a02443a6d4bf95b3c679918094d1b775c0406180cadbeac29844066ad344066ad3312380e5d20a226228240f40dbeac29844066ad370105851f4929620",
     "solver": "sha0_n22_unpad_solver.c"
+  },
+  {
+    "label": "sha0-n22-resonance-zero",
+    "steps": 22,
+    "mode": "sha0-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 0.709,
+    "target_hex": "0000000000000000000000000000000000000000",
+    "message_hex": "7c41062f0558a4ba3b457f4b958cd4bde2bf3227e6371e86e2bf32272938da5aebf13ca7967c0ab0532c6f5c470a778b5b12ea196b298035dc580771fa524e33",
+    "solver": "sha0_n22_resonance_solver.c"
+  },
+  {
+    "label": "sha0-n22-resonance-0",
+    "steps": 22,
+    "mode": "sha0-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 2.963,
+    "target_hex": "7012cb6d3283d6b6918b6cfa0f93cf9d3a38e889",
+    "message_hex": "3ea2fd729eb05c8b8853762ccff83704905c6353154378f8905c6353337d0cf882a54ba5fdb614d3cb36df8d12a1eaa58393ecf0943c590fd815b8bbb9d2f32a",
+    "solver": "sha0_n22_resonance_solver.c"
+  },
+  {
+    "label": "sha0-n22-resonance-1",
+    "steps": 22,
+    "mode": "sha0-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 2.082,
+    "target_hex": "9d4f756a8c6402ab73a497c61d35dcc31393dcef",
+    "message_hex": "526e7a90a2113ec70e62b63fccb8ceb5e124d8e990bdb6f3e124d8e9af012bee9adc16cab51be82f019386e377dd047276a476c792914d2d99bb8c7a4907d0e0",
+    "solver": "sha0_n22_resonance_solver.c"
+  },
+  {
+    "label": "sha0-n22-resonance-2",
+    "steps": 22,
+    "mode": "sha0-compress",
+    "length": 64,
+    "threads": 8,
+    "time_s": 1.123,
+    "target_hex": "7058af8fb6525234a873ab2cb42552c061ac000a",
+    "message_hex": "618d252554d80b5818bcf1ca1138cfa12483294e6c4b07082483294ebc7577cf0511434ab67b245a90724e86a213da1e48e9572c85cce2af36243cbb3164f6e4",
+    "solver": "sha0_n22_resonance_solver.c"
   }
 ]

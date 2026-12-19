@@ -56,8 +56,20 @@
  {
   "steps": 32,
   "target_hex": "57c2f3a76010126e6e8a62ba38044d80",
-  "note": "benchmark target: digest of the state 569fae40d764447e70ada721c2af1a70 drawn with Python random.Random(20260830) (unfiltered); found on a rented RTX 4090",
+  "note": "benchmark target: digest of the state 569fae40d764447e70ada721c2af1a70 drawn with Python random.Random(20260830) (unfiltered, wt(T28^T29)=11); originally found on RTX 4090 and re-recovered on 1 CPU core in 0.015 s from its (Q15, Q18) slice by n32_1blk_cpu.c (--mode d1-bitdp)",
   "block_hex": "1a916e1ea09ee809bb7279f87bf22a0b3a042c1825b4d72dd8acdb7105349d4ec587e65bdd277fabba79ad62603293de67678b42156fa0527651672e2e630469"
+ },
+ {
+  "steps": 32,
+  "target_hex": "115dd65930f2538205df5e6163d7f218",
+  "note": "1-block 32-step high-Mg witness (wt(T28^T29)=20, where D1 requires 2^52) recovered end-to-end on CPU by target-independent Engine B of n32_1blk_cpu.c (--mode kfree, uniform 2^45.28)",
+  "block_hex": "60795966a8fbf1b59d390a7f7bf22a0b3a042c18ad10e1d5db7d291fc8793b8c15eba5ba809975a8ec40adc172e072c5283d5fce34b4c39a845d09a334d75446"
+ },
+ {
+  "steps": 32,
+  "target_hex": "11e17d664ed339509be6fb20dce31535",
+  "note": "second independent 1-block 32-step high-Mg witness (wt(T28^T29)=20) recovered end-to-end on CPU by Engine B of n32_1blk_cpu.c (--mode kfree, uniform 2^45.28)",
+  "block_hex": "9c615b5664eff2496173eaae7bf22a0b3a042c186904e2692472901c37fb8a5c15eba5ba46001d041e0ca1b0b85001258337f59ba9173c26207c7df054a53815"
  },
  {
   "steps": 33,

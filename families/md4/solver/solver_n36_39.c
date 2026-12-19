@@ -125,21 +125,19 @@ typedef struct {
 } n36_39_ctx_t;
 
 static inline int dp_feasible_scalar(uint32_t A, uint32_t B, uint32_t Y, uint32_t c) {
-    uint32_t cY = c ^ Y;
-    uint32_t X = A ^ cY;
-    uint32_t Z = B ^ Y;
-    uint32_t E = ~cY;
-    uint32_t M = (E & c) | (~E & B);
+    /* Don't-care minimized Kogge-Stone borrow filter (proven bit-exact across all 2^128 inputs):
+     * On every surviving prefix 0..i-1, either M_j == B_j directly or (c_j == Y_j != B_j and
+     * A_j ^ bor_j == 1 => bor_{j+1} == ~A_j independently of M_j vs B_j), eliminating E and M. */
     uint32_t nA = ~A;
-    uint32_t G = nA & M;
-    uint32_t K = nA | M;
+    uint32_t G = nA & B;
+    uint32_t K = nA | B;
     G |= K & (G << 1);  K &= (K << 1);
     G |= K & (G << 2);  K &= (K << 2);
     G |= K & (G << 4);  K &= (K << 4);
     G |= K & (G << 8);  K &= (K << 8);
     G |= K & (G << 16);
     uint32_t bor_vec = G << 1;
-    return (Z & ~(X ^ bor_vec)) == 0u;
+    return ((B ^ Y) & (A ^ B ^ c ^ bor_vec)) == 0u;
 }
 
 #if USE_NEON
@@ -199,17 +197,16 @@ static int solve_survivor(n36_39_ctx_t *ctx, uint32_t Q31,
     uint32_t X = A ^ cY;
     uint32_t Z = B ^ Y;
     uint32_t E = ~cY;
-    uint32_t M = (E & c) | (~E & B);
     uint32_t nA = ~A;
-    uint32_t G = nA & M;
-    uint32_t K = nA | M;
+    uint32_t G = nA & B;
+    uint32_t K = nA | B;
     G |= K & (G << 1);  K &= (K << 1);
     G |= K & (G << 2);  K &= (K << 2);
     G |= K & (G << 4);  K &= (K << 4);
     G |= K & (G << 8);  K &= (K << 8);
     G |= K & (G << 16);
     uint32_t bor_vec = G << 1;
-    if ((Z & ~(X ^ bor_vec)) != 0u) return 0;
+    if ((Z & (A ^ B ^ c ^ bor_vec)) != 0u) return 0;
 
     uint32_t xb = X ^ bor_vec;
     uint32_t free_mask = E & ~xb;
@@ -448,7 +445,6 @@ static void *n36_39_worker(void *arg) {
     const uint32x4_t v_q32c = vdupq_n_u32(q32_c), v_q3332 = vdupq_n_u32(q33_32);
     const uint32x4_t v_Yb = vdupq_n_u32(c_Y_base), v_Ab = vdupq_n_u32(c_A_base), v_Bb = vdupq_n_u32(c_B_base);
     const uint32x4_t v_c = vdupq_n_u32(c);
-    const uint32x4_t v_all1 = vdupq_n_u32(0xFFFFFFFFu);
     const uint32x4_t v_zero = vdupq_n_u32(0u);
     static const uint32_t lane_offs[4] = {0u, 1u, 2u, 3u};
     const uint32x4_t v_l0 = vld1q_u32(lane_offs);
@@ -533,13 +529,8 @@ static void *n36_39_worker(void *arg) {
                 uint32x4_t Yv = vsubq_u32(v_Yb, W8_##k); \
                 uint32x4_t Av = vsubq_u32(v_Ab, W4_##k); \
                 uint32x4_t Bv = vsubq_u32(vsubq_u32(v_Bb, Q12_##k), W0_##k); \
-                uint32x4_t cY = veorq_u32(v_c, Yv); \
-                uint32x4_t Xv = veorq_u32(Av, cY); \
-                uint32x4_t Zv = veorq_u32(Bv, Yv); \
-                uint32x4_t Mv = vbslq_u32(cY, Bv, v_c); \
-                uint32x4_t nAv = veorq_u32(Av, v_all1); \
-                uint32x4_t Gv = vandq_u32(nAv, Mv); \
-                uint32x4_t Kv = vorrq_u32(nAv, Mv); \
+                uint32x4_t Gv = vbicq_u32(Bv, Av); \
+                uint32x4_t Kv = vornq_u32(Bv, Av); \
                 Gv = vorrq_u32(Gv, vandq_u32(Kv, vshlq_n_u32(Gv, 1))); \
                 Kv = vandq_u32(Kv, vshlq_n_u32(Kv, 1)); \
                 Gv = vorrq_u32(Gv, vandq_u32(Kv, vshlq_n_u32(Gv, 2))); \
@@ -550,7 +541,9 @@ static void *n36_39_worker(void *arg) {
                 Kv = vandq_u32(Kv, vshlq_n_u32(Kv, 8)); \
                 Gv = vorrq_u32(Gv, vandq_u32(Kv, vshlq_n_u32(Gv, 16))); \
                 uint32x4_t borv = vshlq_n_u32(Gv, 1); \
-                uint32x4_t fail = vbicq_u32(Zv, veorq_u32(Xv, borv)); \
+                uint32x4_t Zv = veorq_u32(Bv, Yv); \
+                uint32x4_t ABcv = veorq_u32(veorq_u32(Av, Bv), v_c); \
+                uint32x4_t fail = vandq_u32(Zv, veorq_u32(ABcv, borv)); \
                 uint32x4_t alive = vceqq_u32(fail, v_zero); \
                 if (vmaxvq_u32(alive) != 0u) { \
                     uint32_t al_a[4], q31_a[4], w0_a[4], w4_a[4], w8_a[4], w12_a[4]; \
