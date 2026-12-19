@@ -22,6 +22,7 @@ test-solvers:
 	./families/sha1/solver/sha1_n21 --self-test
 	$(MAKE) -C families/sha0/solver test
 	$(MAKE) -C families/sm3/solver test
+	$(MAKE) -C families/sha512/solver test-fast
 
 clean:
 	$(MAKE) -C families/md4/solver clean
@@ -30,6 +31,8 @@ clean:
 	$(MAKE) -C families/sha0/solver clean
 	$(MAKE) -C families/sm3/solver clean
 	$(MAKE) -C families/sha256/solver clean
+	$(MAKE) -C families/sha512/solver clean
+	$(MAKE) -C families/haval-256-3/solver clean
 	rm -f families/md5/solver/z29 families/md5/solver/z30 families/md5/solver/z31
 	rm -f families/sha1/solver/sha1_n21
 	rm -f families/md5/solver/n33t/emit_c families/md5/solver/n33t/n33t_laeufer

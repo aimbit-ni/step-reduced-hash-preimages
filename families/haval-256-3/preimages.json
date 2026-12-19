@@ -1,0 +1,42 @@
+[
+  {
+    "label": "haval2563-n53-zero",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 3.957,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "83fb74b510440f50b8749478ab8aca7e8dd4f4c33296e0a0145a98134a2a7bc03fc7cacd40865c47cc4f548556cdab06ba03cb729053cf106b26f0ca5d0c8338ff6389facff42f118f296a2af40c177efc0b5ee3b5f6f57b94488f370000000097fbc0c5ebc09fe0f647420ab5732565ffffffff4c"
+  },
+  {
+    "label": "haval2563-n53-cpu-target-0",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 13.601,
+    "target_hex": "924056caf7833d87f453ae4b124a7d63d9f373d2ec77a2a050de6be87366e21e",
+    "message_hex": "83fb74b56f103dde087594b997d8488c3a47cd85125fa82382da54174a2a7bc0925f483e1e04aea1adea3edbe7cdef884c68da88da85c475fa247c3ae5fc473dff1f076a7ac2db2a8be6cc96cff194b1fc0b5ee301784ecdf39d207b00000000fde5373d4ea373190744660ae82f50a0ffffffff0b"
+  },
+  {
+    "label": "haval2563-n53-cpu-target-1",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 9.729,
+    "target_hex": "224564e1c54e97b9862abbe4b3e483231e0d9863841e1d4aac6fc1476375e7e1",
+    "message_hex": "83fb74b550380168d884d478c07bfc98c7fac09e1db3302af9f92c9f4a2a7bc0212e757dbf43b8242b46e589eee2532143420e409a9aefd5e197b371de510206eabb6e52d0a101c56d089f7159334274fc0b5ee3ada8395eb1f2063e0000000098e484281d7996d3a0b0a90f037de0c3ffffffff76"
+  },
+  {
+    "label": "haval2563-n53-cpu-target-2",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 9.522,
+    "target_hex": "a89e8760b2d3b11a14681a9130054ac2122fd020e477a3a327bf6f7669ba9739",
+    "message_hex": "83fb74b55db83465d884d4bc5438c3d4255e2ab904ed6c38431582024a2a7bc0d46a4b81e370cfc8faa536457ee397a37780fd065187e472d2ceb34b1675a109e977ecc2e217a357120417b3a34f86bdfc0b5ee33e1fd165dee9f34200000000da7831a7edee629ab1accd0f9b43c87affffffffcd"
+  }
+]

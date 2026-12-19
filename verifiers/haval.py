@@ -1,4 +1,4 @@
-"""Step-reduced HAVAL-256/4 and HAVAL-128/4 reference implementations, self-tests, and verifiers."""
+"""Step-reduced HAVAL-256/3, HAVAL-128/3, HAVAL-256/4, and HAVAL-128/4 reference implementations and verifiers."""
 from __future__ import annotations
 
 import json
@@ -87,6 +87,14 @@ def _haval_f4(x6: int, x5: int, x4: int, x3: int, x2: int, x1: int, x0: int) -> 
     ) & MASK32
 
 
+def _haval_fp3(p: int, x6: int, x5: int, x4: int, x3: int, x2: int, x1: int, x0: int) -> int:
+    if p == 0:
+        return _haval_f1(x1, x0, x3, x5, x6, x2, x4)
+    if p == 1:
+        return _haval_f2(x4, x2, x1, x0, x5, x3, x6)
+    return _haval_f3(x6, x1, x2, x3, x4, x5, x0)
+
+
 def _haval_fp4(p: int, x6: int, x5: int, x4: int, x3: int, x2: int, x1: int, x0: int) -> int:
     if p == 0:
         return _haval_f1(x2, x6, x1, x4, x5, x3, x0)
@@ -97,7 +105,7 @@ def _haval_fp4(p: int, x6: int, x5: int, x4: int, x3: int, x2: int, x1: int, x0:
     return _haval_f4(x6, x4, x0, x5, x2, x1, x3)
 
 
-def _haval4_pad(msg: bytes, olen: int) -> list[bytes]:
+def _haval_pad(msg: bytes, passes: int, olen: int) -> list[bytes]:
     bit_len = len(msg) * 8
     blocks: list[bytes] = []
     pos = 0
@@ -111,23 +119,24 @@ def _haval4_pad(msg: bytes, olen: int) -> list[bytes]:
     if rem + 1 > 118:
         blocks.append(bytes(buf))
         buf = bytearray(128)
-    buf[118] = 0x01 | (4 << 3)
+    buf[118] = 0x01 | (passes << 3)
     buf[119] = olen << 3
     struct.pack_into("<Q", buf, 120, bit_len)
     blocks.append(bytes(buf))
     return blocks
 
 
-def _haval4_compress(s: list[int], block: bytes, steps: int) -> list[int]:
+def _haval_compress(s: list[int], block: bytes, steps: int, passes: int) -> list[int]:
     w = struct.unpack("<32I", block)
     u, st = list(s), list(s)
+    fp = _haval_fp3 if passes == 3 else _haval_fp4
     for step in range(steps):
         p = step // 32
         j = step % 32
         k = step % 8
         idx = [(7 - k - d) % 8 for d in range(8)]
         x7, x6, x5, x4, x3, x2, x1, x0 = (st[i] for i in idx)
-        t = _haval_fp4(p, x6, x5, x4, x3, x2, x1, x0)
+        t = fp(p, x6, x5, x4, x3, x2, x1, x0)
         st[idx[0]] = (rotr32(t, 7) + rotr32(x7, 11) + w[_HAVAL_MP[p][j]] + _HAVAL_RK[p][j]) & MASK32
     return [(st[i] + u[i]) & MASK32 for i in range(8)]
 
@@ -137,19 +146,42 @@ def _mix128(a0: int, a1: int, a2: int, a3: int, n: int) -> int:
     return rotl32(tmp, n) if n > 0 else tmp
 
 
+def haval2563_padded(n: int, msg: bytes) -> bytes:
+    s = list(_HAVAL_IV)
+    steps = min(n, 96)
+    for block in _haval_pad(msg, 3, 8):
+        s = _haval_compress(s, block, steps, 3)
+    return struct.pack("<8I", *s)
+
+
+def haval1283_padded(n: int, msg: bytes) -> bytes:
+    s = list(_HAVAL_IV)
+    steps = min(n, 96)
+    for block in _haval_pad(msg, 3, 4):
+        s = _haval_compress(s, block, steps, 3)
+    s0, s1, s2, s3, s4, s5, s6, s7 = s
+    out = (
+        (s0 + _mix128(s7, s4, s5, s6, 24)) & MASK32,
+        (s1 + _mix128(s6, s7, s4, s5, 16)) & MASK32,
+        (s2 + _mix128(s5, s6, s7, s4, 8)) & MASK32,
+        (s3 + _mix128(s4, s5, s6, s7, 0)) & MASK32,
+    )
+    return struct.pack("<4I", *out)
+
+
 def haval2564_padded(n: int, msg: bytes) -> bytes:
     s = list(_HAVAL_IV)
     steps = min(n, 128)
-    for block in _haval4_pad(msg, 8):
-        s = _haval4_compress(s, block, steps)
+    for block in _haval_pad(msg, 4, 8):
+        s = _haval_compress(s, block, steps, 4)
     return struct.pack("<8I", *s)
 
 
 def haval1284_padded(n: int, msg: bytes) -> bytes:
     s = list(_HAVAL_IV)
     steps = min(n, 128)
-    for block in _haval4_pad(msg, 4):
-        s = _haval4_compress(s, block, steps)
+    for block in _haval_pad(msg, 4, 4):
+        s = _haval_compress(s, block, steps, 4)
     s0, s1, s2, s3, s4, s5, s6, s7 = s
     out = (
         (s0 + _mix128(s7, s4, s5, s6, 24)) & MASK32,
@@ -161,10 +193,42 @@ def haval1284_padded(n: int, msg: bytes) -> bytes:
 
 
 def self_test() -> None:
+    assert haval1283_padded(96, b"").hex() == "c68f39913f901f3ddf44c707357a7d70"
+    assert haval1283_padded(96, b"a").hex() == "0cd40739683e15f01ca5dbceef4059f1"
+    assert haval1283_padded(96, b"abc").hex() == "9e40ed883fb63e985d299b40cda2b8f2"
+    assert haval1283_padded(96, b"HAVAL").hex() == "dc1f3c893d17cc4edd9ae94af76a0af0"
+    assert haval2563_padded(96, b"").hex() == "4f6938531f0bc8991f62da7bbd6f7de3fad44562b8c6f4ebf146d5b4e46f7c17"
+    assert haval2563_padded(96, b"a").hex() == "47c838fbb4081d9525a0ff9b1e2c05a98f625714e72db289010374e27db021d8"
+    assert haval2563_padded(96, b"abc").hex() == "8699f1e3384d05b2a84b032693e2b6f46df85a13a50d93808d6874bb8fb9e86c"
+    assert haval2563_padded(96, b"HAVAL").hex() == "91850c6487c9829e791fc5b58e98e372f3063256bb7d313a93f1f83b426aedcc"
     assert haval1284_padded(128, b"").hex() == "ee6bbf4d6a46a679b3a856c88538bb98"
     assert haval1284_padded(128, b"abc").hex() == "6f2132867c9648419adcd5013e532fa2"
     assert haval2564_padded(128, b"").hex() == "c92b2e23091e80e375dadce26982482d197b1a2521be82da819f8ca2c579b99b"
     assert haval2564_padded(128, b"abc").hex() == "8f409f1bb6b30c5016fdce55f652642261575bedca0b9533f32f5455459142b5"
+
+
+def verify_haval2563(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        passed, _ = check_neg_controls(
+            lambda m, s: haval2563_padded(s, m), bytes.fromhex(e["message_hex"]), e["steps"], 96, e["target_hex"]
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_haval1283(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        passed, _ = check_neg_controls(
+            lambda m, s: haval1283_padded(s, m), bytes.fromhex(e["message_hex"]), e["steps"], 96, e["target_hex"]
+        )
+        ok += int(passed)
+    return ok, total
 
 
 def verify_haval2564(fdir: Path) -> tuple[int, int]:

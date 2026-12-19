@@ -1,0 +1,42 @@
+[
+  {
+    "label": "haval1283-n53-zero",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 55.187,
+    "target_hex": "00000000000000000000000000000000",
+    "message_hex": "83fb74b507b4a318d886947953af243a74c73c2b9e0e17c08a79e36b4a2a7bc0ff6ad77df4bc275bb4b839895e05d00bcf140c91b35b208f0c1175ca6f9e34d6c73f84e21cf1cda67dc55c1734a39bccfc0b5ee35f953c57e0d12ac50000000065a102f33cef88d3afbf441884e5deefffffffff99"
+  },
+  {
+    "label": "haval1283-n53-cpu-target-0",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 17.152,
+    "target_hex": "34c3e6418d067cca96e22faad23f30a2",
+    "message_hex": "83fb74b52c0c8310088594b917ad7bcbf267c360ce92d362dee95cc34a2a7bc0040618309165f507061e070e3d04480768c16d1421da6408cec2b21b6271d418c8c78803d4718fda0599fb3f291aa1b4fc0b5ee3a5600159f5c3e765000000004cb3d2fc9f0de30b8dc7fc1705643ddaffffffffcc"
+  },
+  {
+    "label": "haval1283-n53-cpu-target-1",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 17.683,
+    "target_hex": "afcf311fa862a7c63a19788fca45d8a9",
+    "message_hex": "83fb74b5bafa4a1fa87494bd5abee4ac6c9279d19e0e17c08d6ea3634a2a7bc021297c77d5f418df4ec8adbe5e05d00be2500b202b03275e0c1175ca5d14b58fc73f84e25491c18ad9b313e540555709fc0b5ee35a1b79a7c0c288e800000000d3683da90d00c42fafbf44187455f2cfffffffff99"
+  },
+  {
+    "label": "haval1283-n53-cpu-target-2",
+    "steps": 53,
+    "mode": "1-block padded (117 B)",
+    "length": 117,
+    "threads": 3,
+    "time_s": 15.432,
+    "target_hex": "854bd2a2cdf2d1d9468aa7e04b4a5493",
+    "message_hex": "83fb74b50fcf23fb0887cc7911864194e30aeb449e0e17c0199d5aa84a2a7bc0b87fc34224423f74cf90bed45e05d00b769553249bb4721b0c1175caac5305d0c73f84e2830b14d7f56e6e45fb2b777ffc0b5ee3eb6dae2f0a9314e300000000627f040b898af6d4afbf44188b918635ffffffff99"
+  }
+]

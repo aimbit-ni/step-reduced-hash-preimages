@@ -1,26 +1,26 @@
 # Practical Preimages for Step-Reduced Cryptographic Hash Functions
 
-Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **13 cryptographic hash families** (**334 verified preimages**).
+Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **16 cryptographic hash families** (**354 verified preimages**).
 
 ## Quickstart
 
 ```bash
-make verify          # runs full-round self-tests + verifies all 334 preimages across all 13 families
+make verify          # runs full-round self-tests + verifies all 354 preimages across all 16 families
 make selftest        # runs full-round official test vectors only
-make test-solvers    # compiles and self-tests standalone C11 solvers (MD4, MD5, SHA-1, SHA-0, SM3)
+make test-solvers    # compiles and self-tests standalone C11 solvers (MD4, MD5, SHA-1, SHA-0, SM3, SHA-512)
 make clean           # removes build artifacts and __pycache__
 ```
 
 Or invoke the Python verifier directly:
 
 ```bash
-python3 -B verify.py                # verifies full-round vectors + all 334 preimages
+python3 -B verify.py                # verifies full-round vectors + all 354 preimages
 python3 -B verify.py --family md4   # verify a single family
-python3 -B verify.py --family sha256 # verify FIPS 180-4 SHA-256 preimages
+python3 -B verify.py --family sha512 # verify FIPS 180-4 SHA-512 preimages
 python3 -B scripts/generate_targets.py --prefix bench --count 20 --bytes 16
 ```
 
-All entries are checked against full-round reference vectors (`RFC 1319`, `RFC 1320`, `RFC 1321` / `hashlib.md5`, `FIPS 180` SHA-0, `FIPS 180-4` / `hashlib.sha1` & `hashlib.sha256`, `GB/T 32905-2016` SM3, Bosselaers RIPEMD-256/160/128, `sphlib` HAVAL-128/4 & HAVAL-256/4) and must pass `N - 1`, `N + 1`, and 1-bit input-flip negative controls; see [`PROTOCOL.md`](PROTOCOL.md).
+All entries are checked against full-round reference vectors (`RFC 1319`, `RFC 1320`, `RFC 1321` / `hashlib.md5`, `FIPS 180` SHA-0, `FIPS 180-4` / `hashlib.sha1`, `sha256` & `sha512`, `GB/T 32905-2016` SM3, Bosselaers RIPEMD-256/160/128, `sphlib` HAVAL-128/256 3-pass & 4-pass) and must pass `N - 1`, `N + 1`, and 1-bit input-flip negative controls; see [`PROTOCOL.md`](PROTOCOL.md).
 
 ---
 
@@ -41,11 +41,15 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 | **MD5** | 2-block unpadded (`two_block_unpadded_compress`) | 128 B | 33 / 64 | 51.56% | 4 (`N = 32..33`) | `N = 33`: 2/2 random `SHA-256` targets, `25.98 s` and `547.26 s` (8T M1 Max, `n33_2blk_bitdp.c`) |
 | **MD5** | 1-block padded (`padded_full_hash`) | 55 B | 30 / 64 | 46.88% | 9 (`N = 29..30`) | `N = 30`: 5/5 random `SHA-256` targets, `9.64–107.02 s` (`28.92 s` median, 3T M1 Max, `md5_1blk_padded_n30.c`) + 1 prior hit; `N = 29`: 3/3 (`47.7–53.4 s`, 36T CPU) |
 | **MD5** | 2-block padded (`padded_full_hash`) | 119 B | 31 / 64 | 48.44% | 8 (`N = 29..31`) | `N = 31`: 6/7 targets (`1` challenge + `5/6` random `SHA-256`, 1 timed out at `60 min` / 8T; block 2 `30–1,425 s` on 8–16T CPU) |
+| **HAVAL-256/3** | 1-block padded (`padded_full_hash`, 128-B blk) | 117 B | 53 / 96 | 55.21% | 4 (`N = 53`) | `N = 53`: 1 zero (`3.96 s`) + 3/3 random `SHA-256` targets (`9.52–13.60 s`, `9.73 s` median, 3T M1 Max, `haval3_n53_1block.c`) |
+| **HAVAL-128/3** | 1-block padded (`padded_full_hash`, 128-B blk) | 117 B | 53 / 96 | 55.21% | 4 (`N = 53`) | `N = 53`: 1 zero (`55.19 s`) + 3/3 random `SHA-256` targets (`15.43–17.68 s`, `17.15 s` median, 3T M1 Max, `haval3_n53_1block.c`) |
 | **HAVAL-256/4** | 1-block padded (`padded_full_hash`, 128-B blk) | 117 B | 52 / 128 | 40.63% | 18 (`N = 45..52`) | `N = 52`: 3/3 random `SHA-256` targets, `7.69–14.00 s` (`9.15 s` median, 3T M1 Max, `haval4_n52_solver.c`) |
 | **HAVAL-128/4** | 1-block padded (`padded_full_hash`, 128-B blk) | 117 B | 52 / 128 | 40.63% | 25 (`N = 41..52`) | `N = 52`: 3/3 random `SHA-256` targets, `12.48–42.46 s` (`33.56 s` median, 3T M1 Max, `haval4_n52_solver.c`) |
 | **MD2** | 1-block unpadded (`md2-compress`) | 16 B | 6 / 18 passes | 33.33% | 15 (`N = 2..6`) | `N = 6`: 3/3 seeded targets (`4.92 s`, `145.88 s`, `170.52 s` on 8T M1 Max, `md2_n6.c`; all distinct from source blocks) |
 | **SHA-256 (FIPS 180-4)** | 1-block padded (`padded_full_hash`) | 55 B | 19 / 64 | 29.69% | 8 (`N = 18..19`) | `N = 19`: 1 zero (`2.91 s`) + 3/3 random `SHA-256` targets (`2.93–4.81 s`, `3.61 s` median, 3T M1 Max, `sha256_n19_1block.c`); `N = 18`: 4/4 (`0.0165 s` median, `sha256_n18.c`) |
 | **SHA-256 (FIPS 180-4)** | 2-block padded (`padded_full_hash`) | 119 B | 19 / 64 | 29.69% | 4 (`N = 19`) | `N = 19`: 1 zero (`3.84 s`) + 3/3 random `SHA-256` targets (`3.29–10.45 s`, `3.54 s` median, 3T M1 Max, `sha256_n19.c`) |
+| **SHA-512 (FIPS 180-4)** | 1-block padded (`padded_full_hash`, 128-B blk) | 111 B | 18 / 80 | 22.50% | 8 (`N = 17..18`) | `N = 18`: 4/4 (`2 us` median, 1T, `0 MB` RAM, `sha512_n18_1block.c`); `N = 17`: 4/4 (`1 us` median, `sha512_n17_1block.c`) |
+| **SHA-512 (FIPS 180-4)** | 2-block padded (`padded_full_hash`, 128-B blk) | 239 B | 19 / 80 | 23.75% | 4 (`N = 19`) | `N = 19`: 1 zero (`46.94 s`) + 3/3 random `SHA-256` targets (`16.62–27.57 s`, `23.09 s` median, 3T M1 Max, `0 MB` RAM, `sha512_n19_2block.c`) |
 | **SHA-1 (FIPS 180-4)** | 2-block padded (`padded_full_hash`) | 119 B | 21 / 80 | 26.25% | 26 (`N = 20..21`) | `N = 21`: 1 canonical (`0.786 s`) + 20/20 pre-committed random `SHA-256` targets (`0.155–15.577 s`, `3.243 s` median, 8T M1 Max, `sha1_n21.c`) |
 | **SHA-0 (FIPS 180)** | 2-block padded (`padded_full_hash`) | 119 B | 21 / 80 | 26.25% | 4 (`N = 21`) | `N = 21`: 1 zero (`3.081 s`) + 3/3 random `SHA-256` targets (`5.371–9.778 s`, `7.583 s` median, 3T M1 Max, `sha0_n21.c`) |
 | **SHA1v** *(variant)* | 1-block padded (`padded_full_hash`) | 55 B | 20 / 80 | 25.00% | 1 (`N = 20`) | `N = 20`: 4/4 dynamic CPU targets (`83.11 s` total); synthetic variant, distinct from FIPS 180-4 SHA-1 |
@@ -61,7 +65,7 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 ## Directory Layout
 
 - [`verify.py`](verify.py) — zero-dependency CLI verifier (`--family`, `--selftest`)
-- [`verifiers/`](verifiers/) — Python 3 stdlib verifier modules (`common.py`, `md5.py`, `md4.py`, `md2.py`, `ripemd.py`, `haval.py`, `sha1.py`, `sha0.py`, `sha1v.py`, `sha256.py`, `sm3.py`)
+- [`verifiers/`](verifiers/) — Python 3 stdlib verifier modules (`common.py`, `md5.py`, `md4.py`, `md2.py`, `ripemd.py`, `haval.py`, `sha1.py`, `sha0.py`, `sha1v.py`, `sha256.py`, `sha512.py`, `sm3.py`)
 - [`scripts/generate_targets.py`](scripts/generate_targets.py) — deterministic `SHA-256(f"{prefix}-{i}")[:bytes]` benchmark target generator
 - [`PROTOCOL.md`](PROTOCOL.md) — exact problem taxonomy, padding/feed-forward conventions, and benchmark standards
 - [`Makefile`](Makefile) — `verify`, `selftest`, `test-solvers`, and `clean` targets
@@ -71,9 +75,11 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
   - [`families/md4/`](families/md4/) — `solve.py`, `solver/` (`md4_solve` N32–N39, `md4_n40.c`, `md4_1blk_padded_n40.c`, `md4_g44w.c`, `md4_padded_n44.c`, `md4_g45w.c`, `md4_padded_n45.c`), `genomes/`, `preimages.json`, `padded_preimages.json`
   - [`families/md2/`](families/md2/) — `code/` (byte-grid model, C generator, `md2_n6.c`, counting-model scripts), `preimages.json`
   - [`families/sha256/`](families/sha256/) — `solver/` (`sha256_n18.c`, `sha256_n19_1block.c`, `sha256_n19.c`), `preimages.json`
+  - [`families/sha512/`](families/sha512/) — `solver/` (`sha512_n17_1block.c`, `sha512_n18_1block.c`, `sha512_n19_2block.c`), `preimages.json`
   - [`families/sha1/`](families/sha1/) — `solver/sha1_n21.c`, `preimages.json`, `BENCHMARKS.md`
   - [`families/sha0/`](families/sha0/) — `solver/sha0_n21.c`, `preimages.json`
   - [`families/sm3/`](families/sm3/) — `solver/sm3_n8.c`, `preimages.json`
+  - [`families/haval-256-3/`](families/haval-256-3/), [`families/haval-128-3/`](families/haval-128-3/) — `solver/haval3_n53_1block.c`, `preimages.json`
   - [`families/haval-256-4/`](families/haval-256-4/), [`families/haval-128-4/`](families/haval-128-4/) — `solver/haval4_n52_solver.c`, `preimages.json`, `BENCHMARKS.md`
   - [`families/ripemd-256/`](families/ripemd-256/), [`families/ripemd-128/`](families/ripemd-128/), [`families/ripemd-160/`](families/ripemd-160/), [`families/sha1v/`](families/sha1v/) — per-family specifications, standalone C11 solvers, benchmarks, and `preimages.json`
 - [`LICENSE`](LICENSE) — MIT License
