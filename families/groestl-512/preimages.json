@@ -1,0 +1,46 @@
+[
+  {
+    "hash": "groestl-512",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "300000007800001f9da372ff3645ff5d06afec011effff00abefde575aff00f823d15f1d007200d7a2d2135000290844dabf9105074e94b20bf2b7c7359fcfdfd75d7d5dbdc6bd6985cafa005ff180237b75a11da75d3542ea6e060026815744ea874000039b4e517b11aa00c961230ac6933000e1ba79",
+    "label": "zero",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 0.374
+  },
+  {
+    "hash": "groestl-512",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "42700aaef9abad4a92a44e00779d58a0f28669ea01cf6f1d394bf4bebf8147d0f0eec08b49d747a9395abc1b167287e6f0c1edf46dc791e12d85bf8b326e29c0",
+    "message_hex": "06000000fd00002c7ae15a5ed43513aa0eb359135b7b7d00dce270dd2eebdf86ef26306200dead06383fff06004b71ecbdb45f22003060ba001c6ad5fb98eac656813f6d31d0c16b14a43039d6d170ad34763daed460426bedf25a0031f71836b6060d00345fe7def2eebf00c7128dd8bab79e007feace",
+    "label": "groestl-512-n1-cpu-target-0",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 0.014
+  },
+  {
+    "hash": "groestl-512",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "c91c9bd70b6e73e7f67addc897cc38162e5df909f9a13356c421b520c7071ac90ee169204dd14bb6efce56a86940ec5a90b6aefdf1f3cd1da92cb83a32ff1d84",
+    "message_hex": "fa000000af0000640fcebd8a3ab7e1431c54ad1437d3b000e2cc520785b6c55a97373a190001556128c4ce2b00cc236bb3faf6ad0096973c01722a4d043ab720550d8b4de78e4ae2d900c6098344d5e3191c85c134dc816a379a8600407d2836d061380010d031aa40446e0080c518e26a71bd0077bf2d",
+    "label": "groestl-512-n1-cpu-target-1",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 0.015
+  },
+  {
+    "hash": "groestl-512",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "f0901e31118c0f6dcd48cc3823075a3d664009388e10c74f62f8b0bf3455ce3f2889b0b1a76a52fd0277e3ee55e315d900fcf643b3d1df28a08056972fb9b927",
+    "message_hex": "210000009a000029e0344b3545af40c9c165718b65d12900cf808c6675acaa1dc20fe51300f0204e6d4bce8100f2a8ad3cd8ba2904554aa700f33e4a2aac9e1121079d771e2bb0a48cdda11bfe359cceb4dfd2401c8604526f908600903400bd7881c800ee660565a77dea00f4c92ab684b7a9007ffc8f",
+    "label": "groestl-512-n1-cpu-target-2",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 0.014
+  }
+]

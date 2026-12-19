@@ -1,9 +1,9 @@
-"""Unified zero-dependency verifier package for all 39 step-reduced hash families."""
+"""Unified zero-dependency verifier package for all 44 step-reduced hash families."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import ascon, blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha3, sha512, sm3, streebog, tiger, whirlpool
+from . import ascon, blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha3, sha3_finalists, sha512, sm3, streebog, tiger, whirlpool
 
 FAMILIES = (
     "md5",
@@ -44,6 +44,11 @@ FAMILIES = (
     "whirlpool",
     "streebog-256",
     "streebog-512",
+    "groestl-256",
+    "groestl-512",
+    "skein-256",
+    "skein-512",
+    "jh-256",
     "tiger",
 )
 
@@ -86,6 +91,11 @@ _VERIFIERS = {
     "whirlpool": whirlpool.verify_whirlpool,
     "streebog-256": streebog.verify_streebog256,
     "streebog-512": streebog.verify_streebog512,
+    "groestl-256": sha3_finalists.verify_groestl256,
+    "groestl-512": sha3_finalists.verify_groestl512,
+    "skein-256": sha3_finalists.verify_skein256,
+    "skein-512": sha3_finalists.verify_skein512,
+    "jh-256": sha3_finalists.verify_jh256,
     "tiger": tiger.verify_tiger,
 }
 
@@ -107,14 +117,15 @@ def self_test() -> None:
     ascon.self_test()
     whirlpool.self_test()
     streebog.self_test()
+    sha3_finalists.self_test()
     tiger.self_test()
     print(
         "self-test ok: RFC 1321 (MD5 + Zaikin N29), RFC 1320 (MD4), RFC 1319 (MD2), "
         "TTAS HAS-160, RIPEMD-320/256/160/128/0, HAVAL-256/128 (3/4/5-pass), "
         "FIPS 180 SHA-0, FIPS 180-4 SHA-1/SHA-256/SHA-224/SHA-512/SHA-384/SHA-512/256, "
-        "GB/T 32905-2016 SM3, RFC 7693 BLAKE2s/BLAKE2b, BLAKE3, SHA-3 BLAKE-256/512, "
-        "FIPS 202 SHA-3/SHAKE128/SHAKE256, NIST SP 800-232 Ascon, ISO/IEC 10118-3 Whirlpool, "
-        "RFC 6986 Streebog-256/512, Tiger"
+        "GB/T 32905-2016 SM3, RFC 7693 BLAKE2s/BLAKE2b, BLAKE3, SHA-3 Finalists "
+        "(Keccak/SHA-3, BLAKE, Groestl, Skein, JH), NIST SP 800-232 Ascon, "
+        "ISO/IEC 10118-3 Whirlpool, RFC 6986 Streebog-256/512, Tiger"
     )
 
 

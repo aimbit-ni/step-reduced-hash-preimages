@@ -1,0 +1,90 @@
+[
+  {
+    "hash": "jh-256",
+    "steps": 5,
+    "mode": "jh256-compress",
+    "message_bytes": 64,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "0ffe492aa9ad924dd109632e055b2d4a8efd83ed560940d20793ad1fab2f6aa00abdd1ed0fcb7ceacb40c029914450da2eb825e3366dce9408812f3e655d5829",
+    "label": "zero",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 103.495
+  },
+  {
+    "hash": "jh-256",
+    "steps": 5,
+    "mode": "jh256-compress",
+    "message_bytes": 64,
+    "target_hex": "836e6c9d9bb7df35420b7736931e663ce1a5a045df6cee376e7af3cc1417780d",
+    "message_hex": "267a5132c5b7bcdc4b125f90cd084aec11396abfa56377df3629431ab0015d6b33af6c60fdc0883f58cb36a0694c34c183ebafd0d5132857eb5a9ae9dbb8d6ed",
+    "label": "jh256-compress-n5-cpu-target-0",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 323.98
+  },
+  {
+    "hash": "jh-256",
+    "steps": 5,
+    "mode": "jh256-compress",
+    "message_bytes": 64,
+    "target_hex": "67a2317dd0d9b1b6bf95e50a44ec8d12d8e7360bb874cdd882318a2bad17a54f",
+    "message_hex": "1cb8a01c898776e74115295899c3228e577d28c52fba3af61c13a8c2c446eb8173c04d70571daf563dfb9228ffda8931432ff00b494b07878a868f0ee8b0c2bc",
+    "label": "jh256-compress-n5-cpu-target-1",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 673.632
+  },
+  {
+    "hash": "jh-256",
+    "steps": 5,
+    "mode": "jh256-compress",
+    "message_bytes": 64,
+    "target_hex": "9366851c3f7e199185d25535aa5f8769f961cb434387b2072f8b34ec3c40331f",
+    "message_hex": "63ffa74abdc3690c16fc0660031a0bbd7237db9feac8239424d1e458608e4257ee5d0c514f0e3946165f538ee17fb4f4b792e4a28ea9fb5dd3c08178795090a8",
+    "label": "jh256-compress-n5-cpu-target-2",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 768.721
+  },
+  {
+    "hash": "jh-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 64,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "f692c5ade1218614cbf8a084d586a6c508f435b8ead33ae1af477f61346d245b447861df9203ac074db5d9dd35b17bc79d40582e2b59edc5c6392bd17c657255",
+    "label": "zero",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 0.084
+  },
+  {
+    "hash": "jh-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 64,
+    "target_hex": "365cebad3dc74665773f81c4c6d8e1705af736da85767c572c3953d34124ad0b",
+    "message_hex": "f6bb4b0d03ef95abba7593fdd49db76786b0b5bb1d77fb978fc3472c219431cee358eaed82afce0d593f776bf7b507f57051507d11d34f6e7731a3e8fd904554",
+    "label": "jh256-full-n1-cpu-target-0",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 0.088
+  },
+  {
+    "hash": "jh-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 64,
+    "target_hex": "704b8d539a2630ce45305e9e9318a09ac1d6ca318e1207e333fd31401c46df06",
+    "message_hex": "f1aeeb2921e9678ae869c960f7b6e263016012883cd318a205d7470c474f416918186efff00dafa1eba705f6c3b76bf76da4582b29555c524f29a15c847b7632",
+    "label": "jh256-full-n1-cpu-target-1",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 0.082
+  },
+  {
+    "hash": "jh-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 64,
+    "target_hex": "aaa339e482e186fbec9e0858ea956229db94384eec425b6b9d7ea83a7eeae7bd",
+    "message_hex": "d58a43b7842f47b528f2f08860aee5ae6fb115111cb7ea0467f9fef819cf75ef337a507594470c030105c60e5f65489ffa1eca168e9fcd64a609f88c758a4177",
+    "label": "jh256-full-n1-cpu-target-2",
+    "solver": "jh256_solver.c",
+    "solve_time_ms": 0.086
+  }
+]

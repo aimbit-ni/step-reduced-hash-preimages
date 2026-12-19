@@ -1,0 +1,46 @@
+[
+  {
+    "hash": "groestl-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "97521100001300e200ad6fd50023ed006a11ad00dce2091110ad95ad8901c15469a689b64df47b020b3f33af5657a88ea7d6d5a85a948f",
+    "label": "zero",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 14.114
+  },
+  {
+    "hash": "groestl-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "f7b2c2ceb8e2301c6f02b3d5f4823f079c38ed5f71f3fa5af02e1a8bcb63dae6",
+    "message_hex": "dc1a1d000060003c0064256300d9c300aace5200d271d873bc5b2795ca37ee3b169c4c201a6bfd7b39123b9f7ef44a2b3f028c3e831d4e",
+    "label": "groestl-256-n1-cpu-target-0",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 142.925
+  },
+  {
+    "hash": "groestl-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "68fe9ecd55a4649f567f1032c36fcbce2af663e1055984d9ba9d35815504593d",
+    "message_hex": "f78e540000d6001c00d0b0d100c19100244d0100429a22a3adb1bb1441d75fc4d94685e5843480cbb2d1b8c8c95e7d638ddf11abdaf6a0",
+    "label": "groestl-256-n1-cpu-target-1",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 34.787
+  },
+  {
+    "hash": "groestl-256",
+    "steps": 1,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "10e2f8f3a89820409be9e9f2e72c52d999e0cf5a074e306524397059cf6a32c2",
+    "message_hex": "f8469700008d00a2006ca7cc00b8940025de3000b0067c9327be041afe42c139c63726a63ac5e5618b5463a93c109ac3d7ec95a7ba37e3",
+    "label": "groestl-256-n1-cpu-target-2",
+    "solver": "groestl_n1_solver.c",
+    "solve_time_ms": 76.908
+  }
+]

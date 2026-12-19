@@ -1,11 +1,11 @@
 # Practical Preimages for Step-Reduced Cryptographic Hash Functions
 
-Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **39 cryptographic hash families** (**488 verified preimages**).
+Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **44 cryptographic hash families** (**512 verified preimages**).
 
 ## Quickstart
 
 ```bash
-make verify          # runs full-round self-tests + verifies all 488 preimages across all 39 families
+make verify          # runs full-round self-tests + verifies all 512 preimages across all 44 families
 make selftest        # runs full-round official test vectors only
 make test-solvers    # compiles and self-tests standalone C11 solvers
 make clean           # removes build artifacts and __pycache__
@@ -14,13 +14,13 @@ make clean           # removes build artifacts and __pycache__
 Or invoke the Python verifier directly:
 
 ```bash
-python3 -B verify.py                # verifies full-round vectors + all 488 preimages
+python3 -B verify.py                # verifies full-round vectors + all 512 preimages
 python3 -B verify.py --family md4   # verify a single family
 python3 -B verify.py --family shake128 # verify FIPS 202 SHAKE128 preimages
 python3 -B scripts/generate_targets.py --prefix bench --count 20 --bytes 16
 ```
 
-All entries are checked against full-round reference vectors (`RFC 1319`, `RFC 1320`, `RFC 1321` / `hashlib.md5`, `FIPS 180` SHA-0, `FIPS 180-4` / `hashlib.sha1`, `sha256`, `sha224`, `sha512`, `sha384` & `sha512_256`, `GB/T 32905-2016` SM3, `TTAS.KO-12.0011/R1` HAS-160, DBP RIPEMD-320/256/160/128 & Original RIPEMD-1992, `sphlib` HAVAL-128/256 3/4/5-pass, `RFC 7693` BLAKE2s/BLAKE2b, BLAKE3, SHA-3 Finalist BLAKE-256/512, `FIPS 202` SHA-3/SHAKE128/SHAKE256, `NIST SP 800-232` Ascon, `ISO/IEC 10118-3` Whirlpool, `RFC 6986` Streebog-256/512, Anderson–Biham Tiger) and must pass `N - 1`, `N + 1`, and 1-bit input-flip negative controls; see [`PROTOCOL.md`](PROTOCOL.md).
+All entries are checked against full-round reference vectors (`RFC 1319`, `RFC 1320`, `RFC 1321` / `hashlib.md5`, `FIPS 180` SHA-0, `FIPS 180-4` / `hashlib.sha1`, `sha256`, `sha224`, `sha512`, `sha384` & `sha512_256`, `GB/T 32905-2016` SM3, `TTAS.KO-12.0011/R1` HAS-160, DBP RIPEMD-320/256/160/128 & Original RIPEMD-1992, `sphlib` HAVAL-128/256 3/4/5-pass, `RFC 7693` BLAKE2s/BLAKE2b, BLAKE3, all 5 SHA-3 Finalists (`FIPS 202` Keccak/SHA-3/SHAKE, BLAKE-256/512, Grøstl-256/512, Skein-256/512 v1.3, JH-256), `NIST SP 800-232` Ascon, `ISO/IEC 10118-3` Whirlpool, `RFC 6986` Streebog-256/512, Anderson–Biham Tiger) and must pass `N - 1`, `N + 1`, and 1-bit input-flip negative controls; see [`PROTOCOL.md`](PROTOCOL.md).
 
 ---
 
@@ -89,13 +89,19 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 | **Whirlpool (ISO/IEC 10118-3)** | multi-block padded (`whirlpool-padded`) | 5121 B | 1 / 10 rounds | 10.00% | 4 (`N = 1`) | `N = 1`: 1 zero (`0.121 ms`) + 3/3 random targets (`0.128–0.141 ms`, `0.129 ms` median, exact `O(1)` 1T CPU, `whirlpool_n1_solver.c`) |
 | **Streebog-256 (RFC 6986)** | multi-block padded (`streebog-256-rfc6986-n1`) | 32832 B | 1 / 12 rounds | 8.33% | 4 (`N = 1`) | `N = 1`: 1 zero (`0.531 ms`) + 3/3 random `SHA-256` targets (`0.683–0.793 ms`, `0.713 ms` median, exact `O(1)` 1T CPU, `streebog_n1_solver.c`) |
 | **Streebog-512 (RFC 6986)** | multi-block chaining (`streebog-512-compress-n1`) | 32768 B | 1 / 12 rounds | 8.33% | 4 (`N = 1`) | `N = 1`: 1 zero (`0.601 ms`) + 3/3 random `SHA-256` targets (`0.574–0.709 ms`, `0.639 ms` median, exact `O(1)` 1T CPU, `streebog_n1_solver.c`) |
+| **Grøstl-256 (SHA-3 Finalist)** | 1-block padded (`padded_full_hash`) | 55 B | 1 / 10 rounds | 10.00% | 4 (`N = 1`) | `N = 1`: 1 zero + 3/3 random `SHA-256` targets (`14.11–142.93 ms`, 1T CPU, `groestl_n1_solver.c`) |
+| **Grøstl-512 (SHA-3 Finalist)** | 1-block padded (`padded_full_hash`) | 119 B | 1 / 14 rounds | 7.14% | 4 (`N = 1`) | `N = 1`: 1 zero + 3/3 random `SHA-512` targets (`0.014–0.374 ms`, 1T CPU, `groestl_n1_solver.c`) |
+| **Skein-256 (SHA-3 Finalist)** | full UBI (`CFG -> MSG -> OUT`) | 20544 B | 3 / 72 rounds | 4.17% | 4 (`N = 3`) | `N = 3`: 1 zero + 3/3 random `SHA-256` targets (`0.016–0.023 ms`, 1T CPU, `skein_n3_solver.c`) |
+| **Skein-512 (SHA-3 Finalist)** | full UBI (`CFG -> MSG -> OUT`) | 83–99 KB | 3 / 72 rounds | 4.17% | 4 (`N = 3`) | `N = 3`: 1 zero + 3/3 random `SHA-512` targets (`1.64–4.32 ms`, 1T CPU, `skein_n3_solver.c`) |
+| **JH-256 (SHA-3 Finalist)** | 1-block compression (`jh256-compress`) | 64 B | 5 / 42 rounds | 11.90% | 4 (`N = 5`) | `N = 5`: 1 zero + 3/3 random `SHA-256` targets (`103.5–768.7 ms`, 3T CPU, `jh256_solver.c`) |
+| **JH-256 (SHA-3 Finalist)** | 2-block padded (`padded_full_hash`) | 64 B | 1 / 42 rounds | 2.38% | 4 (`N = 1`) | `N = 1`: 1 zero + 3/3 random `SHA-256` targets (`0.082–0.088 ms`, 1T CPU, `jh256_solver.c`) |
 
 ---
 
 ## Directory Layout
 
 - [`verify.py`](verify.py) — zero-dependency CLI verifier (`--family`, `--selftest`)
-- [`verifiers/`](verifiers/) — Python 3 stdlib verifier modules (`common.py`, `md5.py`, `md4.py`, `md2.py`, `has160.py`, `ripemd.py`, `haval.py`, `sha1.py`, `sha0.py`, `sha1v.py`, `sha256.py`, `sha512.py`, `sm3.py`, `blake.py`, `sha3.py`, `ascon.py`, `whirlpool.py`, `streebog.py`, `tiger.py`)
+- [`verifiers/`](verifiers/) — Python 3 stdlib verifier modules (`common.py`, `md5.py`, `md4.py`, `md2.py`, `has160.py`, `ripemd.py`, `haval.py`, `sha1.py`, `sha0.py`, `sha1v.py`, `sha256.py`, `sha512.py`, `sm3.py`, `blake.py`, `sha3.py`, `sha3_finalists.py`, `ascon.py`, `whirlpool.py`, `streebog.py`, `tiger.py`)
 - [`scripts/generate_targets.py`](scripts/generate_targets.py) — deterministic `SHA-256(f"{prefix}-{i}")[:bytes]` benchmark target generator
 - [`PROTOCOL.md`](PROTOCOL.md) — exact problem taxonomy, padding/feed-forward conventions, and benchmark standards
 - [`Makefile`](Makefile) — `verify`, `selftest`, `test-solvers`, and `clean` targets
@@ -114,7 +120,7 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
   - [`families/haval-256-3/`](families/haval-256-3/), [`families/haval-128-3/`](families/haval-128-3/) — `solver/haval3_n53_1block.c`, `preimages.json`
   - [`families/haval-256-4/`](families/haval-256-4/), [`families/haval-128-4/`](families/haval-128-4/), [`families/haval-256-5/`](families/haval-256-5/), [`families/haval-128-5/`](families/haval-128-5/) — `solver/` (`haval4_n52_solver.c`, `haval5_n52_1block.c`, `haval5_n53_2block.c`), `preimages.json`, `BENCHMARKS.md`
   - [`families/has160/`](families/has160/) — `solver/` (`has160_n22_1blk_solver.c`, `has160_n23_unpad_solver.c`), `preimages.json`
-  - [`families/ripemd-320/`](families/ripemd-320/), [`families/ripemd-256/`](families/ripemd-256/), [`families/ripemd-128/`](families/ripemd-128/), [`families/ripemd-160/`](families/ripemd-160/), [`families/ripemd-0/`](families/ripemd-0/), [`families/sha1v/`](families/sha1v/), [`families/whirlpool/`](families/whirlpool/), [`families/streebog-256/`](families/streebog-256/), [`families/streebog-512/`](families/streebog-512/), [`families/tiger/`](families/tiger/) — per-family specifications, standalone C11 solvers, benchmarks, and `preimages.json`
+  - [`families/ripemd-320/`](families/ripemd-320/), [`families/ripemd-256/`](families/ripemd-256/), [`families/ripemd-128/`](families/ripemd-128/), [`families/ripemd-160/`](families/ripemd-160/), [`families/ripemd-0/`](families/ripemd-0/), [`families/sha1v/`](families/sha1v/), [`families/whirlpool/`](families/whirlpool/), [`families/streebog-256/`](families/streebog-256/), [`families/streebog-512/`](families/streebog-512/), [`families/groestl-256/`](families/groestl-256/), [`families/groestl-512/`](families/groestl-512/), [`families/skein-256/`](families/skein-256/), [`families/skein-512/`](families/skein-512/), [`families/jh-256/`](families/jh-256/), [`families/tiger/`](families/tiger/) — per-family specifications, standalone C11 solvers, benchmarks, and `preimages.json`
 - [`LICENSE`](LICENSE) — MIT License
 
 ## Citation
