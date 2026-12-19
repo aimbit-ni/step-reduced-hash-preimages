@@ -48,6 +48,12 @@
   "message_hex": "07cc05b6635dc9c34cd8ae983c8adacc441dfe63f54283be57278264eb9303c1ed82689a166cca83a66b067f6611596cda6e21647024456310df593c1dbf06235638491661d15bd87b02dcce1631424e8d90538664b7721e16635195bb8a0c18ffff6714bee0b757122ec0af55bcc87141213da2317e06"
  },
  {
+  "steps": 31,
+  "target_hex": "ae5d5916c9f833f44031c708efe0720c",
+  "note": "2-block (119-byte) padded MD5, design J (n31-padded-replication-6), target = SHA-256('n31-padded-replication-6')[:16], solved via solver/md5_2blk_padded_n31.c (1T Apple M1 Max NEON, 393.644 s total: block 2 383.084 s + block 1 5.397 s)",
+  "message_hex": "70e85c966b28573b22d4ff75cb1e06b53a042c1878406d2c9abddfc9511aeeffb0719ba3a47488f4f047530157d190e610477b14fd1dfc8b1bc772f65459c40f563849167faeb5492b55e7881245423e38f5c880733cf7da50706ad742194a3bf7d2805b82cae17428fd6e821b62da27a5c302b3cb9763"
+ },
+ {
   "steps": 29,
   "target_hex": "bb6b027bf7b400d0510d4b416037eb6d",
   "note": "1-block (55-byte) padded MD5, uniform random target (e1_n29), automated planner/sweep on CPU (47.7 s)",

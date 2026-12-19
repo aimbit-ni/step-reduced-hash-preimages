@@ -1,0 +1,42 @@
+[
+  {
+    "label": "blake2b-8g-zero",
+    "steps": 8,
+    "mode": "1-block (128 B), 1.0 round (8G)",
+    "length": 128,
+    "threads": 1,
+    "time_s": 0.000001,
+    "target_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "bbc2cc54d999c84cf37757290053d177ae99efe6dd173b05dd4b427ec9fed847a59993c460fde402703384d654a67fb9920d5cc73810a3effe86b30742754b2cfb3c6d7e5d5c2c5fd4265a1aae5fe406860779611abb1586522a8ca00ec722961884e72410e7b2e1a3a7aa3f1e2ff69b9214b3052736c865c2ee0cd29bb6b44c"
+  },
+  {
+    "label": "blake2b-8g-target-1",
+    "steps": 8,
+    "mode": "1-block (128 B), 1.0 round (8G)",
+    "length": 128,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "60b065e791eb1ec234a650cbded63e1c1e441a74d5fe514688b6dc1eb4943fdb23f661dd5037cfe9c5ec6284ae606a5cbc5604a1c272ff6cffe8f48752adb04f",
+    "message_hex": "ee7937b1ffec69460ad3d1eb04a81ae5948c1d93609cafbf8eaf60cc38eaa78c78c5ac1142ee48248e41ffc7747e16f3d32a672346018d0c811cadce706cac556431b98a93f83f20afa0ed1e28fa08830d86787065a96c68a304fcf9ae8ff7c0d8e92ff2708633a999a7a9c40930cd86115bf390d72d01e1aa673363e1bbc554"
+  },
+  {
+    "label": "blake2b-8g-target-2",
+    "steps": 8,
+    "mode": "1-block (128 B), 1.0 round (8G)",
+    "length": 128,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "317a947665a06f96c6f928c99a0895079a7b5291b533883581e9a4f57b1f7fa3be9edbdceb893c6214e3c9572a666c0651eda0cd11f1d0e0063e046dfd4ab592",
+    "message_hex": "32383b540c31a8f8b05e9ce00dc1ec5471acdb538c5c69c24a1ed29fc691215daf0e614cf9f154f2b55e39cf13ef2f53ac487e2b388accb08ad40b756b5fe94039ff5e3d1c5ea64cc8ace5b3c6d3e123eabb11d3d7f81d9dcecd08b4f25eb5e221b74e4717e0a745c1e732a02ead7e5ad5ed8abd44d1d2bf13479b7444b02d1b"
+  },
+  {
+    "label": "blake2b-8g-target-3",
+    "steps": 8,
+    "mode": "1-block (128 B), 1.0 round (8G)",
+    "length": 128,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "428d42226aa5fd536adb8fc08e0b4cd5b5cfaf9761e207728efb0318d24948f74d947b8bc7aefa261ed69445dd248bb38ef1f581ee1768881749ec8dbf2f5f8e",
+    "message_hex": "aace81b989aebc1d5da826e6a5915a5846ee4e2854d89269848df13d651aefa0d27f229b546a96d01b0cc9f3f24bcc8e04da02cdef40b62368082b944af72381776c9ab0c648ef6e6ccdaceaf781565bc06c7042bfa1800c62bc6eed7feec21e7fed6ca7d892d7057a5932335c3fbbed09ace3d7d64922e63d264535f5e37fcc"
+  }
+]

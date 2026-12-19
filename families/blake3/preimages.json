@@ -1,0 +1,82 @@
+[
+  {
+    "label": "blake3-8g-zero",
+    "steps": 8,
+    "mode": "1-block (64 B), 1.0 round (8G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.000001,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "34d64870a1dc2bd9a97424e8ed2e3960c77ece366cc2d1f423f1a8e56f7bbcab869c03281607e591a50a95a62516d2975ba2d70e02fa583799c000d9c5cca83f"
+  },
+  {
+    "label": "blake3-8g-target-1",
+    "steps": 8,
+    "mode": "1-block (64 B), 1.0 round (8G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "131b4b57f3408a4ce2113018251b7094b4fc34c5d935cc438a3d50123bb7ef31",
+    "message_hex": "ea37f0e17218ce06bd8a7f4f6be295fee36e545ad762bb9206deb504662b88f7b7ee82e38a29848dab90f826a5b50180e1506f69994bc7dce5dbf68add127dd5"
+  },
+  {
+    "label": "blake3-8g-target-2",
+    "steps": 8,
+    "mode": "1-block (64 B), 1.0 round (8G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "e43a8a1f0ac6e327dc43464d0b4603399ea75a63c7b71b543f69a1826b554c5f",
+    "message_hex": "4e1da51d508bef1d6f533c25b33e276811a64f998baa802f68ea9b893ea3a9b332a3fe2e620a2a38a6f7ad21c9ec15833097542bc7404753bce500cd6556be37"
+  },
+  {
+    "label": "blake3-8g-target-3",
+    "steps": 8,
+    "mode": "1-block (64 B), 1.0 round (8G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.000001,
+    "target_hex": "158eedb08f2c0920d3c13245b752e31e2b4e2dc320dafe204da7fc798d3b7887",
+    "message_hex": "eee4fde93281701bdd079cf64aa5d2710a3fa789269b07876d6ac3adc79b701875aa3a949545b016ed678ff23c496fd00e26ca6314289ac47fca1112a85cd634"
+  },
+  {
+    "label": "blake3-9g-zero",
+    "steps": 9,
+    "mode": "1-block (64 B), 1.125 rounds (9G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "113b46977f16e7a78f6d6e62bb117c4dacad9cd1d4ce364e480fdbc40d279d33c03abe1960f9ed1f510d9a1cebadc95b74047835d42e08511677ed1efd754483"
+  },
+  {
+    "label": "blake3-9g-target-1",
+    "steps": 9,
+    "mode": "1-block (64 B), 1.125 rounds (9G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.000001,
+    "target_hex": "131b4b57f3408a4ce2113018251b7094b4fc34c5d935cc438a3d50123bb7ef31",
+    "message_hex": "762fb50cfa415b377d071e8c2165979d1b3cb0f66b21a4e8525061446eaa6f10eb5007618e9ddd1e6f4a9cf09556f06daf62216ead24e45eceb589fc916cebd6"
+  },
+  {
+    "label": "blake3-9g-target-2",
+    "steps": 9,
+    "mode": "1-block (64 B), 1.125 rounds (9G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "e43a8a1f0ac6e327dc43464d0b4603399ea75a63c7b71b543f69a1826b554c5f",
+    "message_hex": "ebe5a7154a8a4fff0c672245282c8c232ba6dcd399472da5b33a51d4fa4dea818ff21a3cbd0cc7cfdf4401d0f3d6218ecf76f3bf4fff3cd1f7525701b41e960c"
+  },
+  {
+    "label": "blake3-9g-target-3",
+    "steps": 9,
+    "mode": "1-block (64 B), 1.125 rounds (9G)",
+    "length": 64,
+    "threads": 1,
+    "time_s": 0.0,
+    "target_hex": "158eedb08f2c0920d3c13245b752e31e2b4e2dc320dafe204da7fc798d3b7887",
+    "message_hex": "d33d98a1a7a4991a26e764042b6ec205fb3f1874fa0f652d08ddfddac3ab201c479f353e13c82d7992d66b90e5983f84ee55c6143267ee5331fcac0cdcac9230"
+  }
+]

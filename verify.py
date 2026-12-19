@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified zero-dependency verifier for step-reduced hash preimages (18 families).
+"""Unified zero-dependency verifier for step-reduced hash preimages (21 families).
 
 Verifies full-round official test vectors, every preimage JSON dataset under
 `families/`, and mandatory negative controls (N - 1, N + 1, and 1-bit flip)
