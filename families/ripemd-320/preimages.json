@@ -1,0 +1,62 @@
+[
+  {
+    "label": "ripemd320-n11-2blk-cpu-target-0",
+    "steps": 11,
+    "mode": "2-block padded (119 B)",
+    "length": 119,
+    "threads": 3,
+    "time_s": 13.273,
+    "target_hex": "724d90d21dc78390c1c29a849c5ef9f9b275c0851452ffbd23c34344fd043731d59fe3b4737bf51b",
+    "message_hex": "a758d780e6f59f357e7b41d2168800414ce9e34484cfa9292698fc9602216de834fc37522010733c884bd8d05cf9f963000000007f7592c6067972ab09e6fe837fca66fc9a4bbc0ca735127a6f8737758ba38c584467f296fc2cbf6da78034bd583ebd5718736617f0ee9f6789a5ec50000000002231a2"
+  },
+  {
+    "label": "ripemd320-n11-2blk-cpu-target-1",
+    "steps": 11,
+    "mode": "2-block padded (119 B)",
+    "length": 119,
+    "threads": 3,
+    "time_s": 62.366,
+    "target_hex": "5aff8753b081cbd25246a212cd677b07a02f36c3344c167dc20218e7229e126add2fd808316f2fdb",
+    "message_hex": "a758d78082bb5ffb06bfc5507e1823b2cddb4d6c84cfa9298b10da6747ad6f216d0082912010733cff8b2b0c8c883d8d0000000058f94fc84cfc4c858df174b7a9e5eda1b3ff31018d79b3aaee9cbb0c82f54028df538bf5a9af49984d0f7bbd893a4c76eac34db474285a7fd19decae000000006285b2"
+  },
+  {
+    "label": "ripemd320-n11-2blk-cpu-target-2",
+    "steps": 11,
+    "mode": "2-block padded (119 B)",
+    "length": 119,
+    "threads": 3,
+    "time_s": 198.655,
+    "target_hex": "958eaab5cf6ac88e3fe442b428f8d5e9ffda3a0757c0f593be463e9442ec9c77f40ece99be08a677",
+    "message_hex": "a758d7801cfdfb91b01bd69aefcb82659642e10f84cfa929cff202d91ba7b036abeb1c112010733c17ae1d8dcfc388fb00000000259cb829cb5a479fc0b3105dda4bf124f9ad0d6e4b136d2e8df0e0d72f2a783695a82beb8c31d02fb628d2221102376800ecb732addd59aa5e017b0c00000000093232"
+  },
+  {
+    "label": "ripemd320-n11-unpad-cpu-target-0",
+    "steps": 11,
+    "mode": "ripemd320-compress",
+    "length": 64,
+    "threads": 3,
+    "time_s": 0.974,
+    "target_hex": "aabdc04ee30a8a1f79cea7652c121b8fccf2bccdc1744afde181c3e4000f02dfef202f8b16db54d4",
+    "message_hex": "a758d780649e7acb5b89ffe771010ef1fb61ced584cfa9297e4999a3f221ee73b5adfcc12010733c8b696b562f69213500000000c6c48bae85b9a83366de4344"
+  },
+  {
+    "label": "ripemd320-n11-unpad-cpu-target-1",
+    "steps": 11,
+    "mode": "ripemd320-compress",
+    "length": 64,
+    "threads": 3,
+    "time_s": 4.302,
+    "target_hex": "a19c94e2438f193e16ac1a5d76f9fd71eee53bcd79a3b772c1ec01ae0480e32728d7283e38fb09cf",
+    "message_hex": "a758d780f2712f77a04241fac6ac0789b1b22fc484cfa9299fe1270ab149ab6919150af02010733ca605c6e78a4e5bc800000000d244a2c7f9d930542ddeb52d"
+  },
+  {
+    "label": "ripemd320-n11-unpad-cpu-target-2",
+    "steps": 11,
+    "mode": "ripemd320-compress",
+    "length": 64,
+    "threads": 3,
+    "time_s": 7.418,
+    "target_hex": "3a49df864a5a7a6c9f9d96da90d55e8757d27c593e05d00079e92e3a550f0c2b7e53f2f211ae4bb8",
+    "message_hex": "a758d7809d8f99ab878b7629e14be4474d0b059b84cfa9292629ad3c0990d8e07b7d7ac22010733c50c702886cc8ff7800000000ae94333b5e58ee27b46b9974"
+  }
+]

@@ -1,4 +1,4 @@
-"""Step-reduced RIPEMD-256, RIPEMD-160, and RIPEMD-128 reference implementations, self-tests, and verifiers."""
+"""Step-reduced RIPEMD-320, RIPEMD-256, RIPEMD-160, and RIPEMD-128 reference implementations and verifiers."""
 from __future__ import annotations
 
 import json
@@ -186,7 +186,67 @@ def ripemd128_padded(n: int, msg: bytes) -> bytes:
     return struct.pack("<4I", *h)
 
 
+def _rmd320_compress_state(h: list[int], block: bytes, steps: int) -> list[int]:
+    m = struct.unpack("<16I", block)
+    al, bl, cl, dl, el, ar, br, cr, dr, er = h
+    for step in range(steps):
+        rnd = step // 16
+        tl = (
+            rotl32(
+                (al + _rmd_f(rnd, bl, cl, dl) + m[_RMD160_RL[step]] + _RMD160_KL[rnd]) & MASK32,
+                _RMD160_SL[step],
+            )
+            + el
+        ) & MASK32
+        al, el, dl, cl, bl = el, dl, rotl32(cl, 10), bl, tl
+        tr = (
+            rotl32(
+                (ar + _rmd_f(4 - rnd, br, cr, dr) + m[_RMD160_RR[step]] + _RMD160_KR[rnd]) & MASK32,
+                _RMD160_SR[step],
+            )
+            + er
+        ) & MASK32
+        ar, er, dr, cr, br = er, dr, rotl32(cr, 10), br, tr
+        if step == 15:
+            bl, br = br, bl
+        elif step == 31:
+            dl, dr = dr, dl
+        elif step == 47:
+            al, ar = ar, al
+        elif step == 63:
+            cl, cr = cr, cl
+        elif step == 79:
+            el, er = er, el
+    return [(x + y) & MASK32 for x, y in zip(h, (al, bl, cl, dl, el, ar, br, cr, dr, er))]
+
+
+_RMD320_IV = [
+    0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0,
+    0x76543210, 0xFEDCBA98, 0x89ABCDEF, 0x01234567, 0x3C2D1E0F,
+]
+
+
+def ripemd320_compress(n: int, block: bytes) -> bytes:
+    """Single 64-byte block RIPEMD-320 compression truncated to `n` steps per branch (no padding)."""
+    if len(block) != 64:
+        raise ValueError(f"block must be 64 bytes, got {len(block)}")
+    out = _rmd320_compress_state(list(_RMD320_IV), block, min(n, 80))
+    return struct.pack("<10I", *out)
+
+
+def ripemd320_padded(n: int, msg: bytes) -> bytes:
+    h = list(_RMD320_IV)
+    padded = md_pad(msg, big_endian=False)
+    steps = min(n, 80)
+    for off in range(0, len(padded), 64):
+        h = _rmd320_compress_state(h, padded[off : off + 64], steps)
+    return struct.pack("<10I", *h)
+
+
 def self_test() -> None:
+    assert ripemd320_padded(80, b"").hex() == "22d65d5661536cdc75c1fdf5c6de7b41b9f27325ebc61e8557177d705a0ec880151c3a32a00899b8"
+    assert ripemd320_padded(80, b"abc").hex() == "de4c01b3054f8930a79d09ae738e92301e5a17085beffdc1b8d116713e74f82fa942d64cdbc4682d"
+    assert ripemd320_padded(80, b"message digest").hex() == "3a8e28502ed45d422f68844f9dd316e7b98533fa3f2a91d29f84d425c88d6b4eff727df66a7c0197"
     assert ripemd256_padded(64, b"").hex() == "02ba4c4e5f8ecd1877fc52d64d30e37a2d9774fb1e5d026380ae0168e3c5522d"
     assert ripemd256_padded(64, b"abc").hex() == "afbd6e228b9d8cbbcef5ca2d03e6dba10ac0bc7dcbe4680e1e42d2e975459b65"
     assert ripemd160_padded(80, b"").hex() == "9c1185a5c5e9fc54612808977ee8f548b2258d31"
@@ -194,6 +254,23 @@ def self_test() -> None:
     assert ripemd128_padded(64, b"").hex() == "cdf26213a150dc3ecb610f18f6b38b46"
     assert ripemd128_padded(64, b"abc").hex() == "c14a12199c66e4ba84636b0f69144c77"
     assert ripemd128_padded(64, b"message digest").hex() == "9e327b3d6e523062afc1132d7df9d1b8"
+
+
+def verify_ripemd320(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        fn = (
+            (lambda m, s: ripemd320_compress(s, m))
+            if e.get("mode") == "ripemd320-compress"
+            else (lambda m, s: ripemd320_padded(s, m))
+        )
+        passed, _ = check_neg_controls(
+            fn, bytes.fromhex(e["message_hex"]), e["steps"], 80, e["target_hex"]
+        )
+        ok += int(passed)
+    return ok, total
 
 
 def verify_ripemd256(fdir: Path) -> tuple[int, int]:
