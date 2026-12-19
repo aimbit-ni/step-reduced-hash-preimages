@@ -35,6 +35,7 @@ test-solvers:
 	$(MAKE) -C families/sha3-256/solver test
 	$(MAKE) -C families/sha3-224/solver test
 	$(MAKE) -C families/shake128/solver test
+	$(MAKE) -C families/shake256/solver test
 	$(MAKE) -C families/ripemd-160/solver test
 	$(MAKE) -C families/whirlpool/solver test
 	$(MAKE) -C families/sha512-256/solver test
@@ -64,7 +65,9 @@ clean:
 	$(MAKE) -C families/blake-512/solver clean
 	$(MAKE) -C families/sha3-256/solver clean
 	$(MAKE) -C families/sha3-224/solver clean
+	$(MAKE) -C families/sha3-384/solver clean
 	$(MAKE) -C families/shake128/solver clean
+	$(MAKE) -C families/shake256/solver clean
 	$(MAKE) -C families/ascon-xof128/solver clean
 	$(MAKE) -C families/whirlpool/solver clean
 	$(MAKE) -C families/streebog-256/solver clean

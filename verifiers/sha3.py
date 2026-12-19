@@ -1,4 +1,4 @@
-"""Round-reduced FIPS 202 SHA3-256, SHA3-224, and SHAKE128 reference implementations and verifiers."""
+"""Round-reduced FIPS 202 SHA3-256, SHA3-224, SHA3-384, SHAKE128, and SHAKE256 verifiers."""
 from __future__ import annotations
 
 import hashlib
@@ -73,10 +73,12 @@ def fips202_sponge(msg: bytes, rate_bytes: int, suffix: int, out_bytes: int, rou
 
 
 def self_test() -> None:
-    for m in (b"", b"abc", b"A" * 135, b"B" * 136, b"C" * 167):
+    for m in (b"", b"abc", b"A" * 135, b"B" * 136, b"C" * 167, b"D" * 207):
         assert fips202_sponge(m, 136, 0x06, 32, 24) == hashlib.sha3_256(m).digest()
         assert fips202_sponge(m, 144, 0x06, 28, 24) == hashlib.sha3_224(m).digest()
+        assert fips202_sponge(m, 104, 0x06, 48, 24) == hashlib.sha3_384(m).digest()
         assert fips202_sponge(m, 168, 0x1F, 16, 24) == hashlib.shake_128(m).digest(16)
+        assert fips202_sponge(m, 136, 0x1F, 16, 24) == hashlib.shake_256(m).digest(16)
 
 
 def _verify_keccak(fdir: Path, rate_bytes: int, suffix: int, out_bytes: int) -> tuple[int, int]:
@@ -105,3 +107,11 @@ def verify_sha3_224(fdir: Path) -> tuple[int, int]:
 
 def verify_shake128(fdir: Path) -> tuple[int, int]:
     return _verify_keccak(fdir, 168, 0x1F, 16)
+
+
+def verify_sha3_384(fdir: Path) -> tuple[int, int]:
+    return _verify_keccak(fdir, 104, 0x06, 48)
+
+
+def verify_shake256(fdir: Path) -> tuple[int, int]:
+    return _verify_keccak(fdir, 136, 0x1F, 16)

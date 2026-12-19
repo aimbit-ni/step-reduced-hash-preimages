@@ -1,4 +1,4 @@
-"""Unified zero-dependency verifier package for all 37 step-reduced hash families."""
+"""Unified zero-dependency verifier package for all 39 step-reduced hash families."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -37,7 +37,9 @@ FAMILIES = (
     "blake-512",
     "sha3-256",
     "sha3-224",
+    "sha3-384",
     "shake128",
+    "shake256",
     "ascon-xof128",
     "whirlpool",
     "streebog-256",
@@ -77,7 +79,9 @@ _VERIFIERS = {
     "blake-512": blake.verify_blake512,
     "sha3-256": sha3.verify_sha3_256,
     "sha3-224": sha3.verify_sha3_224,
+    "sha3-384": sha3.verify_sha3_384,
     "shake128": sha3.verify_shake128,
+    "shake256": sha3.verify_shake256,
     "ascon-xof128": ascon.verify_ascon_xof128,
     "whirlpool": whirlpool.verify_whirlpool,
     "streebog-256": streebog.verify_streebog256,
@@ -109,7 +113,7 @@ def self_test() -> None:
         "TTAS HAS-160, RIPEMD-320/256/160/128/0, HAVAL-256/128 (3/4/5-pass), "
         "FIPS 180 SHA-0, FIPS 180-4 SHA-1/SHA-256/SHA-224/SHA-512/SHA-384/SHA-512/256, "
         "GB/T 32905-2016 SM3, RFC 7693 BLAKE2s/BLAKE2b, BLAKE3, SHA-3 BLAKE-256/512, "
-        "FIPS 202 SHA-3/SHAKE128, NIST SP 800-232 Ascon, ISO/IEC 10118-3 Whirlpool, "
+        "FIPS 202 SHA-3/SHAKE128/SHAKE256, NIST SP 800-232 Ascon, ISO/IEC 10118-3 Whirlpool, "
         "RFC 6986 Streebog-256/512, Tiger"
     )
 
