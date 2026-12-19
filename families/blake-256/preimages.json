@@ -1,0 +1,98 @@
+[
+  {
+    "hash": "blake-256",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "db125497a98fd1cd4ad578358d37f798c9215e3c3154fea196087e0066a9b370b86353d926a900ee9e8b7f285c0f417386e2f29141c98a",
+    "label": "sha3-blake256-8g-1blk-zero",
+    "solve_time_s": 2.037,
+    "threads": 3,
+    "solver": ""
+  },
+  {
+    "hash": "blake-256",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "e776dbb7803a653d55e28e4a69cdd76ae32c47f5c208c014e2908ebc2fb7596a",
+    "message_hex": "c758a7014835e597b6b6418fdbc56cb65e0e73f8d05c011e929a794fd99dac29f54ff8ebfc115d4694fc5c3eafa9393855df9e1ab3d758",
+    "label": "sha3-blake256-8g-1blk-sha256-1",
+    "solve_time_s": 8.442,
+    "threads": 3,
+    "solver": ""
+  },
+  {
+    "hash": "blake-256",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "71b03e374ff4acddd168356953a925f72e40aaed61462449938cc84e1218316a",
+    "message_hex": "be19ec70ef7bc8373e0af6240f5b80df253fb2720b6e62ae296414ba3a7af1907c75ce0c958928e8704f0ab99283497fc0e36228ec8866",
+    "label": "sha3-blake256-8g-1blk-sha256-2",
+    "solve_time_s": 16.0,
+    "threads": 3,
+    "solver": ""
+  },
+  {
+    "hash": "blake-256",
+    "steps": 8,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "f1003f6e575ce32ae92092010af999c88be9c01ce472cd46bc7f55f4e87d648b",
+    "message_hex": "919396cdbe4f1c378b33b34950b1f7aee016c85a53f3f420b5f0cede68b11c43086343fe7c13e538eec8d3ede3a4dfc1f4b773779ee9e9",
+    "label": "sha3-blake256-8g-1blk-sha256-3",
+    "solve_time_s": 2.794,
+    "threads": 3,
+    "solver": ""
+  },
+  {
+    "hash": "blake-256",
+    "steps": 9,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "0e9b53f6b689b5f4a2a114af3e0bb14c78b3f8f715645aa7d640d927ab0068aaf7c523cf8aaf817c8115795e9d0b5e9958c4181f9d00b4d2c3a2d06ee84d73972608f2abc2f1b051f830a77da030a185eaf09edbb9569bbc85fd62253c2ad3722af7d8a191e26dcff4db212e91009707179be13ff99dd2",
+    "label": "sha3-blake256-9g-2blk-zero",
+    "solve_time_s": 7.011,
+    "threads": 3,
+    "solver": ""
+  },
+  {
+    "hash": "blake-256",
+    "steps": 9,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "e776dbb7803a653d55e28e4a69cdd76ae32c47f5c208c014e2908ebc2fb7596a",
+    "message_hex": "ad8113c92811be1987aa7b5b1d252d3c271ff650592b4bda5ea8a97ddbf7240452c13a821bd2327787240ccbf1305cead0d49eab426f8441ceb7bc502fe1f34256f39ae3432c24a18cc0d8e35f751b37a73cb3f4026a296aeb8b5388da178fddba8153a90adcea8e0490ca44e91db8a1024a89122d3d9a",
+    "label": "sha3-blake256-9g-2blk-sha256-1",
+    "solve_time_s": 0.879,
+    "threads": 3,
+    "solver": ""
+  },
+  {
+    "hash": "blake-256",
+    "steps": 9,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "71b03e374ff4acddd168356953a925f72e40aaed61462449938cc84e1218316a",
+    "message_hex": "5ae5fd2c98d6a332d0e56f3c3b4d897c7996eeabe19f5530dd59f4198da61730586307b96cead825f4f18711ccc1affcb87a639c048153e3542e0d9714a8496e7863a4da1e4c0d67dcc7ea48bae28baf72136054d1ab626597a5c5f5672efd8f9024f29db0dfccbff1ca365b8af50ec272e9ee8ca495e2",
+    "label": "sha3-blake256-9g-2blk-sha256-2",
+    "solve_time_s": 1.516,
+    "threads": 3,
+    "solver": ""
+  },
+  {
+    "hash": "blake-256",
+    "steps": 9,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "f1003f6e575ce32ae92092010af999c88be9c01ce472cd46bc7f55f4e87d648b",
+    "message_hex": "b314f12069ff8b04bf6259e9f63b9f08a661d5747d46cc84ebc819045b031e86d939ac9ed1fa4021f1bfd9c68bd4b183faba743f6a54f122fd286ea548b74b4586d98cbc418b6cc5a7f0418a9060797ec6130a2d05b2d8556282c78d16cc4fec69f0715a6bd15d98fdaae188af90be8715269fae02e2d2",
+    "label": "sha3-blake256-9g-2blk-sha256-3",
+    "solve_time_s": 6.186,
+    "threads": 3,
+    "solver": ""
+  }
+]

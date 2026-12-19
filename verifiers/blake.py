@@ -1,4 +1,4 @@
-"""Step-reduced RFC 7693 BLAKE2s-256, RFC 7693 BLAKE2b-512, and BLAKE3 verifiers."""
+"""Step-reduced RFC 7693 BLAKE2s/BLAKE2b, BLAKE3, and SHA-3 Finalist BLAKE-256/BLAKE-512 verifiers."""
 from __future__ import annotations
 
 import hashlib
@@ -44,6 +44,31 @@ _BLAKE3_VECTORS = (
     (b"", "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"),
     (b"\x00", "2d3adedff11b61f14c886e35afa036736dcd87a74d27b5c1510225d0f592e213"),
     (b"abc", "6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85"),
+)
+
+_C256 = (
+    0x243F6A88, 0x85A308D3, 0x13198A2E, 0x03707344,
+    0xA4093822, 0x299F31D0, 0x082EFA98, 0xEC4E6C89,
+    0x452821E6, 0x38D01377, 0xBE5466CF, 0x34E90C6C,
+    0xC0AC29B7, 0xC97C50DD, 0x3F84D5B5, 0xB5470917,
+)
+
+_C512 = (
+    0x243F6A8885A308D3, 0x13198A2E03707344, 0xA4093822299F31D0, 0x082EFA98EC4E6C89,
+    0x452821E638D01377, 0xBE5466CF34E90C6C, 0xC0AC29B7C97C50DD, 0x3F84D5B5B5470917,
+    0x9216D5D98979FB1B, 0xD1310BA698DFB5AC, 0x2FFD72DBD01ADFB7, 0xB8E1AFED6A267E96,
+    0xBA7C9045F12C7F99, 0x24A19947B3916CF7, 0x0801F2E2858EFC16, 0x636920D871574E69,
+)
+
+_BLAKE256_VECTORS = (
+    (b"", "716f6e863f744b9ac22c97ec7b76ea5f5908bc5b2f67c61510bfc4751384ea7a"),
+    (b"abc", "1833a9fa7cf4086bd5fda73da32e5a1d75b4c3f89d5c436369f9d78bb2da5c28"),
+    (b"The quick brown fox jumps over the lazy dog", "7576698ee9cad30173080678e5965916adbb11cb5245d386bf1ffda1cb26c9d7"),
+)
+
+_BLAKE512_VECTORS = (
+    (b"", "a8cfbbd73726062df0c6864dda65defe58ef0cc52a5625090fa17601e1eecd1b628e94f396ae402a00acc9eab77b4d4c2e852aaaa25a636d80af3fc7913ef5b8"),
+    (b"The quick brown fox jumps over the lazy dog", "1f7e26f63b6ad25a0896fd978fd050a1766391d2fd0471a77afb975e5034b7ad2d9ccf8dfb47abbbe656e1b82fbc634ba42ce186e8dc5e1ce09a885d41f43451"),
 )
 
 
@@ -148,6 +173,78 @@ def blake3_gsteps(g_steps: int, msg: bytes) -> bytes:
     return struct.pack("<8I", *(v[i] ^ v[i + 8] for i in range(8)))
 
 
+def blake256_gsteps(g_steps: int, msg: bytes) -> bytes:
+    """SHA-3 Finalist BLAKE-256 truncated to `g_steps` G-function steps (8G = 1 round, 112G = full 14R)."""
+    bitlen = len(msg) * 8
+    rem = len(msg) % 64
+    if rem == 55:
+        padded = msg + b"\x81" + struct.pack(">Q", bitlen)
+    elif rem < 55:
+        padded = msg + b"\x80" + b"\x00" * (54 - rem) + b"\x01" + struct.pack(">Q", bitlen)
+    else:
+        padded = msg + b"\x80" + b"\x00" * (64 - rem + 54) + b"\x01" + struct.pack(">Q", bitlen)
+    h = list(_IV32)
+    steps = min(g_steps, 112)
+    for blk in range(len(padded) // 64):
+        m = struct.unpack_from(">16I", padded, blk * 64)
+        start_b = blk * 64
+        t = 0 if start_b >= len(msg) else min(len(msg), (blk + 1) * 64) * 8
+        t0, t1 = t & MASK32, (t >> 32) & MASK32
+        v = h[:] + [
+            _C256[0], _C256[1], _C256[2], _C256[3],
+            t0 ^ _C256[4], t0 ^ _C256[5], t1 ^ _C256[6], t1 ^ _C256[7],
+        ]
+        for g in range(steps):
+            s = _SIGMA[(g // 8) % 10]
+            gi = g % 8
+            ia, ib, ic, id_ = _GROUPS[gi]
+            i0, i1 = s[2 * gi], s[2 * gi + 1]
+            _g32(v, ia, ib, ic, id_, m[i0] ^ _C256[i1], m[i1] ^ _C256[i0])
+        for i in range(8):
+            h[i] = (h[i] ^ v[i] ^ v[i + 8]) & MASK32
+    return struct.pack(">8I", *h)
+
+
+def blake512_gsteps(g_steps: int, msg: bytes) -> bytes:
+    """SHA-3 Finalist BLAKE-512 truncated to `g_steps` G-function steps (8G = 1 round, 128G = full 16R)."""
+    bitlen = len(msg) * 8
+    rem = len(msg) % 128
+    len16 = struct.pack(">QQ", bitlen >> 64, bitlen & MASK64)
+    if rem == 111:
+        padded = msg + b"\x81" + len16
+    elif rem < 111:
+        padded = msg + b"\x80" + b"\x00" * (110 - rem) + b"\x01" + len16
+    else:
+        padded = msg + b"\x80" + b"\x00" * (128 - rem + 110) + b"\x01" + len16
+    h = list(_IV64)
+    steps = min(g_steps, 128)
+    for blk in range(len(padded) // 128):
+        m = struct.unpack_from(">16Q", padded, blk * 128)
+        start_b = blk * 128
+        t = 0 if start_b >= len(msg) else min(len(msg), (blk + 1) * 128) * 8
+        t0, t1 = t & MASK64, (t >> 64) & MASK64
+        v = h[:] + [
+            _C512[0], _C512[1], _C512[2], _C512[3],
+            t0 ^ _C512[4], t0 ^ _C512[5], t1 ^ _C512[6], t1 ^ _C512[7],
+        ]
+        for g in range(steps):
+            s = _SIGMA[(g // 8) % 10]
+            gi = g % 8
+            ia, ib, ic, id_ = _GROUPS[gi]
+            i0, i1 = s[2 * gi], s[2 * gi + 1]
+            v[ia] = (v[ia] + v[ib] + (m[i0] ^ _C512[i1])) & MASK64
+            v[id_] = _rotr64(v[id_] ^ v[ia], 32)
+            v[ic] = (v[ic] + v[id_]) & MASK64
+            v[ib] = _rotr64(v[ib] ^ v[ic], 25)
+            v[ia] = (v[ia] + v[ib] + (m[i1] ^ _C512[i0])) & MASK64
+            v[id_] = _rotr64(v[id_] ^ v[ia], 16)
+            v[ic] = (v[ic] + v[id_]) & MASK64
+            v[ib] = _rotr64(v[ib] ^ v[ic], 11)
+        for i in range(8):
+            h[i] = (h[i] ^ v[i] ^ v[i + 8]) & MASK64
+    return struct.pack(">8Q", *h)
+
+
 def self_test() -> None:
     probes = (b"", b"abc", bytes(range(64)), bytes(range(65)), bytes(range(128)), bytes(range(129)))
     for m in probes:
@@ -156,6 +253,12 @@ def self_test() -> None:
     for m, want in _BLAKE3_VECTORS:
         got = blake3_gsteps(56, m).hex()
         assert got == want, f"BLAKE3 mismatch for {m!r}: {got} != {want}"
+    for m, want in _BLAKE256_VECTORS:
+        got = blake256_gsteps(112, m).hex()
+        assert got == want, f"BLAKE-256 mismatch for {m!r}: {got} != {want}"
+    for m, want in _BLAKE512_VECTORS:
+        got = blake512_gsteps(128, m).hex()
+        assert got == want, f"BLAKE-512 mismatch for {m!r}: {got} != {want}"
 
 
 def verify_blake2s(fdir: Path) -> tuple[int, int]:
@@ -189,6 +292,30 @@ def verify_blake3(fdir: Path) -> tuple[int, int]:
         total += 1
         passed, _ = check_neg_controls(
             lambda m, s: blake3_gsteps(s, m), bytes.fromhex(e["message_hex"]), e["steps"], 56, e["target_hex"]
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_blake256(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        passed, _ = check_neg_controls(
+            lambda m, s: blake256_gsteps(s, m), bytes.fromhex(e["message_hex"]), e["steps"], 112, e["target_hex"]
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_blake512(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        passed, _ = check_neg_controls(
+            lambda m, s: blake512_gsteps(s, m), bytes.fromhex(e["message_hex"]), e["steps"], 128, e["target_hex"]
         )
         ok += int(passed)
     return ok, total

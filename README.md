@@ -1,11 +1,11 @@
 # Practical Preimages for Step-Reduced Cryptographic Hash Functions
 
-Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **32 cryptographic hash families** (**440 verified preimages**).
+Self-contained archive, standalone C11/NEON/Python solvers, and zero-dependency verifier for step-reduced preimages across **34 cryptographic hash families** (**460 verified preimages**).
 
 ## Quickstart
 
 ```bash
-make verify          # runs full-round self-tests + verifies all 440 preimages across all 32 families
+make verify          # runs full-round self-tests + verifies all 460 preimages across all 34 families
 make selftest        # runs full-round official test vectors only
 make test-solvers    # compiles and self-tests standalone C11 solvers
 make clean           # removes build artifacts and __pycache__
@@ -14,13 +14,13 @@ make clean           # removes build artifacts and __pycache__
 Or invoke the Python verifier directly:
 
 ```bash
-python3 -B verify.py                # verifies full-round vectors + all 440 preimages
+python3 -B verify.py                # verifies full-round vectors + all 460 preimages
 python3 -B verify.py --family md4   # verify a single family
 python3 -B verify.py --family shake128 # verify FIPS 202 SHAKE128 preimages
 python3 -B scripts/generate_targets.py --prefix bench --count 20 --bytes 16
 ```
 
-All entries are checked against full-round reference vectors (`RFC 1319`, `RFC 1320`, `RFC 1321` / `hashlib.md5`, `FIPS 180` SHA-0, `FIPS 180-4` / `hashlib.sha1`, `sha256`, `sha224`, `sha512`, `sha384` & `sha512_256`, `GB/T 32905-2016` SM3, `TTAS.KO-12.0011/R1` HAS-160, DBP RIPEMD-320/256/160/128, `sphlib` HAVAL-128/256 3/4/5-pass, `RFC 7693` BLAKE2s/BLAKE2b & BLAKE3, `FIPS 202` SHA-3/SHAKE128, `NIST SP 800-232` Ascon, `ISO/IEC 10118-3` Whirlpool, Anderson–Biham Tiger) and must pass `N - 1`, `N + 1`, and 1-bit input-flip negative controls; see [`PROTOCOL.md`](PROTOCOL.md).
+All entries are checked against full-round reference vectors (`RFC 1319`, `RFC 1320`, `RFC 1321` / `hashlib.md5`, `FIPS 180` SHA-0, `FIPS 180-4` / `hashlib.sha1`, `sha256`, `sha224`, `sha512`, `sha384` & `sha512_256`, `GB/T 32905-2016` SM3, `TTAS.KO-12.0011/R1` HAS-160, DBP RIPEMD-320/256/160/128, `sphlib` HAVAL-128/256 3/4/5-pass, `RFC 7693` BLAKE2s/BLAKE2b, BLAKE3, SHA-3 Finalist BLAKE-256/512, `FIPS 202` SHA-3/SHAKE128, `NIST SP 800-232` Ascon, `ISO/IEC 10118-3` Whirlpool, Anderson–Biham Tiger) and must pass `N - 1`, `N + 1`, and 1-bit input-flip negative controls; see [`PROTOCOL.md`](PROTOCOL.md).
 
 ---
 
@@ -61,7 +61,8 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 | **SHA-1 (FIPS 180-4)** | 2-block padded (`padded_full_hash`) | 119 B | 21 / 80 | 26.25% | 26 (`N = 20..21`) | `N = 21`: 1 canonical (`0.786 s`) + 20/20 pre-committed random `SHA-256` targets (`0.155–15.577 s`, `3.243 s` median, 8T M1 Max, `sha1_n21.c`) |
 | **SHA-0 (FIPS 180)** | 2-block padded (`padded_full_hash`) | 119 B | 21 / 80 | 26.25% | 4 (`N = 21`) | `N = 21`: 1 zero (`3.081 s`) + 3/3 random `SHA-256` targets (`5.371–9.778 s`, `7.583 s` median, 3T M1 Max, `sha0_n21.c`) |
 | **SHA1v** *(variant)* | 1-block padded (`padded_full_hash`) | 55 B | 20 / 80 | 25.00% | 1 (`N = 20`) | `N = 20`: 4/4 dynamic CPU targets (`83.11 s` total); synthetic variant, distinct from FIPS 180-4 SHA-1 |
-| **RIPEMD-128** | 1-block unpadded (`ripemd128-compress`) | 64 B | 15 / 64 per branch | 23.44% | 5 (`N = 15`) | `N = 15`: 5/5 random `SHA-256` targets (`2.94–16.10 s`, `3.49 s` median, 3T M1 Max, `ripemd128_unpadded_n15.c`) |
+| **RIPEMD-128** | 1-block unpadded (`ripemd128-compress`) | 64 B | 16 / 64 per branch | 25.00% | 9 (`N = 15..16`) | `N = 16`: 1 zero + 3/3 random `SHA-256` targets (`25–91 us`, `73 us` median, `O(1)` 1T CPU, `ripemd128_n16_compress_solver.c`); `N = 15`: 5/5 (`3.49 s` med) |
+| **RIPEMD-128** | 2-block padded (`padded_full_hash`) | 119 B | 15 / 64 per branch | 23.44% | 4 (`N = 15`) | `N = 15`: 1 zero (`0.018 s`) + 3/3 random `SHA-256` targets (`0.93–13.96 s`, `3.36 s` median, 3T M1 Max, `ripemd128_n15_2blk_solver.c`) |
 | **RIPEMD-128** | 1-block padded (`padded_full_hash`) | 55 B | 14 / 64 per branch | 21.88% | 5 (`N = 14`) | `N = 14`: 5/5 random `SHA-256` targets (`0.017–0.621 s`, `0.154 s` median, 3T M1 Max, `ripemd128_1blk_padded_n14.c`) |
 | **RIPEMD-256** | 1-block padded (`padded_full_hash`) | 55 B | 13 / 64 per branch | 20.31% | 9 (`N = 9..13`) | `N = 13`: 3/3 random `SHA-256` targets (`0.31–2.73 s`, `0.503 s` median, 3T M1 Max, `ripemd256_n13_1blk_solver.c`); `N = 12`: 3/3 (`51.18 s` median) |
 | **RIPEMD-256** | 2-block padded (`padded_full_hash`) | 119 B | 15 / 64 per branch | 23.44% | 20 (`N = 12..15`) | `N = 15`: 3/3 random `SHA-256` targets (`2.61–27.68 s`, `7.95 s` median, 3T M1 Max, `ripemd256_n15_2blk_solver.c`) |
@@ -73,6 +74,9 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
 | **BLAKE3** | 1-block (`padded_full_hash`) | 64 B | 9G / 56G (`1.125 R`) | 16.07% | 8 (`8G, 9G`) | `9G` & `8G`: 4/4 each (`<= 1 us`, exact `O(1)`, 1T CPU, `blake3_n1.c`, `blake3_g9.c`) |
 | **BLAKE2s-256 (RFC 7693)** | 1-block (`padded_full_hash`) | 64 B | 9G / 80G (`1.125 R`) | 11.25% | 8 (`8G, 9G`) | `9G`: 4/4 (`0.57–5.25 s`, `2.88 s` med, 3T M1 Max, `blake2s_g9.c`); `8G`: 4/4 (`<= 1 us`, `blake2s_n1.c`) |
 | **BLAKE2b-512 (RFC 7693)** | 1-block (`padded_full_hash`) | 128 B | 8G / 96G (`1.0 R`) | 8.33% | 4 (`8G`) | `8G`: 4/4 (`<= 1 us`, exact `O(1)`, 1T CPU, `blake2b_n1.c`) |
+| **BLAKE-256 (SHA-3 Finalist)** | 2-block padded (`padded_full_hash`) | 119 B | 9G / 112G (`1.125 R`) | 8.04% | 4 (`9G`) | `9G`: 1 zero (`7.01 s`) + 3/3 random `SHA-256` targets (`0.88–6.19 s`, `3.85 s` median, 3T M1 Max, `blake256_g9_2blk_solver.c`) |
+| **BLAKE-256 (SHA-3 Finalist)** | 1-block padded (`padded_full_hash`) | 55 B | 8G / 112G (`1.0 R`) | 7.14% | 4 (`8G`) | `8G`: 1 zero (`2.04 s`) + 3/3 random `SHA-256` targets (`2.79–16.00 s`, `5.62 s` median, 3T M1 Max, `blake256_g8_1blk_solver.c`) |
+| **BLAKE-512 (SHA-3 Finalist)** | 2-block padded (`padded_full_hash`) | 239 B | 8G / 128G (`1.0 R`) | 6.25% | 4 (`8G`) | `8G`: 4/4 (`< 1 us`, exact `O(1)` 2-core peel, 1T CPU, `blake512_g8_2blk_solver.c`) |
 | **Ascon-XOF128 (SP 800-232)** | padded XOF (64-bit output) | 15–23 B | 2 / 12 rounds | 16.67% | 8 (`N = 1..2`) | `N = 2`: 4/4 (`1.04–16.51 s`, `2.49 s` med, 3T M1 Max, `ascon_xof64_n2.c`); `N = 1`: 4/4 (`1–2 us`, 1T) |
 | **SHAKE128 (FIPS 202)** | 1-block padded (128-bit XOF) | 167 B | 3 / 24 rounds | 12.50% | 4 (`N = 3`) | `N = 3`: 4/4 (`0.131–0.144 ms`, `0.136 ms` avg, 1T CPU, `shake128_n3.c`) |
 | **SHA3-256 (FIPS 202)** | 1-block padded (`padded_full_hash`) | 135 B | 2 / 24 rounds | 8.33% | 4 (`N = 2`) | `N = 2`: 4/4 (`0.211–0.243 ms`, `0.224 ms` avg, 1T CPU, `sha3_256_n2.c`) |
@@ -98,7 +102,7 @@ Results are separated strictly by block structure and padding mode (see [`PROTOC
   - [`families/sha1/`](families/sha1/) — `solver/sha1_n21.c`, `preimages.json`, `BENCHMARKS.md`
   - [`families/sha0/`](families/sha0/) — `solver/sha0_n21.c`, `preimages.json`
   - [`families/sm3/`](families/sm3/) — `solver/sm3_n8.c`, `preimages.json`
-  - [`families/blake2s/`](families/blake2s/), [`families/blake2b/`](families/blake2b/), [`families/blake3/`](families/blake3/) — `solver/` (`blake2s_n1.c`, `blake2s_g9.c`, `blake2b_n1.c`, `blake3_n1.c`, `blake3_g9.c`), `preimages.json`
+  - [`families/blake2s/`](families/blake2s/), [`families/blake2b/`](families/blake2b/), [`families/blake3/`](families/blake3/), [`families/blake-256/`](families/blake-256/), [`families/blake-512/`](families/blake-512/) — `solver/` (`blake2s_n1.c`, `blake2s_g9.c`, `blake2b_n1.c`, `blake3_n1.c`, `blake3_g9.c`, `blake256_g8_1blk_solver.c`, `blake256_g9_2blk_solver.c`, `blake512_g8_2blk_solver.c`), `preimages.json`
   - [`families/sha3-256/`](families/sha3-256/), [`families/sha3-224/`](families/sha3-224/), [`families/shake128/`](families/shake128/), [`families/ascon-xof128/`](families/ascon-xof128/) — `solver/` (`sha3_256_n2.c`, `sha3_224_n2.c`, `shake128_n3.c`, `ascon_xof64_n2.c`), `preimages.json`
   - [`families/haval-256-3/`](families/haval-256-3/), [`families/haval-128-3/`](families/haval-128-3/) — `solver/haval3_n53_1block.c`, `preimages.json`
   - [`families/haval-256-4/`](families/haval-256-4/), [`families/haval-128-4/`](families/haval-128-4/), [`families/haval-256-5/`](families/haval-256-5/), [`families/haval-128-5/`](families/haval-128-5/) — `solver/` (`haval4_n52_solver.c`, `haval5_n52_1block.c`), `preimages.json`, `BENCHMARKS.md`
