@@ -1,0 +1,102 @@
+[
+  {
+    "hash": "ripemd-128",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "2be266e05ec8fb4dc84989da90844de4",
+    "message_hex": "009d858be2455ee78b48537bfad6ebf91a745daf91c88fbf032fbce49c6b9af2d8446a9d05df6a0eed4e25b41a745daf3d2dfb270d9a6b",
+    "qualification": "5/5 random SHA-256 (ripemd128-1blk-padded-n14-0, solver/ripemd128_1blk_padded_n14.c, 3T CPU)",
+    "solve_time_s": 0.621
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "430349ebb895f5f04cc5caf8a34be885",
+    "message_hex": "009d858be2455ee78b48537b135d698b1a745daf91c88fbf032fbce49c6b9af23accd11033424177599b90821a745daf85c63e359af050",
+    "qualification": "5/5 random SHA-256 (ripemd128-1blk-padded-n14-1, solver/ripemd128_1blk_padded_n14.c, 3T CPU)",
+    "solve_time_s": 0.017
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "f7a20fcd8b9fb087f7c8858f4bbc529c",
+    "message_hex": "009d858be2455ee78b48537b170c97281a745daf91c88fbf032fbce49c6b9af2629e2f2aed43861a7743c1fc1a745daf9a618e0a844613",
+    "qualification": "5/5 random SHA-256 (ripemd128-1blk-padded-n14-2, solver/ripemd128_1blk_padded_n14.c, 3T CPU)",
+    "solve_time_s": 0.154
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "3c083bfc09e6b487baf1deb97ca75d9f",
+    "message_hex": "009d858be2455ee78b48537b066c143d1a745daf91c88fbf032fbce49c6b9af247e5768e9ab1236261a0421f1a745daf22071b9ff3e40d",
+    "qualification": "5/5 random SHA-256 (ripemd128-1blk-padded-n14-3, solver/ripemd128_1blk_padded_n14.c, 3T CPU)",
+    "solve_time_s": 0.02
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 14,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "c197212530e756b7e059d9d70f42ec61",
+    "message_hex": "009d858be2455ee78b48537b63a77fe41a745daf91c88fbf032fbce49c6b9af21ce2961a7f26ed94adb1c8be1a745daffaaa90de77bc8b",
+    "qualification": "5/5 random SHA-256 (ripemd128-1blk-padded-n14-4, solver/ripemd128_1blk_padded_n14.c, 3T CPU)",
+    "solve_time_s": 0.345
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 15,
+    "mode": "ripemd128-compress",
+    "message_bytes": 64,
+    "target_hex": "98ddae7ca15912822187819b42985698",
+    "message_hex": "90c88fbf82c8c9481b745daf147b9ac21a745daf91c88fbf1b745daf1c97a2161b745daf93b59dafb1ac52bb1a745daf794d8c72d0f78bdfa3fce5371a745daf",
+    "qualification": "5/5 random SHA-256 (ripemd128-unpadded-n15-0, solver/ripemd128_unpadded_n15.c, 3T CPU)",
+    "solve_time_s": 3.654
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 15,
+    "mode": "ripemd128-compress",
+    "message_bytes": 64,
+    "target_hex": "9dc8ba0c75b2e2d900b1b2a7d15b4516",
+    "message_hex": "90c88fbf82c8c9481b745daf324a509d1a745daf91c88fbf1b745daf1c97a2161b745dafd972bd4ec83864591a745dafee34a3ce6d483b49a3fce5371a745daf",
+    "qualification": "5/5 random SHA-256 (ripemd128-unpadded-n15-1, solver/ripemd128_unpadded_n15.c, 3T CPU)",
+    "solve_time_s": 2.943
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 15,
+    "mode": "ripemd128-compress",
+    "message_bytes": 64,
+    "target_hex": "fb410d84ffc9853bfbdce3a111e15f86",
+    "message_hex": "90c88fbf82c8c9481b745dafef1a7dba1a745daf91c88fbf1b745daf1c97a2161b745dafd755010b216209c21a745dafe1634ec09f84a660a3fce5371a745daf",
+    "qualification": "5/5 random SHA-256 (ripemd128-unpadded-n15-2, solver/ripemd128_unpadded_n15.c, 3T CPU)",
+    "solve_time_s": 3.493
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 15,
+    "mode": "ripemd128-compress",
+    "message_bytes": 64,
+    "target_hex": "2fa78b4412382e2bfca788a4c94b3970",
+    "message_hex": "90c88fbf82c8c9481b745daf939934a01a745daf91c88fbf1b745daf1c97a2161b745daf0a98b0b02968dad71a745daf0e5ac5eeedcd8969a3fce5371a745daf",
+    "qualification": "5/5 random SHA-256 (ripemd128-unpadded-n15-3, solver/ripemd128_unpadded_n15.c, 3T CPU)",
+    "solve_time_s": 3.002
+  },
+  {
+    "hash": "ripemd-128",
+    "steps": 15,
+    "mode": "ripemd128-compress",
+    "message_bytes": 64,
+    "target_hex": "4ffee4ea09d8ef44e6d385daf2b7b2a6",
+    "message_hex": "90c88fbfe95d1a941b745daf5e852d561a745daf91c88fbf1b745daf1c97a2161b745dafc47475913ae4c9291a745daf70f6cd2cdcd514cca3fce5371a745daf",
+    "qualification": "5/5 random SHA-256 (ripemd128-unpadded-n15-4, solver/ripemd128_unpadded_n15.c, 3T CPU)",
+    "solve_time_s": 16.097
+  }
+]

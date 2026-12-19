@@ -1,9 +1,9 @@
 # Preimages for Step-Reduced HAVAL-128/4
 
-Verified **1-block padded** (`padded_full_hash`, 117 bytes in a single 128-byte block) preimages for step-reduced **HAVAL-128/4** (4 passes, 128 full steps), covering `N = 41..51` steps (up to 39.84%).
+Verified **1-block padded** (`padded_full_hash`, 117 bytes in a single 128-byte block) preimages and standalone portable C11 solver for step-reduced **HAVAL-128/4** (4 passes, 128 full steps), covering `N = 41..52` steps (up to 40.63%).
 
 ```bash
-python3 -B ../../verify.py --family haval-128-4   # self-tests + 22/22 verified preimages + neg controls
+python3 -B ../../verify.py --family haval-128-4   # self-tests + 25/25 verified preimages + neg controls
 ```
 
 ## Specification
@@ -15,15 +15,16 @@ python3 -B ../../verify.py --family haval-128-4   # self-tests + 22/22 verified 
 
 ## Verified Preimages & Scope
 
-- **1-block padded (117 B, [`preimages.json`](preimages.json)):** `22` entries:
+- **1-block padded (117 B, [`preimages.json`](preimages.json)):** `25` entries:
   - `N = 41..45`: `1` canonical witness per step (each qualified on `4/4` unseen targets on CPU).
   - `N = 46`: `5` witnesses (`1` canonical + `4/4` random targets).
   - `N = 47`: `4` unseen-target witnesses (`1.85–28.68 s`, 4T).
   - `N = 48..50`: `1` witness per step (`2.9–5.4 s`, 4T).
   - `N = 51`: `5` witnesses (`1` canonical `17.1 s` + `4/4` random `SHA-256` targets in `18.3–40.4 s`, median `38.5 s` on 4T Apple M1 Max).
-- **Pending:** Standalone C solver release for arbitrary user-supplied targets and a larger pre-committed uniform random benchmark suite.
+  - **`N = 52`:** `3/3` random `SHA-256` targets solved in **`12.477 s`, `33.556 s`, `42.461 s`** (`33.556 s` median, 3T Apple M1 Max, [`solver/haval4_n52_solver.c`](solver/haval4_n52_solver.c) with `--mode 128`).
 
 ## Files
 
-- [`preimages.json`](preimages.json) — 22 verified 1-block padded (117 B) preimages (`N = 41..51`)
+- [`preimages.json`](preimages.json) — 25 verified 1-block padded (117 B) preimages (`N = 41..52`)
+- [`solver/haval4_n52_solver.c`](solver/haval4_n52_solver.c) — standalone portable C11 arbitrary-target CPU solver for `N = 52` (`--mode 128`)
 - [`BENCHMARKS.md`](BENCHMARKS.md) — directly observed CPU solve timings

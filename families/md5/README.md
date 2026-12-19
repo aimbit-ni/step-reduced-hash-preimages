@@ -4,11 +4,11 @@ Verified preimages and standalone arbitrary-target solvers for step-reduced MD5 
 
 1. **1-block unpadded (`md5-compress`, 64 B):** 29–33 steps (`15` entries in [`preimages.json`](preimages.json) + `90` replication blocks in [`replication/`](replication/)).
 2. **2-block unpadded (`two_block_unpadded_compress`, 128 B):** 32–33 steps (`4` entries in [`two_block_preimages.json`](two_block_preimages.json), standalone C11 NEON/SSE4.1 solvers in [`solver/n32_2blk/`](solver/n32_2blk/) and [`solver/n33_2blk/`](solver/n33_2blk/)).
-3. **1-block padded (`padded_full_hash`, 55 B):** 29–30 steps (`4` entries in [`padded_preimages.json`](padded_preimages.json)).
+3. **1-block padded (`padded_full_hash`, 55 B):** 29–30 steps (`9` entries in [`padded_preimages.json`](padded_preimages.json), standalone C11/NEON solver [`solver/md5_1blk_padded_n30.c`](solver/md5_1blk_padded_n30.c)).
 4. **2-block padded (`padded_full_hash`, 119 B):** 29–31 steps (`8` entries in [`padded_preimages.json`](padded_preimages.json)).
 
 ```bash
-python3 -B ../../verify.py --family md5   # verifies RFC 1321 + Zaikin N29 + all 121 MD5 preimages
+python3 -B ../../verify.py --family md5   # verifies RFC 1321 + Zaikin N29 + all 126 MD5 preimages
 python3 -B solve.py                       # compiles and runs a 1-core 31-step solver (128 one-bits)
 ```
 
@@ -51,7 +51,7 @@ Standard RFC 1321 IV and padding (`0x80 || 0...0 || 64-bit little-endian bit len
 | Steps | Setting | Input Size | Targets Solved | Hardware |
 |---:|---|---:|---|---|
 | 29 | 1-block padded | 55 B | 3 / 3 random targets | CPU, 47.7–53.4 s on 36 cores |
-| 30 | 1-block padded | 55 B | 1 / 3 random targets (2 timed out at 600 s) | CPU, 522.5 s on 24 cores |
+| **30** | 1-block padded ([`solver/md5_1blk_padded_n30.c`](solver/md5_1blk_padded_n30.c)) | 55 B | **5 / 5** random `SHA-256` targets (plus 1 prior `e1_n30` hit) | CPU (3T Apple M1 Max, NEON): `9.64–107.02 s` (**`28.92 s` median**) |
 | 29 | 2-block padded | 119 B | 1 challenge + 3 / 3 random targets | CPU, < 1 min |
 | 30 | 2-block padded | 119 B | 1 challenge + 6 / 6 random targets | CPU, 80.5–173.1 s on 36 cores |
 | 31 | 2-block padded (Design `J`) | 119 B | 6 / 7 targets (1 challenge + 5 / 6 random `SHA-256` targets; 1 timed out at 60 min / 8T) | CPU, block 2 in 30–1,425 s on 8–16 threads + block 1 in ~6–30 s |

@@ -70,5 +70,35 @@
   "target_hex": "1df98cbdccd0d4cf51bc2e0938ad9374",
   "note": "1-block (55-byte) padded MD5, uniform random target (e1_n30), automated planner/sweep on CPU (522.5 s)",
   "message_hex": "1c403611a899b78246b6d482c99a441917da557b174f48835e4c108a0dc5ddf748ad2ef6ff84eb75a01345cb2b52028bfb1eb7d00fc42b"
+ },
+ {
+  "steps": 30,
+  "target_hex": "88e3382465aabb2e2cdd54b0e5229b22",
+  "note": "1-block (55-byte) padded MD5, random SHA-256 target md5-1blk-padded-n30-0, solver/md5_1blk_padded_n30.c (3T CPU, 16.365 s)",
+  "message_hex": "57384916e21f5bb073fb84256e9093015b332d7cfc10aead866cece014f5417db24f46fd16b49d817d37d827b23c9cb4ceedc4c01df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "61e44d86a2f6477619ba69e26b822978",
+  "note": "1-block (55-byte) padded MD5, random SHA-256 target md5-1blk-padded-n30-1, solver/md5_1blk_padded_n30.c (3T CPU, 29.046 s)",
+  "message_hex": "57384916e21f5bb015af976d3ae38608a26ecadb96aa47476976f55e1ca85f0147404ebbcd7928724e3f91e263f4aba0a8ec51611df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "b6376de72e1cabe7ffa08912e44eec03",
+  "note": "1-block (55-byte) padded MD5, random SHA-256 target md5-1blk-padded-n30-2, solver/md5_1blk_padded_n30.c (3T CPU, 28.916 s)",
+  "message_hex": "57384916e21f5bb07e66a1bbc34c569592095ce396aa4747f34744a1428c7026b7c85ce3c8d1845ec92aee44d77d994ef796d1eb1df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "3629c6ba5cff20c6187ea9631a45d6a6",
+  "note": "1-block (55-byte) padded MD5, random SHA-256 target md5-1blk-padded-n30-3, solver/md5_1blk_padded_n30.c (3T CPU, 9.642 s)",
+  "message_hex": "57384916e21f5bb02be4addfba1f24884e3307ba62771414fa2e099427c78bf96dbbb1debd8d7a2b4a8386219f560317e7c09fef1df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "78b23b1095f514f55eef4d7288460513",
+  "note": "1-block (55-byte) padded MD5, random SHA-256 target md5-1blk-padded-n30-4, solver/md5_1blk_padded_n30.c (3T CPU, 107.015 s)",
+  "message_hex": "5c384916e21f5bb0159c724022260c1d061c171d56c65828bab774df075a33dcd84a6b5536410d9ed724ebc159fa9314f15a08211df635"
  }
 ]

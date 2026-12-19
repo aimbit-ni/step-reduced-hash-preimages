@@ -1,4 +1,4 @@
-"""Step-reduced RIPEMD-256 and RIPEMD-160 reference implementations, self-tests, and verifiers."""
+"""Step-reduced RIPEMD-256, RIPEMD-160, and RIPEMD-128 reference implementations, self-tests, and verifiers."""
 from __future__ import annotations
 
 import json
@@ -126,11 +126,74 @@ def ripemd160_padded(n: int, msg: bytes) -> bytes:
     return struct.pack("<5I", *h)
 
 
+def ripemd128_compress(n: int, block: bytes) -> bytes:
+    """Single 64-byte block RIPEMD-128 compression truncated to `n` steps per branch (no padding)."""
+    if len(block) != 64:
+        raise ValueError(f"block must be 64 bytes, got {len(block)}")
+    h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476]
+    m = struct.unpack("<16I", block)
+    left, right = list(h), list(h)
+    for step in range(min(n, 64)):
+        rnd = step // 16
+        al, bl, cl, dl = left
+        tl = rotl32(
+            (al + _rmd_f(rnd, bl, cl, dl) + m[_RMD256_RL[step]] + _RMD256_KL[rnd]) & MASK32,
+            _RMD256_SL[step],
+        )
+        left = [dl, tl, bl, cl]
+        ar, br, cr, dr = right
+        tr = rotl32(
+            (ar + _rmd_f(3 - rnd, br, cr, dr) + m[_RMD256_RR[step]] + _RMD256_KR[rnd]) & MASK32,
+            _RMD256_SR[step],
+        )
+        right = [dr, tr, br, cr]
+    out = [
+        (h[1] + left[2] + right[3]) & MASK32,
+        (h[2] + left[3] + right[0]) & MASK32,
+        (h[3] + left[0] + right[1]) & MASK32,
+        (h[0] + left[1] + right[2]) & MASK32,
+    ]
+    return struct.pack("<4I", *out)
+
+
+def ripemd128_padded(n: int, msg: bytes) -> bytes:
+    h = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476]
+    padded = md_pad(msg, big_endian=False)
+    steps = min(n, 64)
+    for off in range(0, len(padded), 64):
+        m = struct.unpack_from("<16I", padded, off)
+        left, right = list(h), list(h)
+        for step in range(steps):
+            rnd = step // 16
+            al, bl, cl, dl = left
+            tl = rotl32(
+                (al + _rmd_f(rnd, bl, cl, dl) + m[_RMD256_RL[step]] + _RMD256_KL[rnd]) & MASK32,
+                _RMD256_SL[step],
+            )
+            left = [dl, tl, bl, cl]
+            ar, br, cr, dr = right
+            tr = rotl32(
+                (ar + _rmd_f(3 - rnd, br, cr, dr) + m[_RMD256_RR[step]] + _RMD256_KR[rnd]) & MASK32,
+                _RMD256_SR[step],
+            )
+            right = [dr, tr, br, cr]
+        h = [
+            (h[1] + left[2] + right[3]) & MASK32,
+            (h[2] + left[3] + right[0]) & MASK32,
+            (h[3] + left[0] + right[1]) & MASK32,
+            (h[0] + left[1] + right[2]) & MASK32,
+        ]
+    return struct.pack("<4I", *h)
+
+
 def self_test() -> None:
     assert ripemd256_padded(64, b"").hex() == "02ba4c4e5f8ecd1877fc52d64d30e37a2d9774fb1e5d026380ae0168e3c5522d"
     assert ripemd256_padded(64, b"abc").hex() == "afbd6e228b9d8cbbcef5ca2d03e6dba10ac0bc7dcbe4680e1e42d2e975459b65"
     assert ripemd160_padded(80, b"").hex() == "9c1185a5c5e9fc54612808977ee8f548b2258d31"
     assert ripemd160_padded(80, b"abc").hex() == "8eb208f7e05d987a9b044a8e98c6b087f15a0bfc"
+    assert ripemd128_padded(64, b"").hex() == "cdf26213a150dc3ecb610f18f6b38b46"
+    assert ripemd128_padded(64, b"abc").hex() == "c14a12199c66e4ba84636b0f69144c77"
+    assert ripemd128_padded(64, b"message digest").hex() == "9e327b3d6e523062afc1132d7df9d1b8"
 
 
 def verify_ripemd256(fdir: Path) -> tuple[int, int]:
@@ -152,6 +215,23 @@ def verify_ripemd160(fdir: Path) -> tuple[int, int]:
         total += 1
         passed, _ = check_neg_controls(
             lambda m, s: ripemd160_padded(s, m), bytes.fromhex(e["message_hex"]), e["steps"], 80, e["target_hex"]
+        )
+        ok += int(passed)
+    return ok, total
+
+
+def verify_ripemd128(fdir: Path) -> tuple[int, int]:
+    ok = 0
+    total = 0
+    for e in json.loads((fdir / "preimages.json").read_text()):
+        total += 1
+        fn = (
+            (lambda m, s: ripemd128_compress(s, m))
+            if e.get("mode") == "ripemd128-compress"
+            else (lambda m, s: ripemd128_padded(s, m))
+        )
+        passed, _ = check_neg_controls(
+            fn, bytes.fromhex(e["message_hex"]), e["steps"], 64, e["target_hex"]
         )
         ok += int(passed)
     return ok, total

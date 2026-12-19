@@ -1,9 +1,9 @@
 # Preimages for Step-Reduced HAVAL-256/4
 
-Verified **1-block padded** (`padded_full_hash`, 117 bytes in a single 128-byte block) preimages for step-reduced **HAVAL-256/4** (4 passes, 128 full steps), covering `N = 45..51` steps (up to 39.84%).
+Verified **1-block padded** (`padded_full_hash`, 117 bytes in a single 128-byte block) preimages and standalone portable C11 solver for step-reduced **HAVAL-256/4** (4 passes, 128 full steps), covering `N = 45..52` steps (up to 40.63%).
 
 ```bash
-python3 -B ../../verify.py --family haval-256-4   # self-tests + 15/15 verified preimages + neg controls
+python3 -B ../../verify.py --family haval-256-4   # self-tests + 18/18 verified preimages + neg controls
 ```
 
 ## Specification
@@ -15,13 +15,14 @@ python3 -B ../../verify.py --family haval-256-4   # self-tests + 15/15 verified 
 
 ## Verified Preimages & Scope
 
-- **1-block padded (117 B, [`preimages.json`](preimages.json)):** `15` entries:
+- **1-block padded (117 B, [`preimages.json`](preimages.json)):** `18` entries:
   - `N = 45..48`: `1` canonical witness per step (each qualified on `4/4` unseen targets on CPU).
   - `N = 49..50`: `4` unseen-target witnesses per step (`N = 50`: `9.61–40.58 s`, 3T).
   - `N = 51`: `3` witnesses (`1` canonical `47.7 s` on 4T + `2` random `SHA-256` targets in `31.2 s` and `150.9 s` on 6T Apple M1 Max).
-- **Pending:** Standalone C solver release for arbitrary user-supplied targets and a larger pre-committed uniform random benchmark suite.
+  - **`N = 52`:** `3/3` random `SHA-256` targets solved in **`7.690 s`, `9.149 s`, `13.998 s`** (`9.149 s` median, 3T Apple M1 Max, [`solver/haval4_n52_solver.c`](solver/haval4_n52_solver.c)).
 
 ## Files
 
-- [`preimages.json`](preimages.json) — 15 verified 1-block padded (117 B) preimages (`N = 45..51`)
+- [`preimages.json`](preimages.json) — 18 verified 1-block padded (117 B) preimages (`N = 45..52`)
+- [`solver/haval4_n52_solver.c`](solver/haval4_n52_solver.c) — standalone portable C11 arbitrary-target CPU solver for `N = 52`
 - [`BENCHMARKS.md`](BENCHMARKS.md) — directly observed CPU solve timings

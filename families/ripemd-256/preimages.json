@@ -273,5 +273,95 @@
     "message_hex": "83b980b0dc8f7e8e1a745dafd38c66ef345f2e2f82b980b039c2c085744045d44ad563c51a745daf80aeccc007793123fe7769bfe816469da2fce537fb18c2bc297d1be60100000000000000a36e62856063141b25e2af9a2e0e22c8ff9f79debb64c00e444aa64311d92abcb820b6795c02ee391e3881",
     "qualification": "5/5 random/canonical",
     "role": "random_target_2"
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "6960771c784d318741eeaf1b7d7dae3a21972e4a3f14f70a587f40e36f4514e4",
+    "message_hex": "ef1a3b0830a1754831b37b32ce076459bf5c364df9b4237862491be7df4ad2f45ec99b1f30f621dbbe781b87e5069d4d00000000e7fb52",
+    "qualification": "3/3 random SHA-256 (ripemd256-n12-1blk-cpu-target-0, solver/ripemd256_n12_1blk_solver.c, 3T CPU)",
+    "solve_time_s": 51.181
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "2cc5ab91a8e51d0d9a58bf8d2612a03a3ecc6ea40f23ce408a7245794ff91e77",
+    "message_hex": "546f0b4ad77259b55065b8d88594f24a1404b7a7a1122b4f85ec44453a59e0e6fbcecbbc6d2cb4e3326f592571810c2c000000004d5839",
+    "qualification": "3/3 random SHA-256 (ripemd256-n12-1blk-cpu-target-1, solver/ripemd256_n12_1blk_solver.c, 3T CPU)",
+    "solve_time_s": 30.128
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 12,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "8f5da02d0d70f744f65c299a5391a059916c4c196ba0459da5fafc5a302ecaa0",
+    "message_hex": "b28caf64ab7bc945e84e34d25bd9d22f506479f47419121bffbf181fcd63563cefc138ba6b818cfdca72e1d443b2e7860000000013463f",
+    "qualification": "3/3 random SHA-256 (ripemd256-n12-1blk-cpu-target-2, solver/ripemd256_n12_1blk_solver.c, 3T CPU)",
+    "solve_time_s": 76.259
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 13,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "bf753599ffa32e2144eee69c47af5dec4e89b07eb751802fc0a79d40844c9cf1",
+    "message_hex": "71c2643c4dde1b8e00dc9ef60a152a8a438e7cf18a598496ce8f311d0ffdb23019fb3aa5336bbdabf31b07561c47f906012f717fe2ad77",
+    "qualification": "3/3 random SHA-256 (ripemd256-n13-1blk-cpu-target-0, solver/ripemd256_n13_1blk_solver.c, 3T CPU)",
+    "solve_time_s": 2.729
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 13,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "f69bf1b737c362b5acdfc5fd69aa9eb4eecf8851be949fb186de54b19656a88f",
+    "message_hex": "ffbd753a85236c36d57bd9369ba3b350d88574ac825e82284d2c6bde47f02fb0fdd3ac34a173b8ade779bc461962d73bc3ac58172e0211",
+    "qualification": "3/3 random SHA-256 (ripemd256-n13-1blk-cpu-target-1, solver/ripemd256_n13_1blk_solver.c, 3T CPU)",
+    "solve_time_s": 0.503
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 13,
+    "mode": "padded_full_hash",
+    "message_bytes": 55,
+    "target_hex": "fcd593ac361690db7e282f9187077760f73a2dbdc407a54fd9bea0cdec6f1d95",
+    "message_hex": "f005e639c09b2b5d9fe6bf7f5170380c6ffe6c50cada81f4180796809fbf02f7d1c9ac93d52b3cae0926b22389a79b844f79948eeb04c3",
+    "qualification": "3/3 random SHA-256 (ripemd256-n13-1blk-cpu-target-2, solver/ripemd256_n13_1blk_solver.c, 3T CPU)",
+    "solve_time_s": 0.314
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 15,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "5f2bdfaae45759950a8a4a49bd541a3617e873cae739e34cf1a25c0713931ccf",
+    "message_hex": "83b980b0562fb4f21a745daf1c35bd74e7f6f2ad82b980b0cc536baf67d8025c7abd7afe1a745daf61654ea51b8b20ce353a15b32e7b521ca2fce53709ff2d9578393e6a8db0b0fb3498755239afb57e00000000038ce9e4fa407a16509ba1d21a745dafb6b00fda3b931fecb95e37e81ec7599b1fc675",
+    "qualification": "3/3 random SHA-256 (ripemd256-n15-2blk-cpu-target-0, solver/ripemd256_n15_2blk_solver.c, 3T CPU)",
+    "solve_time_s": 27.681
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 15,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "6bc60e9ead19e88bdd7317d524aeead64af084b2a8c123dcfd45811d8356f0fd",
+    "message_hex": "83b980b094cfab671a745daf572710713898058882b980b0f2a8f68bdcc6f638252ec8811a745daf3d502f33a05be504f804108366f98210a2fce5379ff721c478393e6adc6b710934987552d2dffacb00000000d083d8fc5b1cedea4462bc6d1a745daf04b2d765cda7b45ab95e37e880d42d6fa6f44b",
+    "qualification": "3/3 random SHA-256 (ripemd256-n15-2blk-cpu-target-1, solver/ripemd256_n15_2blk_solver.c, 3T CPU)",
+    "solve_time_s": 2.612
+  },
+  {
+    "hash": "ripemd-256",
+    "steps": 15,
+    "mode": "padded_full_hash",
+    "message_bytes": 119,
+    "target_hex": "3955754831bee0fb7ff154f61bd8ae91dc0c6ee5c06e537f278453659eeb68df",
+    "message_hex": "83b980b0962bee281a745daf2247aca069c7918182b980b0bf6728726268736d5f1634181a745dafbb8362d175978d65367452cf131f601da2fce5375b3e69e478393e6abef1dc5d34987552b17dfcbb000000003e67efc9c50f1d95273751cb1a745dafdbadb7539588ed8eb95e37e876e2abc0ea16d1",
+    "qualification": "3/3 random SHA-256 (ripemd256-n15-2blk-cpu-target-2, solver/ripemd256_n15_2blk_solver.c, 3T CPU)",
+    "solve_time_s": 7.952
   }
 ]
