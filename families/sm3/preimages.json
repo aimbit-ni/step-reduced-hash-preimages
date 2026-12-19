@@ -1,0 +1,42 @@
+[
+  {
+    "label": "sm3-n8-1b-zero",
+    "steps": 8,
+    "mode": "1-block padded (48 B)",
+    "length": 48,
+    "threads": 3,
+    "time_s": 0.644,
+    "target_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "message_hex": "baf44751395ba2d0bd2ad4b4704076b34478ed13cc30b6789a6fed81fe0f55777653fcf174f8576666efc6706834344f"
+  },
+  {
+    "label": "sm3-n8-1b-0",
+    "steps": 8,
+    "mode": "1-block padded (48 B)",
+    "length": 48,
+    "threads": 3,
+    "time_s": 9.463,
+    "target_hex": "ecc4ed6a8b01f0db2b622eb18cd407f4486a6625ea20e7ab7048eada2c4f0afd",
+    "message_hex": "562d836e763974818e4556a85f18a2ff0fab53f847c6b33999c7eecd528a5a37ef1787af12ad98e8d8af72c4e8d6f25a"
+  },
+  {
+    "label": "sm3-n8-1b-1",
+    "steps": 8,
+    "mode": "1-block padded (48 B)",
+    "length": 48,
+    "threads": 3,
+    "time_s": 2.428,
+    "target_hex": "9c97a1780185e842bc38d4dc8a244c82ea166390c926027e25465b2415470a7a",
+    "message_hex": "77c2460c30f7f472236c6f793a73579d12df71da9fc7653615ff321f5249b8a1f92d277d358ee64bc86dc722735365db"
+  },
+  {
+    "label": "sm3-n8-1b-2",
+    "steps": 8,
+    "mode": "1-block padded (48 B)",
+    "length": 48,
+    "threads": 3,
+    "time_s": 0.328,
+    "target_hex": "e5f9719c37c8e1014a06a06528a6b21a0416a27cb8b973733a439e397a4229c8",
+    "message_hex": "71c4218a1798f5035234ba42afc0832e279f4ed40e10e1aabd9f7d09d23d33854b922c4739a7800a257bdcfb8403b62d"
+  }
+]

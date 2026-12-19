@@ -1,9 +1,9 @@
-"""Unified zero-dependency verifier package for all 11 step-reduced hash families."""
+"""Unified zero-dependency verifier package for all 13 step-reduced hash families."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import haval, md2, md4, md5, ripemd, sha1, sha1v, sha256
+from . import haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sm3
 
 FAMILIES = (
     "md5",
@@ -15,8 +15,10 @@ FAMILIES = (
     "ripemd-160",
     "ripemd-128",
     "sha1",
+    "sha0",
     "sha1v",
     "sha256",
+    "sm3",
 )
 
 _VERIFIERS = {
@@ -29,8 +31,10 @@ _VERIFIERS = {
     "ripemd-160": ripemd.verify_ripemd160,
     "ripemd-128": ripemd.verify_ripemd128,
     "sha1": sha1.verify_sha1,
+    "sha0": sha0.verify_sha0,
     "sha1v": sha1v.verify_sha1v,
     "sha256": sha256.verify_sha256,
+    "sm3": sm3.verify_sm3,
 }
 
 
@@ -41,10 +45,13 @@ def self_test() -> None:
     ripemd.self_test()
     haval.self_test()
     sha1.self_test()
+    sha0.self_test()
     sha256.self_test()
+    sm3.self_test()
     print(
         "self-test ok: RFC 1321 (MD5 + Zaikin N29), RFC 1320 (MD4), RFC 1319 (MD2), "
-        "RIPEMD-256/160/128, HAVAL-256/128, FIPS 180-4 SHA-1 & SHA-256"
+        "RIPEMD-256/160/128, HAVAL-256/128, FIPS 180 SHA-0, FIPS 180-4 SHA-1 & SHA-256, "
+        "GB/T 32905-2016 SM3"
     )
 
 
