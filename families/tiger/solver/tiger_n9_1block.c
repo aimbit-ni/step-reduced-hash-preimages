@@ -27,6 +27,9 @@
  *   ./tiger_n9_1block --target <48-hex> [--threads 3] [--seed 0]
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

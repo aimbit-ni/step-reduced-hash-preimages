@@ -12,6 +12,9 @@
  *
  * Build: cc -std=c11 -O3 -Wall -Wextra -Wpedantic -pthread blake2s_g9.c -o blake2s_g9
  */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdint.h>

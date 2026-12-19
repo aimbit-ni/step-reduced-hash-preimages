@@ -30,6 +30,9 @@
  *   ./md2_n6 <target_32hex> [threads=8] [fv_seed=0] [max_fv_tries=16] [iv_32hex=00..00]
  *   ./md2_n6 --self-test
  */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

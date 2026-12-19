@@ -27,6 +27,9 @@
  *   ./ripemd256_n15_2blk_solver --target <64-hex> [--threads 3] [--seed 0]
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

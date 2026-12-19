@@ -30,6 +30,9 @@
  * Usage:
  *   ./md4_g45w <physical|rolling> <target_32hex> [threads=8] [slice_bits=4] [max_rounds=8]
  */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

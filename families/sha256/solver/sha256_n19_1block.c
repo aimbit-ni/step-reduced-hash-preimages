@@ -29,6 +29,9 @@
  *   ./sha256_n19_1block <64-hex-target> [--threads T] [--seed S] [--tab-bits B] [--max-w W]
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

@@ -27,6 +27,9 @@
  *   ./haval5_n52_1block --mode 128 --target <32-hex> [--threads 3] [--seed 1]
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

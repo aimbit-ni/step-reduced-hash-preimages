@@ -1255,7 +1255,7 @@ int main(int argc, char **argv) {
 
     double last_log = t_p2;
     while (!__atomic_load_n(&STOP, __ATOMIC_ACQUIRE)) {
-        usleep(100000);
+        sleep_ms(100);
         double now = now_sec();
         double dt = now - t_p2;
         if (max_sec > 0.0 && dt >= max_sec) {

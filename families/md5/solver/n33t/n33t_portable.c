@@ -2,6 +2,9 @@
 // Ported from n33t_laeufer.c with runtime target parameterization.
 // Target-independent parameterized chain constants (computed at runtime from T29..T32).
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <math.h>
 #include <pthread.h>
 #include <stdarg.h>
@@ -564,6 +567,7 @@ static __attribute__((noinline)) int blk_voll(int m, v128_t y1, v128_t Gv, const
 #endif
 
 static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int KR, wurzel_t *out, int maxo, long *ng, const tab_t *T) {
+    if (KR > KMAX) KR = KMAX;
     uint32_t D = Q7 ^ Q6;
     int wt = __builtin_popcount(D);
     if (wt < 2) return block_basis_t(Q4, Q5, Q6, Q7, KR, out, maxo, ng, T);
@@ -601,8 +605,9 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
         v128_t Acmp = v_xor(Av, biasv);
 #endif
 #define BLK_Q8(w) ({ v128_t y1_ = BLK_Y1(Acmp, Akv, T, w); v128_t z_ = V_ROTL(y1_, 7); v_cmpeq(v_and(v_add(z_, Q7v), Dv), Gv); })
+        int kr_lim = KR < KMAX ? KR : KMAX;
         int w = 0;
-        for (; w + 4 <= KR; w += 4) {
+        for (; w + 4 <= kr_lim; w += 4) {
             v128_t e0 = BLK_Q8(w), e1 = BLK_Q8(w + 1), e2 = BLK_Q8(w + 2), e3 = BLK_Q8(w + 3);
             if (__builtin_expect(v_any(v_or(v_or(e0, e1), v_or(e2, e3))), 0)) {
                 v128_t ev[4] = {e0, e1, e2, e3};
@@ -612,9 +617,10 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
                 }
             }
         }
-        for (; w < KR; w++) {
-            int m = v_mask(BLK_Q8(w));
-            if (__builtin_expect(m, 0)) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, w), Gv, &V, out, n, maxo);
+        for (int r = 0; r < (kr_lim & 3); r++) {
+            int idx = w + r;
+            int m = v_mask(BLK_Q8(idx));
+            if (__builtin_expect(m, 0)) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, idx), Gv, &V, out, n, maxo);
         }
 #undef BLK_Q8
         cnt++;
@@ -629,6 +635,7 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
 }
 
 static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int KR, wurzel_t *out, int maxo, long *ng, const tab_t *T) {
+    if (KR > KMAX) KR = KMAX;
     uint32_t D = Q7 ^ Q6;
     int wt = __builtin_popcount(D);
     if (wt < 3) return block_simd_t(Q4, Q5, Q6, Q7, KR, out, maxo, ng, T);
@@ -671,8 +678,9 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
         v128_t Acmp0 = v_xor(Av0, biasv), Acmp1 = v_xor(Av1, biasv);
 #endif
 #define Q8S(Ac_, Ak_, Gx_, w_) ({ v128_t y1_ = BLK_Y1(Ac_, Ak_, T, w_); v128_t z_ = V_ROTL(y1_, 7); v_cmpeq(v_and(v_add(z_, Q7v), Dv), (Gx_)); })
+        int kr_lim = KR < KMAX ? KR : KMAX;
         int w = 0;
-        for (; w + 2 <= KR; w += 2) {
+        for (; w + 2 <= kr_lim; w += 2) {
             v128_t e00 = Q8S(Acmp0, Akv0, Gv0, w), e10 = Q8S(Acmp1, Akv1, Gv1, w);
             v128_t e01 = Q8S(Acmp0, Akv0, Gv0, w + 1), e11 = Q8S(Acmp1, Akv1, Gv1, w + 1);
             if (__builtin_expect(v_any(v_or(v_or(e00, e10), v_or(e01, e11))), 0)) {
@@ -683,7 +691,7 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
                 if ((m = v_mask(e11))) n = blk_voll(m, BLK_Y1(Acmp1, Akv1, T, w + 1), Gv1, &V, out, n, maxo);
             }
         }
-        for (; w < KR; w++) {
+        if (w < kr_lim) {
             int m;
             if ((m = v_mask(Q8S(Acmp0, Akv0, Gv0, w)))) n = blk_voll(m, BLK_Y1(Acmp0, Akv0, T, w), Gv0, &V, out, n, maxo);
             if ((m = v_mask(Q8S(Acmp1, Akv1, Gv1, w)))) n = blk_voll(m, BLK_Y1(Acmp1, Akv1, T, w), Gv1, &V, out, n, maxo);

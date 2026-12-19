@@ -36,6 +36,9 @@
  *   ./md4_1blk_padded_n40 --self-test
  *   ./md4_1blk_padded_n40 <target_32hex> [threads=8] [seed=0]
  */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

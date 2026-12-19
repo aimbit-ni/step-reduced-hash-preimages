@@ -32,6 +32,9 @@
  * Build: cc -std=c11 -O3 -Wall -Wextra -Wpedantic -pthread ascon_xof64_n2.c -o ascon_xof64_n2
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdint.h>

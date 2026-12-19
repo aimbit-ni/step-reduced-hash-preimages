@@ -23,6 +23,9 @@
  *   ./sha512_n18_1block <128-hex-target> [--seed S]
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdint.h>

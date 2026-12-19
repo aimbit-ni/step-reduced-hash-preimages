@@ -1,12 +1,18 @@
 PYTHON ?= python3
 CC ?= cc
 
-.PHONY: all verify selftest test-solvers clean
+.PHONY: all verify mini-verify selftest demo test-solvers clean
 
 all: verify
 
 verify:
 	$(PYTHON) -B verify.py
+
+mini-verify:
+	$(PYTHON) -B mini_verify.py
+
+demo:
+	$(PYTHON) -B solve.py --demo --random
 
 selftest:
 	$(PYTHON) -B verify.py --selftest
@@ -47,6 +53,7 @@ clean:
 	$(MAKE) -C families/md4/solver clean
 	$(MAKE) -C families/md5/solver/n33t clean
 	$(MAKE) -C families/md5/solver/n32_2blk clean
+	$(MAKE) -C families/md5/solver/n33_2blk clean
 	$(MAKE) -C families/sha0/solver clean
 	$(MAKE) -C families/sm3/solver clean
 	$(MAKE) -C families/sha256/solver clean

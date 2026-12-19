@@ -6,6 +6,9 @@
 // frequent joint carry-noise pairs (planted sampling at start) give candidates (lift mod N/3 -> 9 candidates, det gcd 3);
 // every candidate is recomputed exactly and must satisfy the TRUE C24 and C18; every solution is run forward 30 steps.
 // Usage: z30 A B C D seed seconds [tablesize] [samples]   (env FIRST=1: stop at the first verified preimage)
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -121,7 +124,8 @@ int main(int argc,char**argv){
             sols++; uint32_t M[16]; int ok; fwdcheck(&s2,M,&ok); if(ok) ver++;
             if(printed<5){ printed++; clock_gettime(CLOCK_MONOTONIC,&t1);
               printf("%s t=%.3fs inst=%ld var=%d Q0=%08x Q24=%08x Q10=%08x block=",ok?"HIT":"BAD",(t1.tv_sec-t0.tv_sec)+1e-9*(t1.tv_nsec-t0.tv_nsec),inst,var,Q(&s2,0),(uint32_t)q24,(uint32_t)q10);
-              for(int j=0;j<16;j++) for(int b=0;b<4;b++) printf("%02x",(M[j]>>(8*b))&0xff); printf("\n"); fflush(stdout); }
+              for(int j=0;j<16;j++) for(int b=0;b<4;b++) printf("%02x",(M[j]>>(8*b))&0xff);
+              printf("\n"); fflush(stdout); }
             if(ok && getenv("FIRST")){ clock_gettime(CLOCK_MONOTONIC,&t1); printf("# first verified preimage after %.3fs instances=%ld\n",(t1.tv_sec-t0.tv_sec)+1e-9*(t1.tv_nsec-t0.tv_nsec),inst); return 0; } } } } } }
   clock_gettime(CLOCK_MONOTONIC,&t1); double el=(t1.tv_sec-t0.tv_sec)+1e-9*(t1.tv_nsec-t0.tv_nsec);
   printf("# done %.2fs instances=%ld candidates=%ld absorbed_solutions=%ld true_solutions=%ld verified=%ld (%.2f verified/s)\n",el,inst,cands,absol,sols,ver,ver/el);

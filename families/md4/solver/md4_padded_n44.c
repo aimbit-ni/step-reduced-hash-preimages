@@ -36,6 +36,9 @@
  * Usage:
  *   ./md4_padded_n44 <steps:40..44> <target_32hex> [threads=8] [nslice_bits=3] [max_rounds=16]
  */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

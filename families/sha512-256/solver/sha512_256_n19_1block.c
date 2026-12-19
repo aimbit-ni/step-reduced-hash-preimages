@@ -25,6 +25,9 @@
  *   ./sha512_256_n19_1block --target <64-hex> [--threads 3] [--seed 1]
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

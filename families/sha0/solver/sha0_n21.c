@@ -28,6 +28,9 @@
  *   ./sha0_n21 <40-hex-target> [--threads T] [--seed S]
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

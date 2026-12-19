@@ -422,8 +422,11 @@ static int eval_single_q31(n36_39_ctx_t *ctx, uint32_t Q31,
 static void *n36_39_worker(void *arg) {
     n36_39_ctx_t *ctx = (n36_39_ctx_t *)arg;
     uint32_t Q32 = ctx->Q32, Q33 = ctx->Q33, Q34 = ctx->Q34, Q35 = ctx->Q35;
-    uint32_t Wc3 = ctx->Wc3, Wc5 = ctx->Wc5, Wc9 = ctx->Wc9, c = ctx->anchor;
+    uint32_t c = ctx->anchor;
+#if USE_NEON
+    uint32_t Wc3 = ctx->Wc3, Wc5 = ctx->Wc5, Wc9 = ctx->Wc9;
     const uint32_t *iv = ctx->iv;
+#endif
     uint32_t q32_c = Q32 ^ c, q33_32 = Q33 ^ Q32, q34_33_32 = Q34 ^ Q33 ^ Q32;
     uint32_t c_base_w0  = rotr32(Q32, 3u)  - c - MD4_K3;
     uint32_t c_base_w8  = rotr32(Q33, 9u)  - c - MD4_K3;

@@ -15,6 +15,9 @@
  * Build: cc -std=c11 -O3 -Wall -Wextra -Wpedantic -pthread sha3_224_n2.c -o sha3_224_n2
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

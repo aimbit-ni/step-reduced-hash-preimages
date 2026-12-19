@@ -1,6 +1,10 @@
 #ifndef N32_2BLK_COMMON_H
 #define N32_2BLK_COMMON_H
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include <math.h>
 #include <pthread.h>
 #include <stdarg.h>
@@ -15,12 +19,16 @@
 #include <arm_neon.h>
 #define USE_NEON 1
 #define USE_SSE 0
+#define USE_SCALAR 0
 #elif (defined(__x86_64__) || defined(_M_X64)) && defined(__SSE4_1__)
 #include <immintrin.h>
 #define USE_NEON 0
 #define USE_SSE 1
+#define USE_SCALAR 0
 #else
-#error "Unsupported architecture: requires ARM64 NEON or x86_64 SSE4.1"
+#define USE_NEON 0
+#define USE_SSE 0
+#define USE_SCALAR 1
 #endif
 
 /* ---------------- Timing & allocation helpers ---------------- */
@@ -38,6 +46,11 @@ static inline double cpu_sec(void) {
     struct timespec ts;
     clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &ts);
     return (double)ts.tv_sec + 1e-9 * (double)ts.tv_nsec;
+}
+
+static inline void sleep_ms(unsigned ms) {
+    struct timespec ts = { (time_t)(ms / 1000u), (long)((ms % 1000u) * 1000000u) };
+    nanosleep(&ts, NULL);
 }
 
 static inline void *xaligned_alloc(size_t align, size_t size) {
@@ -189,7 +202,7 @@ static inline v128_t v_madd_modM_unnorm(v128_t a, v128_t b) {
 static inline v128_t v_popcnt32(v128_t d) {
     return vpaddlq_u16(vpaddlq_u8(vcntq_u8(vreinterpretq_u8_u32(d))));
 }
-#else /* USE_SSE */
+#elif USE_SSE /* USE_SSE */
 typedef __m128i v128_t;
 static inline v128_t v_set1(uint32_t x) { return _mm_set1_epi32((int)x); }
 static inline v128_t v_set4(uint32_t d, uint32_t c, uint32_t b, uint32_t a) {
@@ -229,6 +242,40 @@ static inline v128_t v_popcnt32(v128_t d) {
     __m128i pc = _mm_add_epi8(_mm_shuffle_epi8(lut, _mm_and_si128(d, m0f)),
                               _mm_shuffle_epi8(lut, _mm_and_si128(_mm_srli_epi16(d, 4), m0f)));
     return _mm_madd_epi16(_mm_maddubs_epi16(pc, one8), one16);
+}
+#else /* USE_SCALAR portable C11 fallback */
+typedef struct { uint32_t v[4]; } v128_t;
+static inline v128_t v_set1(uint32_t x) { v128_t r = {{x, x, x, x}}; return r; }
+static inline v128_t v_set4(uint32_t d, uint32_t c, uint32_t b, uint32_t a) { v128_t r = {{a, b, c, d}}; return r; }
+static inline v128_t v_zero(void) { v128_t r = {{0, 0, 0, 0}}; return r; }
+static inline v128_t v_load(const uint32_t *p) { v128_t r = {{p[0], p[1], p[2], p[3]}}; return r; }
+static inline void v_store(uint32_t *p, v128_t x) { p[0] = x.v[0]; p[1] = x.v[1]; p[2] = x.v[2]; p[3] = x.v[3]; }
+static inline v128_t v_add(v128_t a, v128_t b) { v128_t r = {{a.v[0]+b.v[0], a.v[1]+b.v[1], a.v[2]+b.v[2], a.v[3]+b.v[3]}}; return r; }
+static inline v128_t v_sub(v128_t a, v128_t b) { v128_t r = {{a.v[0]-b.v[0], a.v[1]-b.v[1], a.v[2]-b.v[2], a.v[3]-b.v[3]}}; return r; }
+static inline v128_t v_and(v128_t a, v128_t b) { v128_t r = {{a.v[0]&b.v[0], a.v[1]&b.v[1], a.v[2]&b.v[2], a.v[3]&b.v[3]}}; return r; }
+static inline v128_t v_or(v128_t a, v128_t b) { v128_t r = {{a.v[0]|b.v[0], a.v[1]|b.v[1], a.v[2]|b.v[2], a.v[3]|b.v[3]}}; return r; }
+static inline v128_t v_xor(v128_t a, v128_t b) { v128_t r = {{a.v[0]^b.v[0], a.v[1]^b.v[1], a.v[2]^b.v[2], a.v[3]^b.v[3]}}; return r; }
+static inline v128_t v_cmpeq(v128_t a, v128_t b) { v128_t r = {{a.v[0]==b.v[0]?~0u:0u, a.v[1]==b.v[1]?~0u:0u, a.v[2]==b.v[2]?~0u:0u, a.v[3]==b.v[3]?~0u:0u}}; return r; }
+static inline v128_t v_gt_u32(v128_t a, v128_t b) { v128_t r = {{a.v[0]>b.v[0]?~0u:0u, a.v[1]>b.v[1]?~0u:0u, a.v[2]>b.v[2]?~0u:0u, a.v[3]>b.v[3]?~0u:0u}}; return r; }
+static inline v128_t v_le_u32(v128_t a, v128_t b) { v128_t r = {{a.v[0]<=b.v[0]?~0u:0u, a.v[1]<=b.v[1]?~0u:0u, a.v[2]<=b.v[2]?~0u:0u, a.v[3]<=b.v[3]?~0u:0u}}; return r; }
+static inline v128_t v_bsl(v128_t m, v128_t a, v128_t b) { v128_t r = {{(m.v[0]&a.v[0])|(~m.v[0]&b.v[0]), (m.v[1]&a.v[1])|(~m.v[1]&b.v[1]), (m.v[2]&a.v[2])|(~m.v[2]&b.v[2]), (m.v[3]&a.v[3])|(~m.v[3]&b.v[3])}}; return r; }
+static inline v128_t v_rotl_fn(v128_t x, int k) { v128_t r = {{rl32(x.v[0],k), rl32(x.v[1],k), rl32(x.v[2],k), rl32(x.v[3],k)}}; return r; }
+#define V_ROTL(x, k) v_rotl_fn((x), (k))
+static inline int v_mask(v128_t x) { return (int)(((x.v[0]>>31)&1u) | (((x.v[1]>>31)&1u)<<1) | (((x.v[2]>>31)&1u)<<2) | (((x.v[3]>>31)&1u)<<3)); }
+static inline int v_any(v128_t x) { return (x.v[0] | x.v[1] | x.v[2] | x.v[3]) != 0; }
+static inline v128_t v_madd_modM(v128_t a, v128_t b) {
+    v128_t r;
+    for (int i = 0; i < 4; i++) { uint32_t s = a.v[i] + b.v[i]; s += (s < b.v[i]); if (s == 0xFFFFFFFFu) s = 0; r.v[i] = s; }
+    return r;
+}
+static inline v128_t v_madd_modM_unnorm(v128_t a, v128_t b) {
+    v128_t r;
+    for (int i = 0; i < 4; i++) { uint32_t s = a.v[i] + b.v[i]; r.v[i] = s + (s < b.v[i]); }
+    return r;
+}
+static inline v128_t v_popcnt32(v128_t d) {
+    v128_t r = {{(uint32_t)__builtin_popcount(d.v[0]), (uint32_t)__builtin_popcount(d.v[1]), (uint32_t)__builtin_popcount(d.v[2]), (uint32_t)__builtin_popcount(d.v[3])}};
+    return r;
 }
 #endif
 

@@ -7,6 +7,9 @@
 // frequent nu values (sampled with planted instances at start) give candidates q = (-nu-beta)/lam (gcd(lam,N)=3 handled),
 // each checked exactly. Every solution is recomputed forward (29 steps) against the target.
 // Usage: z29 A B C D seed seconds [tablesize] [samples]
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -121,7 +124,8 @@ int main(int argc,char**argv){
               if(ftrue(&s2,qq)==0){ sols++; uint32_t M[16]; int ok; forward_check(&s2,M,&ok); if(ok) verified++;
                 if(printed<5){ printed++; clock_gettime(CLOCK_MONOTONIC,&t1);
                   printf("%s t=%.3fs q2tries=%ld Q2=%08x Q24=%08x Q14=%08x block=",ok?"HIT":"BAD",(t1.tv_sec-t0.tv_sec)+1e-9*(t1.tv_nsec-t0.tv_nsec),q2tries,Q(&s2,2),Q(&s2,24),qq);
-                  for(int j=0;j<16;j++) for(int b=0;b<4;b++) printf("%02x",(M[j]>>(8*b))&0xff); printf("\n"); fflush(stdout); }
+                  for(int j=0;j<16;j++) for(int b=0;b<4;b++) printf("%02x",(M[j]>>(8*b))&0xff);
+                  printf("\n"); fflush(stdout); }
                 if(ok && getenv("FIRST")){ clock_gettime(CLOCK_MONOTONIC,&t1); printf("# first verified preimage after %.3fs q2tries=%ld\n",(t1.tv_sec-t0.tv_sec)+1e-9*(t1.tv_nsec-t0.tv_nsec),q2tries); return 0; } } } } } } }
   }
   clock_gettime(CLOCK_MONOTONIC,&t1); double el=(t1.tv_sec-t0.tv_sec)+1e-9*(t1.tv_nsec-t0.tv_nsec);

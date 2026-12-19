@@ -38,6 +38,9 @@
  *   ./md4_padded_n45 --self-test
  *   ./md4_padded_n45 <target_32hex> [threads=8] [slice_bits=4] [max_rounds=16] [seed=0]
  */
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdatomic.h>

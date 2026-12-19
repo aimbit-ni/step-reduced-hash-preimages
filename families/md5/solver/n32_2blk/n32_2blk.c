@@ -113,7 +113,7 @@ static uint64_t beta4(uint32_t Q5, uint32_t Q7, uint32_t k27) {
 #define KMAX 128
 typedef struct {
     v128_t wp1;
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
     v128_t wp;
 #else
     v128_t wb;
@@ -141,7 +141,7 @@ static void tab_fuellen(tab_t *T, const uint32_t *w4, int KR) {
         T->W4[w] = w4[w];
         uint32_t wp = rotc(w4[w], 12);
         T->W[w].wp1 = v_set1(wp + 1u);
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
         T->W[w].wp = v_set1(wp);
 #else
         T->W[w].wb = v_set1(wp ^ 0x80000000u);
@@ -308,7 +308,7 @@ static __attribute__((noinline)) int blk_voll(int m, v128_t y1, v128_t Gv, const
     return n;
 }
 
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
 #define BLK_Y1(Av_, Akv_, T_, w_) v_sub(v_sub((Akv_), (T_)->W[(w_)].wp1), v_gt_u32((Av_), (T_)->W[(w_)].wp))
 #else
 #define BLK_Y1(Abv_, Akv_, T_, w_) _mm_sub_epi32(_mm_sub_epi32((Akv_), (T_)->W[(w_)].wp1), _mm_cmpgt_epi32((Abv_), (T_)->W[(w_)].wb))
@@ -316,6 +316,7 @@ static __attribute__((noinline)) int blk_voll(int m, v128_t y1, v128_t Gv, const
 
 static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int KR,
                         wurzel_t *out, int maxo, long *ng, const tab_t *T) {
+    if (KR > KMAX) KR = KMAX;
     uint32_t D = Q7 ^ Q6;
     int wt = __builtin_popcount(D);
     if (wt < 2) return block_basis_t(Q4, Q5, Q6, Q7, KR, out, maxo, ng, T);
@@ -336,7 +337,7 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
     const v128_t dv = v_set4(dab, db, da, 0);
     const v128_t Gc = v_set4((1u << a) | (1u << b), 1u << b, 1u << a, 0);
     const v128_t k27v = v_set1(k27), Q7v = v_set1(Q7), Dv = v_set1(D);
-#if !USE_NEON
+#if USE_SSE
     const v128_t biasv = v_set1(0x80000000u);
 #endif
     blkv_t V; blkv_init(&V, Q5, Q6, Q7, D, k27);
@@ -347,14 +348,15 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
         v128_t Av = v_madd_modM(v_set1(Ahi), dv);
         v128_t Gv = v_or(v_set1(Ghi), Gc);
         v128_t Akv = v_add(Av, k27v);
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
         v128_t Acmp = Av;
 #else
         v128_t Acmp = v_xor(Av, biasv);
 #endif
 #define BLK_Q8(w) ({ v128_t y1_ = BLK_Y1(Acmp, Akv, T, w); v128_t z_ = V_ROTL(y1_, 7); v_cmpeq(v_and(v_add(z_, Q7v), Dv), Gv); })
+        int kr_lim = KR < KMAX ? KR : KMAX;
         int w = 0;
-        for (; w + 4 <= KR; w += 4) {
+        for (; w + 4 <= kr_lim; w += 4) {
             v128_t e0 = BLK_Q8(w), e1 = BLK_Q8(w + 1), e2 = BLK_Q8(w + 2), e3 = BLK_Q8(w + 3);
             if (__builtin_expect(v_any(v_or(v_or(e0, e1), v_or(e2, e3))), 0)) {
                 v128_t ev[4] = {e0, e1, e2, e3};
@@ -364,9 +366,10 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
                 }
             }
         }
-        for (; w < KR; w++) {
-            int m = v_mask(BLK_Q8(w));
-            if (__builtin_expect(m, 0)) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, w), Gv, &V, out, n, maxo);
+        for (int r = 0; r < (kr_lim & 3); r++) {
+            int idx = w + r;
+            int m = v_mask(BLK_Q8(idx));
+            if (__builtin_expect(m, 0)) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, idx), Gv, &V, out, n, maxo);
         }
 #undef BLK_Q8
         cnt++;
@@ -406,7 +409,7 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
     const v128_t Gc0 = v_set4((1u << a) | (1u << b), 1u << b, 1u << a, 0);
     const v128_t Gc1 = v_or(Gc0, v_set1(1u << c));
     const v128_t k27v = v_set1(k27), Q7v = v_set1(Q7), Dv = v_set1(D);
-#if !USE_NEON
+#if USE_SSE
     const v128_t biasv = v_set1(0x80000000u);
 #endif
     blkv_t V; blkv_init(&V, Q5, Q6, Q7, D, k27);
@@ -418,7 +421,7 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
         v128_t Av0 = v_madd_modM_unnorm(Ab, dv0), Av1 = v_madd_modM_unnorm(Ab, dv1);
         v128_t Gv0 = v_or(Gb, Gc0), Gv1 = v_or(Gb, Gc1);
         v128_t Akv0 = v_add(Av0, k27v), Akv1 = v_add(Av1, k27v);
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
         v128_t Acmp0 = Av0, Acmp1 = Av1;
 #else
         v128_t Acmp0 = v_xor(Av0, biasv), Acmp1 = v_xor(Av1, biasv);
@@ -854,7 +857,7 @@ static void run_leaf(m2_ctx_t *C, uint32_t q18, uint32_t q17_base, uint32_t f17)
         v128_t pc2 = v_popcnt32(v_xor(q62, q72));
         v128_t pc3 = v_popcnt32(v_xor(q63, q73));
 
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
         v128_t h0 = v_le_u32(pc0, Wv), h1 = v_le_u32(pc1, Wv);
         v128_t h2 = v_le_u32(pc2, Wv), h3 = v_le_u32(pc3, Wv);
         int any = v_any(v_or(v_or(h0, h1), v_or(h2, h3)));
@@ -866,7 +869,7 @@ static void run_leaf(m2_ctx_t *C, uint32_t q18, uint32_t q17_base, uint32_t f17)
         int any = (m0 | m1 | m2 | m3) != 0;
 #endif
         if (__builtin_expect(any, 0)) {
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
             int m0 = v_mask(h0), m1 = v_mask(h1), m2 = v_mask(h2), m3 = v_mask(h3);
 #endif
             v128_t q6s[4] = {q60, q61, q62, q63};

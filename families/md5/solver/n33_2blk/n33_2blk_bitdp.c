@@ -21,6 +21,10 @@
  *   cc -std=c11 -O3 -msse4.1 -Wall -Wextra -Werror n33_2blk_bitdp.c -lpthread -lm -o n33_2blk_bitdp
  */
 
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include <math.h>
 #include <pthread.h>
 #include <stdarg.h>
@@ -35,13 +39,22 @@
 #include <arm_neon.h>
 #define USE_NEON 1
 #define USE_SSE 0
+#define USE_SCALAR 0
 #elif (defined(__x86_64__) || defined(_M_X64)) && defined(__SSE4_1__)
 #include <immintrin.h>
 #define USE_NEON 0
 #define USE_SSE 1
+#define USE_SCALAR 0
 #else
-#error "Requires ARM64 NEON or x86_64 SSE4.1"
+#define USE_NEON 0
+#define USE_SSE 0
+#define USE_SCALAR 1
 #endif
+
+static inline void sleep_ms(int ms) {
+    struct timespec ts = { ms / 1000, (long)(ms % 1000) * 1000000L };
+    nanosleep(&ts, NULL);
+}
 
 static inline uint64_t now_ns(void) {
     struct timespec ts;
@@ -163,7 +176,7 @@ static inline v128_t v_madd_modM(v128_t a, v128_t b) {
 static inline v128_t v_madd_modM_unnorm(v128_t a, v128_t b) {
     v128_t s = vaddq_u32(a, b); return vsubq_u32(s, vcltq_u32(s, b));
 }
-#else
+#elif USE_SSE
 typedef __m128i v128_t;
 static inline v128_t v_set1(uint32_t x) { return _mm_set1_epi32((int)x); }
 static inline v128_t v_set4(uint32_t d, uint32_t c, uint32_t b, uint32_t a) { return _mm_set_epi32((int)d, (int)c, (int)b, (int)a); }
@@ -190,6 +203,35 @@ static inline v128_t v_madd_modM_unnorm(v128_t a, v128_t b) {
     v128_t ones = _mm_set1_epi32(-1), s = _mm_add_epi32(a, b);
     v128_t nc = _mm_cmpeq_epi32(_mm_max_epu32(s, b), s);
     return _mm_sub_epi32(s, _mm_andnot_si128(nc, ones));
+}
+#else /* USE_SCALAR portable C11 fallback */
+typedef struct { uint32_t v[4]; } v128_t;
+static inline v128_t v_set1(uint32_t x) { v128_t r = {{x, x, x, x}}; return r; }
+static inline v128_t v_set4(uint32_t d, uint32_t c, uint32_t b, uint32_t a) { v128_t r = {{a, b, c, d}}; return r; }
+static inline v128_t v_zero(void) { v128_t r = {{0, 0, 0, 0}}; return r; }
+static inline v128_t v_load(const uint32_t *p) { v128_t r = {{p[0], p[1], p[2], p[3]}}; return r; }
+static inline void v_store(uint32_t *p, v128_t x) { p[0] = x.v[0]; p[1] = x.v[1]; p[2] = x.v[2]; p[3] = x.v[3]; }
+static inline v128_t v_add(v128_t a, v128_t b) { v128_t r = {{a.v[0]+b.v[0], a.v[1]+b.v[1], a.v[2]+b.v[2], a.v[3]+b.v[3]}}; return r; }
+static inline v128_t v_sub(v128_t a, v128_t b) { v128_t r = {{a.v[0]-b.v[0], a.v[1]-b.v[1], a.v[2]-b.v[2], a.v[3]-b.v[3]}}; return r; }
+static inline v128_t v_and(v128_t a, v128_t b) { v128_t r = {{a.v[0]&b.v[0], a.v[1]&b.v[1], a.v[2]&b.v[2], a.v[3]&b.v[3]}}; return r; }
+static inline v128_t v_or(v128_t a, v128_t b) { v128_t r = {{a.v[0]|b.v[0], a.v[1]|b.v[1], a.v[2]|b.v[2], a.v[3]|b.v[3]}}; return r; }
+static inline v128_t v_xor(v128_t a, v128_t b) { v128_t r = {{a.v[0]^b.v[0], a.v[1]^b.v[1], a.v[2]^b.v[2], a.v[3]^b.v[3]}}; return r; }
+static inline v128_t v_cmpeq(v128_t a, v128_t b) { v128_t r = {{a.v[0]==b.v[0]?~0u:0u, a.v[1]==b.v[1]?~0u:0u, a.v[2]==b.v[2]?~0u:0u, a.v[3]==b.v[3]?~0u:0u}}; return r; }
+static inline v128_t v_gt_u32(v128_t a, v128_t b) { v128_t r = {{a.v[0]>b.v[0]?~0u:0u, a.v[1]>b.v[1]?~0u:0u, a.v[2]>b.v[2]?~0u:0u, a.v[3]>b.v[3]?~0u:0u}}; return r; }
+static inline v128_t v_bsl(v128_t m, v128_t a, v128_t b) { v128_t r = {{(m.v[0]&a.v[0])|(~m.v[0]&b.v[0]), (m.v[1]&a.v[1])|(~m.v[1]&b.v[1]), (m.v[2]&a.v[2])|(~m.v[2]&b.v[2]), (m.v[3]&a.v[3])|(~m.v[3]&b.v[3])}}; return r; }
+static inline v128_t v_rotl_fn(v128_t x, int k) { v128_t r = {{rl32(x.v[0],k), rl32(x.v[1],k), rl32(x.v[2],k), rl32(x.v[3],k)}}; return r; }
+#define V_ROTL(x, k) v_rotl_fn((x), (k))
+static inline int v_mask(v128_t x) { return (int)(((x.v[0]>>31)&1u) | (((x.v[1]>>31)&1u)<<1) | (((x.v[2]>>31)&1u)<<2) | (((x.v[3]>>31)&1u)<<3)); }
+static inline int v_any(v128_t x) { return (x.v[0] | x.v[1] | x.v[2] | x.v[3]) != 0; }
+static inline v128_t v_madd_modM(v128_t a, v128_t b) {
+    v128_t r;
+    for (int i = 0; i < 4; i++) { uint32_t s = a.v[i] + b.v[i]; s += (s < b.v[i]); if (s == 0xFFFFFFFFu) s = 0; r.v[i] = s; }
+    return r;
+}
+static inline v128_t v_madd_modM_unnorm(v128_t a, v128_t b) {
+    v128_t r;
+    for (int i = 0; i < 4; i++) { uint32_t s = a.v[i] + b.v[i]; r.v[i] = s + (s < b.v[i]); }
+    return r;
 }
 #endif
 
@@ -439,7 +481,7 @@ static inline uint64_t beta4(uint32_t Q5, uint32_t Q7, uint32_t k27) {
 #define KMAX 32
 typedef struct {
     v128_t wp1;
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
     v128_t wp;
 #else
     v128_t wb;
@@ -462,7 +504,7 @@ static void tab_fuellen(tab_t *T, const uint32_t *w4, int KR) {
         T->W4[w] = w4[w];
         uint32_t wp = rotc(w4[w], 12);
         T->W[w].wp1 = v_set1(wp + 1u);
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
         T->W[w].wp = v_set1(wp);
 #else
         T->W[w].wb = v_set1(wp ^ 0x80000000u);
@@ -543,7 +585,7 @@ static void build_tabk(int KR, int nper, uint64_t seed, int nth) {
 }
 
 typedef struct { uint32_t u, q8, q9, q24; } wurzel_t;
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
 #define BLK_Y1(Av_, Akv_, T_, w_) v_sub(v_sub((Akv_), (T_)->W[(w_)].wp1), v_gt_u32((Av_), (T_)->W[(w_)].wp))
 #else
 #define BLK_Y1(Abv_, Akv_, T_, w_) _mm_sub_epi32(_mm_sub_epi32((Akv_), (T_)->W[(w_)].wp1), _mm_cmpgt_epi32((Abv_), (T_)->W[(w_)].wb))
@@ -614,6 +656,7 @@ static int block_small_wt(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, in
 
 static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int KR,
                         wurzel_t *out, int maxo, long *ng, const tab_t *T) {
+    if (KR > KMAX) KR = KMAX;
     uint32_t D = Q7 ^ Q6; int wt = __builtin_popcount(D);
     if (wt < 2) return block_small_wt(Q4, Q5, Q6, Q7, KR, out, maxo, ng, T);
     uint32_t k27 = 2u - KT[27] + Q4 + FF(Q7, Q6, Q5) + KT[8];
@@ -632,7 +675,7 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
     const v128_t dv = v_set4(madd(da, db), db, da, 0);
     const v128_t Gc = v_set4((1u << a) | (1u << b), 1u << b, 1u << a, 0);
     const v128_t k27v = v_set1(k27), Q7v = v_set1(Q7), Dv = v_set1(D);
-#if !USE_NEON
+#if USE_SSE
     const v128_t biasv = v_set1(0x80000000u);
 #endif
     blkv_t V; blkv_init(&V, Q5, Q6, Q7, D, k27);
@@ -641,7 +684,7 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
     uint32_t Ghi = 0, cnt = 0, lim = 1u << nh;
     for (;;) {
         v128_t Av = v_madd_modM(v_set1(Ahi), dv), Gv = v_or(v_set1(Ghi), Gc), Akv = v_add(Av, k27v);
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
         v128_t Acmp = Av;
 #else
         v128_t Acmp = v_xor(Av, biasv);
@@ -655,7 +698,7 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
                 for (int k = 0; k < 4; k++) { int m = v_mask(ev[k]); if (m) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, w + k), Gv, &V, out, n, maxo); }
             }
         }
-        for (; w < KR; w++) { int m = v_mask(BLK_Q8(w)); if (__builtin_expect(m, 0)) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, w), Gv, &V, out, n, maxo); }
+        for (; w < KR && w < KMAX; w++) { int m = v_mask(BLK_Q8(w)); if (__builtin_expect(m, 0)) n = blk_voll(m, BLK_Y1(Acmp, Akv, T, w), Gv, &V, out, n, maxo); }
 #undef BLK_Q8
         if (++cnt == lim) break;
         int j = __builtin_ctz(cnt), p = pos[j];
@@ -668,6 +711,7 @@ static int block_simd_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int 
 
 static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int KR,
                          wurzel_t *out, int maxo, long *ng, const tab_t *T) {
+    if (KR > KMAX) KR = KMAX;
     uint32_t D = Q7 ^ Q6; int wt = __builtin_popcount(D);
     if (wt < 3) return block_simd_t(Q4, Q5, Q6, Q7, KR, out, maxo, ng, T);
     uint32_t k27 = 2u - KT[27] + Q4 + FF(Q7, Q6, Q5) + KT[8];
@@ -691,7 +735,7 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
     const v128_t Gc0 = v_set4((1u << a) | (1u << b), 1u << b, 1u << a, 0);
     const v128_t Gc1 = v_or(Gc0, v_set1(1u << c));
     const v128_t k27v = v_set1(k27), Q7v = v_set1(Q7), Dv = v_set1(D);
-#if !USE_NEON
+#if USE_SSE
     const v128_t biasv = v_set1(0x80000000u);
 #endif
     blkv_t V; blkv_init(&V, Q5, Q6, Q7, D, k27);
@@ -703,7 +747,7 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
         v128_t Av0 = v_madd_modM_unnorm(Ab, dv0), Av1 = v_madd_modM_unnorm(Ab, dv1);
         v128_t Gv0 = v_or(Gb, Gc0), Gv1 = v_or(Gb, Gc1);
         v128_t Akv0 = v_add(Av0, k27v), Akv1 = v_add(Av1, k27v);
-#if USE_NEON
+#if USE_NEON || USE_SCALAR
         v128_t Acmp0 = Av0, Acmp1 = Av1;
 #else
         v128_t Acmp0 = v_xor(Av0, biasv), Acmp1 = v_xor(Av1, biasv);
@@ -724,7 +768,7 @@ static int block_simd8_t(uint32_t Q4, uint32_t Q5, uint32_t Q6, uint32_t Q7, int
                 }
             }
         }
-        for (; w < KR; w++) {
+        for (; w < KR && w < KMAX; w++) {
             int m;
             if ((m = v_mask(Q8S(Acmp0, Akv0, Gv0, w)))) n = blk_voll(m, BLK_Y1(Acmp0, Akv0, T, w), Gv0, &V, out, n, maxo);
             if ((m = v_mask(Q8S(Acmp1, Akv1, Gv1, w)))) n = blk_voll(m, BLK_Y1(Acmp1, Akv1, T, w), Gv1, &V, out, n, maxo);
@@ -1327,7 +1371,7 @@ int main(int argc, char **argv) {
         if (max_sec > 0.0) {
             while (!__atomic_load_n(&STOP, __ATOMIC_ACQUIRE) &&
                    __atomic_load_n(&done_threads, __ATOMIC_ACQUIRE) < nth) {
-                usleep(10000);
+                sleep_ms(10);
                 if (now_sec() - t_start >= max_sec) {
                     __atomic_store_n(&STOP, 1, __ATOMIC_RELEASE);
                     break;

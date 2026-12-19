@@ -11,6 +11,9 @@
 // v3: Q17 free bits enumerated (no duplicate outer states), exact check without state copies, unique-hit count.
 // v2: class-sorted noise table (only mod-5-consistent classes are scanned), 64-bit modular products; v1 kept as z31_v1.c.
 // Usage: z31 A B C D seed seconds [tablesize] [samples] [kmax]   (env FIRST=1: stop at the first verified preimage)
+#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

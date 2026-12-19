@@ -8,9 +8,12 @@ ifneq ($(filter x86_64 amd64,$(UNAME_M)),)
 ARCH_FLAGS := -msse4.1
 endif
 
-all: n33t_portable
+all: n33t_portable n33t_bitdp
 
 n33t_portable: n33t_portable.c
+	$(CC) $(CFLAGS) $(ARCH_FLAGS) -o $@ $< $(LDFLAGS)
+
+n33t_bitdp: n33t_bitdp.c
 	$(CC) $(CFLAGS) $(ARCH_FLAGS) -o $@ $< $(LDFLAGS)
 
 test: n33t_portable
@@ -21,6 +24,6 @@ test: n33t_portable
 	python3 -B -c "import sys; sys.path.insert(0, '../../../..'); from verifiers.common import check_neg_controls; from verifiers.md5 import md5_compress; ok, _ = check_neg_controls(md5_compress, bytes.fromhex('$$blk'), 33, 64, 'c5f1ec5e6651d2c7b53b640e04e524b4'); assert ok; print('z02 replay PASS (neg controls N+-1 & 1-bit flip verified)')"
 
 clean:
-	rm -f n33t_portable *.o z02_test.log
+	rm -f n33t_portable n33t_bitdp *.o z02_test.log
 
 .PHONY: all test clean
