@@ -1,12 +1,13 @@
 # Preimages for Step-Reduced HAS-160 (TTAS.KO-12.0011/R1)
 
-Verified full-hash preimages and standalone portable C11 CPU solver for step-reduced **TTAS.KO-12.0011/R1 HAS-160** (`80` full steps, standard IV, standard little-endian Merkle–Damgård padding, full 160-bit targets):
+Verified preimages and standalone portable C11 CPU solvers for step-reduced **TTAS.KO-12.0011/R1 HAS-160** (`80` full steps, standard IV, full 160-bit targets):
 
-- **1-block padded (`padded_full_hash`, 55 B):** 22 steps (`3` entries in [`preimages.json`](preimages.json)).
+- **1-block unpadded (`has160-compress`, 64 B):** `N = 23 / 80` steps (`28.75%`, `4` entries in [`preimages.json`](preimages.json)).
+- **1-block padded (`padded_full_hash`, 55 B):** `N = 22 / 80` steps (`27.50%`, `3` entries in [`preimages.json`](preimages.json)).
 
 ```bash
-python3 -B ../../verify.py --family has160   # TTAS.KO-12.0011/R1 vectors + all 3 preimages + neg controls
-make -C solver all test                      # compiles and self-tests has160_n22_1blk_solver
+python3 -B ../../verify.py --family has160   # TTAS.KO-12.0011/R1 vectors + all 7 preimages + neg controls
+make -C solver all test                      # compiles and self-tests both solvers
 ```
 
 ---
@@ -15,12 +16,12 @@ make -C solver all test                      # compiles and self-tests has160_n2
 
 | Mode | Steps (`N / 80`) | Input Size | Solver | Targets Solved | Hardware | Measured Time (3T Apple M1 Max) |
 |---|---:|---:|---|---|---|---|
-| **1-block padded** | **22 / 80** (27.50%) | 55 B | [`solver/has160_n22_1blk_solver.c`](solver/has160_n22_1blk_solver.c) | **3 / 3** random `SHA-256` targets | 3 CPU threads, `< 1 KB` RAM | `1.937–5.264 s` (**`4.546 s` median**, `~880 M/s`) |
+| **1-block unpadded** | **23 / 80** (28.75%) | 64 B | [`solver/has160_n23_unpad_solver.c`](solver/has160_n23_unpad_solver.c) | `1` zero + **3 / 3** random `SHA-256` | 3 CPU threads, `< 1 KB` RAM | `0.408–95.396 s` (**`1.491 s` random median**, `344–438 M/s`) |
+| **1-block padded** | **22 / 80** (27.50%) | 55 B | [`solver/has160_n22_1blk_solver.c`](solver/has160_n22_1blk_solver.c) | **3 / 3** random `SHA-256` | 3 CPU threads, `< 1 KB` RAM | `1.937–5.264 s` (**`4.546 s` median**, `~880 M/s`) |
 
 ---
 
 ## Method Summary
 
-1. **Minimal 4-binding Round-1 collapse:** Binding only `Q3 = 0`, `Q8 = 0`, `Q9 = ~0`, and `Q12 = ~0` preserves `152` bits of solution freedom.
-2. **Staged padding & backward Round-2 inversion:** Outer `(Q0, Q1, Q2, Q4)` yields `X18, X0..X3, X16` and solves `Q16` backward from step 21 (`X3`); sweeping `Q15` (~`256` trials, `~1 us`) solves `Q14` (`X15 = 0`), `Q13` (`X14 = 440`), and matches `X13[31:24] = 0x80`.
-3. **Single 32-bit XOR check:** Sweeping `Q5` resolves `X19 -> X12 -> Q11 -> X11 -> X4 -> Q6 -> Q10 -> (X8, X10, X17) -> X9 -> Q7 -> (X5, X6, X7)` in ~35 register operations (`~880 M/s` on 3 threads), checking only `X4 ^ X5 ^ X6 ^ X7 == X17`.
+- **`N = 23` Unpadded (`has160_n23_unpad_solver.c`):** Combines 9 minimal `Q`-register bindings with an XOR-to-additive zero-collapse (`X4 ^ X5 ^ X6 == 0` -> `X17 == X7`), a `3 x 3` linear-mod-`(2^{32}-1)` ring lift on `(Q9, Q10, Q14)` (`gcd(lambda, 2^{32}-1) = 3`), and outer carry-steering (`c16 < 0x04000000`) to recover arbitrary 160-bit targets in `< 1 KB` RAM.
+- **`N = 22` 1-Block Padded (`has160_n22_1blk_solver.c`):** Uses 4 minimal Round-1 bindings (`Q3 = 0, Q8 = 0, Q9 = ~0, Q12 = ~0`), staged padding + backward Round-2 inversion, and a single 32-bit XOR check (`X4 ^ X5 ^ X6 ^ X7 == X17`).

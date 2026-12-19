@@ -50,28 +50,40 @@ def _expand(block: bytes) -> list[int]:
     return x
 
 
+def _has160_compress_state(h: list[int], block: bytes, steps: int) -> list[int]:
+    x = _expand(block)
+    st = list(h)
+    for t in range(steps):
+        base = (-t) % 5
+        ia, ib, ic, id_, ie = ((base + k) % 5 for k in range(5))
+        a, b, c, d, e = st[ia], st[ib], st[ic], st[id_], st[ie]
+        rnd = t // 20
+        if rnd == 0:
+            f = (d ^ (b & (c ^ d))) & MASK32
+        elif rnd == 2:
+            f = (c ^ (b | (~d & MASK32))) & MASK32
+        else:
+            f = (b ^ c ^ d) & MASK32
+        st[ie] = (e + rotl32(a, HAS160_S1[t % 20]) + f + x[HAS160_MSG_IDX[t]] + HAS160_RK[rnd]) & MASK32
+        st[ib] = rotl32(b, HAS160_S2[rnd])
+    return [(h[i] + st[i]) & MASK32 for i in range(5)]
+
+
+def has160_compress(n: int, block: bytes) -> bytes:
+    """Single 64-byte block HAS-160 compression truncated to `n` steps (no padding)."""
+    if len(block) != 64:
+        raise ValueError(f"block must be 64 bytes, got {len(block)}")
+    out = _has160_compress_state(list(HAS160_IV), block, min(n, 80))
+    return struct.pack("<5I", *out)
+
+
 def has160_padded(n: int, msg: bytes) -> bytes:
     """Standard TTAS.KO-12.0011/R1 HAS-160 truncated to `n` steps per 64-byte block."""
     h = list(HAS160_IV)
     padded = md_pad(msg, big_endian=False)
     steps = min(n, 80)
     for off in range(0, len(padded), 64):
-        x = _expand(padded[off : off + 64])
-        st = list(h)
-        for t in range(steps):
-            base = (-t) % 5
-            ia, ib, ic, id_, ie = ((base + k) % 5 for k in range(5))
-            a, b, c, d, e = st[ia], st[ib], st[ic], st[id_], st[ie]
-            rnd = t // 20
-            if rnd == 0:
-                f = (d ^ (b & (c ^ d))) & MASK32
-            elif rnd == 2:
-                f = (c ^ (b | (~d & MASK32))) & MASK32
-            else:
-                f = (b ^ c ^ d) & MASK32
-            st[ie] = (e + rotl32(a, HAS160_S1[t % 20]) + f + x[HAS160_MSG_IDX[t]] + HAS160_RK[rnd]) & MASK32
-            st[ib] = rotl32(b, HAS160_S2[rnd])
-        h = [(h[i] + st[i]) & MASK32 for i in range(5)]
+        h = _has160_compress_state(h, padded[off : off + 64], steps)
     return struct.pack("<5I", *h)
 
 
@@ -86,8 +98,13 @@ def verify_has160(fdir: Path) -> tuple[int, int]:
     total = 0
     for e in json.loads((fdir / "preimages.json").read_text()):
         total += 1
+        fn = (
+            (lambda m, s: has160_compress(s, m))
+            if e.get("mode") == "has160-compress"
+            else (lambda m, s: has160_padded(s, m))
+        )
         passed, _ = check_neg_controls(
-            lambda m, s: has160_padded(s, m),
+            fn,
             bytes.fromhex(e["message_hex"]),
             e["steps"],
             80,
