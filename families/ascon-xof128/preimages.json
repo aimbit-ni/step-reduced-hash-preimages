@@ -1,0 +1,90 @@
+[
+  {
+    "label": "ascon-xof128-64b-n1-zero",
+    "steps": 1,
+    "mode": "padded XOF (23 B, 64-bit output)",
+    "length": 23,
+    "output_bytes": 8,
+    "threads": 1,
+    "time_s": 0.000001,
+    "target_hex": "0000000000000000",
+    "message_hex": "ba00000000000000ff320b6ac226ef5ff5bb2d74f8ecc9"
+  },
+  {
+    "label": "ascon-xof128-64b-n1-target-1",
+    "steps": 1,
+    "mode": "padded XOF (23 B, 64-bit output)",
+    "length": 23,
+    "output_bytes": 8,
+    "threads": 1,
+    "time_s": 0.000002,
+    "target_hex": "74046a24e577d3c7",
+    "message_hex": "0501000000000000643b8bd780aefe212abe81f223eb64"
+  },
+  {
+    "label": "ascon-xof128-64b-n1-target-2",
+    "steps": 1,
+    "mode": "padded XOF (23 B, 64-bit output)",
+    "length": 23,
+    "output_bytes": 8,
+    "threads": 1,
+    "time_s": 0.000001,
+    "target_hex": "72254da748bc56a4",
+    "message_hex": "10000000000000007f320b7fc22efe03437c17eaa66527"
+  },
+  {
+    "label": "ascon-xof128-64b-n1-target-3",
+    "steps": 1,
+    "mode": "padded XOF (23 B, 64-bit output)",
+    "length": 23,
+    "output_bytes": 8,
+    "threads": 1,
+    "time_s": 0.000001,
+    "target_hex": "7d8ce6f4c476f6ed",
+    "message_hex": "3a000000000000007f320b6ac22eff5f1bf85995ae2404"
+  },
+  {
+    "label": "ascon-xof128-64b-n2-zero",
+    "steps": 2,
+    "mode": "padded XOF (15 B, 64-bit output)",
+    "length": 15,
+    "output_bytes": 8,
+    "threads": 3,
+    "time_s": 16.515,
+    "target_hex": "0000000000000000",
+    "message_hex": "e92f150000780c004c7f86f5cc1166"
+  },
+  {
+    "label": "ascon-xof128-64b-n2-target-1",
+    "steps": 2,
+    "mode": "padded XOF (15 B, 64-bit output)",
+    "length": 15,
+    "output_bytes": 8,
+    "threads": 3,
+    "time_s": 3.188,
+    "target_hex": "0affa96062c0799d",
+    "message_hex": "14510500002103000a6f723091fb50"
+  },
+  {
+    "label": "ascon-xof128-64b-n2-target-2",
+    "steps": 2,
+    "mode": "padded XOF (15 B, 64-bit output)",
+    "length": 15,
+    "output_bytes": 8,
+    "threads": 3,
+    "time_s": 1.794,
+    "target_hex": "71fd54dfe61327df",
+    "message_hex": "9baf010000fe0000cedd7053d81b66"
+  },
+  {
+    "label": "ascon-xof128-64b-n2-target-3",
+    "steps": 2,
+    "mode": "padded XOF (15 B, 64-bit output)",
+    "length": 15,
+    "output_bytes": 8,
+    "threads": 3,
+    "time_s": 1.039,
+    "target_hex": "a7ac31598812fced",
+    "message_hex": "2085010000e5000040ab03b12f629e"
+  }
+]

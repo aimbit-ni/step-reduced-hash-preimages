@@ -1,0 +1,42 @@
+[
+  {
+    "label": "shake128-n3-zero",
+    "steps": 3,
+    "mode": "1-block padded (167 B, 128-bit output)",
+    "length": 167,
+    "threads": 1,
+    "time_s": 0.000144,
+    "target_hex": "00000000000000000000000000000000",
+    "message_hex": "9ca19d549d067993ed8930fdbc18ce09e10a49c71d5ba7a5e2d88a9b57fd7770bf95890672e53105ffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff5da682286dc77eefea964c0d7d1fd185fe76b9061a44dbab9e284b9c488187494f548e190e15f07dffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000"
+  },
+  {
+    "label": "shake128-n3-target-1",
+    "steps": 3,
+    "mode": "1-block padded (167 B, 128-bit output)",
+    "length": 167,
+    "threads": 1,
+    "time_s": 0.000131,
+    "target_hex": "fb9a1de2f8673f8f38239be0d831c906",
+    "message_hex": "cc2c1d590e211f011a143ce63b92e8545af9c1f99abd293587b4213761c92d9bea2acede06c7f454ffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0d2b0225fee0187d1d0b4016fa95f7d8458531389da2553bfb44e0307eb5dda21aebc9c17a37352cffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000"
+  },
+  {
+    "label": "shake128-n3-target-2",
+    "steps": 3,
+    "mode": "1-block padded (167 B, 128-bit output)",
+    "length": 167,
+    "threads": 1,
+    "time_s": 0.000133,
+    "target_hex": "75c89d08d4cd837b63767f4d43193a13",
+    "message_hex": "f3bf730b97d8576b4ed64969252a8a2edd23daedf30942203e3fcaee2ca2794858aaf517563720c2ffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff32b86c776719501749c93599e42d95a2c25f2a2cf4163e2e42cf0be933de8971a86bf2082ac7e1baffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000"
+  },
+  {
+    "label": "shake128-n3-target-3",
+    "steps": 3,
+    "mode": "1-block padded (167 B, 128-bit output)",
+    "length": 167,
+    "threads": 1,
+    "time_s": 0.000136,
+    "target_hex": "67aca1b2818d2f5c39311865e961941f",
+    "message_hex": "b9d1ec1d27703d675dc8441561761346f79384a65913cca45ec5e97518d8662dd78cc0aef00f4182ffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff78d6f361d7b13a1b5ad738e5a0710ccae8ef74675e0cb0aa2235287207a49614274dc7b18cff80faffffffffffffff60ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000"
+  }
+]

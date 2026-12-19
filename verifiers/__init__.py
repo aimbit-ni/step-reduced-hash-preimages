@@ -1,9 +1,9 @@
-"""Unified zero-dependency verifier package for all 21 step-reduced hash families."""
+"""Unified zero-dependency verifier package for all 25 step-reduced hash families."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from . import blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha512, sm3
+from . import ascon, blake, has160, haval, md2, md4, md5, ripemd, sha0, sha1, sha1v, sha256, sha3, sha512, sm3
 
 FAMILIES = (
     "md5",
@@ -27,6 +27,10 @@ FAMILIES = (
     "blake2s",
     "blake2b",
     "blake3",
+    "sha3-256",
+    "sha3-224",
+    "shake128",
+    "ascon-xof128",
 )
 
 _VERIFIERS = {
@@ -51,6 +55,10 @@ _VERIFIERS = {
     "blake2s": blake.verify_blake2s,
     "blake2b": blake.verify_blake2b,
     "blake3": blake.verify_blake3,
+    "sha3-256": sha3.verify_sha3_256,
+    "sha3-224": sha3.verify_sha3_224,
+    "shake128": sha3.verify_shake128,
+    "ascon-xof128": ascon.verify_ascon_xof128,
 }
 
 
@@ -67,11 +75,13 @@ def self_test() -> None:
     sha512.self_test()
     sm3.self_test()
     blake.self_test()
+    sha3.self_test()
+    ascon.self_test()
     print(
         "self-test ok: RFC 1321 (MD5 + Zaikin N29), RFC 1320 (MD4), RFC 1319 (MD2), "
         "TTAS HAS-160, RIPEMD-320/256/160/128, HAVAL-256/128 (3-pass & 4-pass), "
         "FIPS 180 SHA-0, FIPS 180-4 SHA-1/SHA-256/SHA-512, GB/T 32905-2016 SM3, "
-        "RFC 7693 BLAKE2s/BLAKE2b & BLAKE3"
+        "RFC 7693 BLAKE2s/BLAKE2b & BLAKE3, FIPS 202 SHA-3/SHAKE128, NIST SP 800-232 Ascon"
     )
 
 
