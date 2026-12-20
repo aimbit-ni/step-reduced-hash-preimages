@@ -2,15 +2,28 @@
 
 Verified preimages and standalone arbitrary-target solvers for step-reduced MD5 across four distinct settings:
 
-1. **1-block unpadded (`md5-compress`, 64 B):** 29–33 steps (`15` entries in [`preimages.json`](preimages.json) + `90` replication blocks in [`replication/`](replication/)).
+1. **1-block unpadded (`md5-compress`, 64 B):** 29–33 steps (`37` entries in [`preimages.json`](preimages.json) + `90` replication blocks in [`replication/`](replication/)).
 2. **2-block unpadded (`two_block_unpadded_compress`, 128 B):** 32–33 steps (`4` entries in [`two_block_preimages.json`](two_block_preimages.json), standalone C11 NEON/SSE4.1 solvers in [`solver/n32_2blk/`](solver/n32_2blk/) and [`solver/n33_2blk/`](solver/n33_2blk/)).
-3. **1-block padded (`padded_full_hash`, 55 B):** 29–30 steps (`9` entries in [`padded_preimages.json`](padded_preimages.json), standalone C11/NEON solver [`solver/md5_1blk_padded_n30.c`](solver/md5_1blk_padded_n30.c)).
-4. **2-block padded (`padded_full_hash`, 119 B):** 29–31 steps (`9` entries in [`padded_preimages.json`](padded_preimages.json), standalone C11/NEON solver [`solver/md5_2blk_padded_n31.c`](solver/md5_2blk_padded_n31.c)).
+3. **1-block padded (`padded_full_hash`, 55 B):** 29–30 steps (`14` entries in [`padded_preimages.json`](padded_preimages.json), standalone C11/NEON solver [`solver/md5_1blk_padded_n30.c`](solver/md5_1blk_padded_n30.c)).
+4. **2-block padded (`padded_full_hash`, 119 B):** 29–31 steps (`14` entries in [`padded_preimages.json`](padded_preimages.json), standalone C11/NEON solver [`solver/md5_2blk_padded_n31.c`](solver/md5_2blk_padded_n31.c)).
 
 ```bash
-python3 -B ../../verify.py --family md5   # verifies RFC 1321 + Zaikin N29 + all 127 MD5 preimages
+python3 -B ../../verify.py --family md5   # verifies RFC 1321 + Zaikin N29 + all 159 MD5 preimages
 python3 -B solve.py                       # compiles and runs a 1-core 31-step solver (128 one-bits)
 ```
+
+---
+
+## Unified Apple M1 Max Benchmark (`5/5` Identical `SHA-256` Targets `iacr-2026-bench-0..4`)
+
+| Setting | Steps | Primary C11 Solver | Threads | Solved | Median CPU Time (Min–Max) |
+|---|---:|---|---:|---:|---|
+| 1-block unpadded (`64 B`) | 29 / 64 | [`solver/z29.c`](solver/z29.c) | 1T | **5 / 5** | **`0.029 s` med** (`0.028–0.030 s`) |
+| 1-block unpadded (`64 B`) | 30 / 64 | [`solver/z30.c`](solver/z30.c) | 1T | **5 / 5** | **`0.38 s` med** (`0.25–0.62 s`) |
+| 1-block unpadded (`64 B`) | **31 / 64** | [`solver/z31.c`](solver/z31.c) | 1T | **5 / 5** | **`1.64 s` med** (`0.30–2.43 s`) |
+| 1-block unpadded (`64 B`) | **33 / 64** | [`solver/n33t/n33t_bitdp.c`](solver/n33t/n33t_bitdp.c) | 8T | **5 / 5** | **`241.68 s` med** (`29.55–2,607.36 s`) |
+| 1-block padded (`55 B`) | **30 / 64** | [`solver/md5_1blk_padded_n30.c`](solver/md5_1blk_padded_n30.c) | 8T | **5 / 5** | **`16.00 s` med** (`5.78–42.72 s`) |
+| 2-block padded (`119 B`) | **31 / 64** | [`solver/md5_2blk_padded_n31.c`](solver/md5_2blk_padded_n31.c) | 8T | **5 / 5** | **`117.21 s` med** (`32.90–560.67 s`) |
 
 ---
 
@@ -64,7 +77,7 @@ Standard RFC 1321 IV and padding (`0x80 || 0...0 || 64-bit little-endian bit len
 - [`BENCHMARKS.md`](BENCHMARKS.md) — detailed per-target timings, throughput measurements, and hardware notes
 - [`solve.py`](solve.py) — compiles and runs `solver/z29.c`–`z31.c` and verifies against `verifiers.md5`
 - [`solver/`](solver/) — standalone solvers (`z29.c`, `z30.c`, `z31.c`, `md5_1blk_padded_n30.c`, `md5_2blk_padded_n31.c`, `n33t/`, `n32_2blk/`, `n33_2blk/`, `gpu/`)
-- [`preimages.json`](preimages.json) — 15 single-block compression preimages (N29–N33)
+- [`preimages.json`](preimages.json) — 37 single-block compression preimages (N29–N33)
 - [`two_block_preimages.json`](two_block_preimages.json) — 4 verified 2-block unpadded N32–N33 preimages (128 B)
-- [`padded_preimages.json`](padded_preimages.json) — 18 verified padded full-hash preimages (N29–N31)
+- [`padded_preimages.json`](padded_preimages.json) — 28 verified padded full-hash preimages (N29–N31)
 - [`replication/`](replication/) — 90 verified compression preimages (30 random targets each for N29, N30, N31)

@@ -8,10 +8,26 @@ Verified preimages for step-reduced MD4 across three distinct settings:
 Included are standalone portable C11/NEON solvers and zero-dependency verification:
 
 ```bash
-python3 -B ../../verify.py --family md4   # RFC 1320 vectors + all 57 MD4 preimages + neg controls
+python3 -B ../../verify.py --family md4   # RFC 1320 vectors + all 149 MD4 preimages + neg controls
 python3 -B solve.py --self-test           # builds solver/md4_solve and runs self-tests
 make -C solver test                       # runs md4_solve, md4_n40, md4_1blk_padded_n40, md4_g44w, md4_padded_n44, md4_g45w, and md4_padded_n45 self-tests
 ```
+
+---
+
+## Unified Apple M1 Max Benchmark (`5/5` Identical `SHA-256` Targets `iacr-2026-bench-0..4`)
+
+| Setting | Steps | Primary C11 Solver | Threads | Solved | Median CPU Time (Min–Max) |
+|---|---:|---|---:|---:|---|
+| 1-block unpadded (`64 B`) | 39 / 48 | [`solver/solver_n36_39.c`](solver/solver_n36_39.c) | 8T | **5 / 5** | **`2.63 s` med** (`0.48–5.47 s`) |
+| 1-block unpadded (`64 B`) | 40 / 48 | [`solver/md4_n40.c`](solver/md4_n40.c) (`G40W`) | 8T | **5 / 5** | **`1.17 s` med** (`0.04–8.12 s`) |
+| 1-block unpadded (`64 B`) | 41–43 / 48 | [`solver/md4_g44w.c`](solver/md4_g44w.c) (`G44W`) | 8T | **15 / 15** | **`1.59 s`, `1.96 s`, `3.82 s` med** |
+| 1-block unpadded (`64 B`) | **44 / 48** | [`solver/md4_g44w.c`](solver/md4_g44w.c) (`phys` / `roll`) | 8T | **5 / 5** + **5 / 5** | **`1.42 s` / `2.99 s` med** |
+| 1-block unpadded (`64 B`) | **45 / 48** | [`solver/md4_g45w.c`](solver/md4_g45w.c) (`G45W-MITM`) | 8T | **5 / 5** | **`104.48 s` med** (`68.99–411.06 s`) |
+| 1-block padded (`55 B`) | **40 / 48** | [`solver/md4_1blk_padded_n40.c`](solver/md4_1blk_padded_n40.c) | 8T | **5 / 5** | **`142.49 s` med** (`11.49–297.78 s`) |
+| 2-block padded (`119 B`) | 40 / 48 | [`solver/md4_padded_n44.c`](solver/md4_padded_n44.c) | 8T | **5 / 5** | **`458.42 s` med** (`34.93–654.63 s`) |
+| 2-block padded (`119 B`) | **44 / 48** | [`solver/md4_padded_n44.c`](solver/md4_padded_n44.c) | 8T | **5 / 5** | **`264.00 s` med** (`156.71–501.06 s`) |
+| 2-block padded (`119 B`) | **45 / 48** | [`solver/md4_padded_n45.c`](solver/md4_padded_n45.c) | 8T | **5 / 5** | **`322.35 s` med** (`122.16–571.55 s`) |
 
 ---
 

@@ -537,5 +537,285 @@
     "target_hex": "867408a84b60e461f1dd1d7347de2564",
     "note": "Round-1 11-binding family G45W-MITM (md4_g45w.c NEON, 93.75% of full MD4, rolling+feedforward), random SHA-256 target md4-g45w-roll-1 (8T M1 Max: 319.976 s, 8.557B matches)",
     "block_hex": "000000000100000079777777a1420fe801000000ffffffffffffffffce3abecc010000000100000000000000410f85f10100000001000000e33116b321bb9a2f"
+  },
+  {
+    "steps": 39,
+    "convention": "physical_no_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via solver_n36_39.c, 8T Apple M1 Max in 2.352 s",
+    "block_hex": "16c468887d1899c47d1899c47d1899c43f40a58ccbdfc09fcbdfc09fcbdfc09f05cc03cb134e3df4134e3df4134e3df4cbc8e61d96375302ac9289265735cdab"
+  },
+  {
+    "steps": 39,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via solver_n36_39.c, 8T Apple M1 Max in 2.634 s",
+    "block_hex": "9ea72b3fa4c3e12fa4c3e12fa4c3e12f34aee5f4819333dd819333dd819333ddcfcb76f376245dd376245dd376245dd368d895a1b81c01f23b41c17ff039981a"
+  },
+  {
+    "steps": 39,
+    "convention": "physical_no_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via solver_n36_39.c, 8T Apple M1 Max in 5.470 s",
+    "block_hex": "eb2a385e4f9432824f9432824f943282f1153707683bd5e6683bd5e6683bd5e6074d720d9f0f48869f0f48869f0f48862cd986e91dd49b53fadcc79680eb0b92"
+  },
+  {
+    "steps": 39,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via solver_n36_39.c, 8T Apple M1 Max in 0.475 s",
+    "block_hex": "a7982a192ce25c3d2ce25c3d2ce25c3d63234616290d2838290d2838290d2838641ae581988a8746988a8746988a874616e6ab1fca969cbf8a556e5a8869fc96"
+  },
+  {
+    "steps": 39,
+    "convention": "physical_no_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via solver_n36_39.c, 8T Apple M1 Max in 3.720 s",
+    "block_hex": "a2cb37d8e333338ae333338ae333338a13b9a40e291609bc291609bc291609bcb05ab2e9dfec9babdfec9babdfec9babed11c83a4dcc16a7b3e9c56a69c7bc22"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via md4_n40.c (G40W), 8T Apple M1 Max in 4.413 s",
+    "block_hex": "72b5f93dd43ac73b79777777eda8642076543210669fe356010000000100000000000000465783a801000000010000000000000076703559000000008e8c2e08"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via md4_n40.c (G40W), 8T Apple M1 Max in 8.115 s",
+    "block_hex": "72b5f93dac48274379777777eda8642076543210ca5b59d50100000001000000000000001577f20f0100000001000000000000000c96320100000000b67efde9"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via md4_n40.c (G40W), 8T Apple M1 Max in 0.043 s",
+    "block_hex": "72b5f93d623e60ac79777777eda8642076543210bc14de92010000000100000000000000512ed06f010000000100000000000000dcb0be5f00000000fc312da3"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via md4_n40.c (G40W), 8T Apple M1 Max in 0.062 s",
+    "block_hex": "72b5f93d6dbb0c4d79777777eda86420765432103ddc8daa010000000100000000000000dc4d186e010000000100000000000000014c6cca00000000f2c16428"
+  },
+  {
+    "steps": 40,
+    "convention": "physical_no_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via md4_n40.c (G40W), 8T Apple M1 Max in 1.172 s",
+    "block_hex": "72b5f93d82047c9879777777eda86420765432106aa1b15e010000000100000000000000feffb2190100000001000000000000006152b55600000000440f9357"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 1.540 s",
+    "block_hex": "000000000100000079777777c0bf9b3401000000ffffffffffffffff2dee1a4b0100000001000000000000004368c0870100000001000000278f9355e56be1ad"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 1.591 s",
+    "block_hex": "0000000001000000797777770322899f01000000ffffffffffffffff9dd637c2010000000100000000000000ef563a2f0100000001000000a194de53faf8f705"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 0.175 s",
+    "block_hex": "000000000100000079777777a39337c801000000ffffffffffffffff669d2ca7010000000100000000000000ec29aad00100000001000000f138c50e7f94bc2f"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 3.432 s",
+    "block_hex": "000000000100000079777777c8ee6c8601000000ffffffffffffffffe1569a03010000000100000000000000448171240100000001000000d41631ff81354f02"
+  },
+  {
+    "steps": 41,
+    "convention": "physical_no_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 3.859 s",
+    "block_hex": "000000000100000079777777a39798b101000000ffffffffffffffffc1b49043010000000100000000000000deb98abe01000000010000004b100d4ddfcb6cea"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 7.452 s",
+    "block_hex": "000000000100000079777777a2e94f2b01000000ffffffffffffffff15fe45f3010000000100000000000000ef765db30100000001000000ba9656d4db1ff968"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 0.826 s",
+    "block_hex": "0000000001000000797777778c5ba24b01000000ffffffffffffffffaf7a06eb01000000010000000000000015b8ee740100000001000000e6499b656d74932b"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 2.674 s",
+    "block_hex": "000000000100000079777777a8b4f8cb01000000ffffffffffffffffdebc0c7f01000000010000000000000036eb9b0d01000000010000005d17155711660849"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 0.738 s",
+    "block_hex": "00000000010000007977777747e3632501000000ffffffffffffffff7fa1915501000000010000000000000058c239320100000001000000bc207b3be1901ab5"
+  },
+  {
+    "steps": 42,
+    "convention": "physical_no_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 1.963 s",
+    "block_hex": "000000000100000079777777091eff9601000000ffffffffffffffffd0993bb7010000000100000000000000cbf077dd01000000010000008cb639fd35c68a7a"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 4.240 s",
+    "block_hex": "0000000001000000797777773d94b57301000000ffffffffffffffff30dbd4320100000001000000000000004c5ff8ce0100000001000000ba58c15c4ba777f3"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 12.875 s",
+    "block_hex": "00000000010000007977777762789ef601000000ffffffffffffffff44443b0e010000000100000000000000e0e4c318010000000100000051a75856d12a26b4"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 2.020 s",
+    "block_hex": "00000000010000007977777787b2f28a01000000fffffffffffffffff1a18e8b0100000001000000000000009808112f0100000001000000d9542266638a80a4"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 3.820 s",
+    "block_hex": "000000000100000079777777030032b001000000ffffffffffffffffd79a1e7c01000000010000000000000049e4e322010000000100000060bf0e96d4fbbaf2"
+  },
+  {
+    "steps": 43,
+    "convention": "physical_no_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 3.713 s",
+    "block_hex": "00000000010000007977777799c5af4401000000ffffffffffffffffd4133bbb010000000100000000000000c117d6ba010000000100000025283f3b2e53787f"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 3.733 s",
+    "block_hex": "000000000100000079777777c77aeae701000000ffffffffffffffff016f2f7401000000010000000000000089115d35010000000100000031b922c9cc9055cd"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 0.115 s",
+    "block_hex": "00000000010000007977777785876e1b01000000ffffffffffffffffd6e2678c010000000100000000000000a8069cd80100000001000000a945d58d8c62640b"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 2.705 s",
+    "block_hex": "000000000100000079777777bd67382b01000000ffffffffffffffff01c4489c0100000001000000000000009b898f680100000001000000cf9adb2469dc726f"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 1.423 s",
+    "block_hex": "000000000100000079777777d51c363201000000ffffffffffffffffa605f8ef010000000100000000000000942704e901000000010000001a6526ea04294202"
+  },
+  {
+    "steps": 44,
+    "convention": "physical_no_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 0.282 s",
+    "block_hex": "000000000100000079777777f12cf26101000000ffffffffffffffff36dc7fa5010000000100000000000000ff35153f0100000001000000ba1a3be177f64dbb"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 17.776 s",
+    "block_hex": "000000000100000079777777cc7e3eea01000000ffffffffffffffff2d31c320010000000100000000000000ecf24af801000000010000004e7e8ab7becbea1a"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 4.550 s",
+    "block_hex": "0000000001000000797777778a37f07d01000000ffffffffffffffff68f257bc010000000100000000000000d1912d9c0100000001000000e178a2831eadb7e3"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 2.394 s",
+    "block_hex": "000000000100000079777777c6e9ae7701000000ffffffffffffffff443be63e010000000100000000000000bb4da9fa0100000001000000479ac6c84aa5b8d0"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 0.717 s",
+    "block_hex": "000000000100000079777777ab7d344601000000fffffffffffffffff69bded5010000000100000000000000f127dbef01000000010000005b0b649e4d8c5d38"
+  },
+  {
+    "steps": 44,
+    "convention": "rolling_with_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via md4_g44w.c (G44W), 8T Apple M1 Max in 2.988 s",
+    "block_hex": "00000000010000007977777718db783a01000000ffffffffffffffffa7da68c9010000000100000000000000f53c291701000000010000001f4843eb9b6f9a1b"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "d69c6752db9556be98aa62101f8afa37",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-0): SHA-256('iacr-2026-bench-0')[:16], solved via md4_g45w.c (G45W-MITM), 8T Apple M1 Max in 209.049 s",
+    "block_hex": "0000000001000000797777779669b32201000000ffffffffffffffff631c972c0100000001000000000000002c43a0f50100000001000000e33116b323509c3e"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-1): SHA-256('iacr-2026-bench-1')[:16], solved via md4_g45w.c (G45W-MITM), 8T Apple M1 Max in 83.674 s",
+    "block_hex": "00000000010000007977777797c8736a01000000fffffffffffffffff433ec3d010000000100000000000000b9898b090100000001000000f46ae27be00d7576"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-2): SHA-256('iacr-2026-bench-2')[:16], solved via md4_g45w.c (G45W-MITM), 8T Apple M1 Max in 68.992 s",
+    "block_hex": "000000000100000079777777c37fb33901000000ffffffffffffffff4eda9537010000000100000000000000a869c4430100000001000000f46ae27b98ec78ca"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-3): SHA-256('iacr-2026-bench-3')[:16], solved via md4_g45w.c (G45W-MITM), 8T Apple M1 Max in 411.061 s",
+    "block_hex": "000000000100000079777777d5ebc5f301000000ffffffffffffffff0e40208e010000000100000000000000f26d60240100000001000000d2f829eaf9e03cc6"
+  },
+  {
+    "steps": 45,
+    "convention": "physical_no_feedforward",
+    "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+    "note": "unified M1 Max benchmark (iacr-2026-bench-4): SHA-256('iacr-2026-bench-4')[:16], solved via md4_g45w.c (G45W-MITM), 8T Apple M1 Max in 104.479 s",
+    "block_hex": "00000000010000007977777710ce65ef01000000ffffffffffffffffff10f8e701000000010000000000000041a09a8f0100000001000000f46ae27b771b3a90"
   }
 ]

@@ -1,6 +1,6 @@
 # Practical Preimages for Step-Reduced Cryptographic Hash Functions
 
-Standalone portable **C11 CPU solvers** (Linux `x86_64` / `arm64`, macOS `arm64` / `x86_64`, Windows WSL2), **606 verified preimages** across **44 cryptographic hash families**, and **zero-dependency Python verifiers**.
+Standalone portable **C11 CPU solvers** (Linux `x86_64` / `arm64`, macOS `arm64` / `x86_64`, Windows WSL2), **696 verified preimages** across **44 cryptographic hash families**, and **zero-dependency Python verifiers**.
 
 ---
 
@@ -46,13 +46,13 @@ Two independent Python 3 standard-library verifiers are included:
 ```bash
 # Single-file (~480 lines) textbook verifier: derives round constants from math,
 # cross-checks full rounds vs OpenSSL hashlib + RFC 1320 + FIPS 180-4 + BLAKE3 vectors,
-# and audits all 238 headline preimages (MD4, MD5, SHA-1, SHA-2, SHA-3/SHAKE, BLAKE3):
+# and audits all 328 headline preimages (MD4, MD5, SHA-1, SHA-2, SHA-3/SHAKE, BLAKE3):
 python3 -B mini_verify.py
 
 # Check any single live preimage independently:
 python3 -B mini_verify.py check --algo sha256 --steps 19 --message-hex <hex> --target-hex <hex>
 
-# Full archive verifier: self-tests all official full-round vectors + checks all 606 preimages across 44 families:
+# Full archive verifier: self-tests all official full-round vectors + checks all 696 preimages across 44 families:
 python3 -B verify.py
 python3 -B verify.py --family md5
 ```
@@ -65,12 +65,12 @@ Every verified preimage must satisfy `H_N(msg) == target` and **fail** all three
 
 Direct comparison on identical task definitions (standard IV, full digest match, arbitrary targets):
 
-| Hash Family | Setting | Published Baseline | This Repository (Measured on CPU) |
+| Hash Family | Setting | Published Baseline | This Repository (Unified Apple M1 Max Benchmark) |
 |---|---|---|---|
-| **MD5** | 1-block unpadded (`64 B`, `29/64`) | O. Zaikin (CP 2024; Constraints 2026, SAT): **4 days 17 h on 192 cores** (`904 core-days`) | **`0.14 s`** (`z29.c`) / **`0.032 s`** (`qcomp`) median on **1 CPU core** (`30/30` random) |
-| **MD5** | 1-block unpadded (`64 B`, `31–33/64`) | Prior practical CPU preimages stopped at 29 steps | **`31/64`**: `3.47 s` median on 1 core (`30/30`); **`33/64` (51.6%)**: arbitrary targets on CPU (`n33t_bitdp.c`, `6.39M C18/s` peak on 8T M1 Max), plus 2-blk `32/64` & padded `30/64` (1-blk) / `31/64` (2-blk) |
-| **MD4** | 1-block unpadded (`64 B`, `39/48`) | Semenov et al. (LMCS 2020, MiniSAT, 500 random): **65–75% solve rate**, **12–46 s mean** (`250 s` max) | **100% (`20/20`)**, **`4.56 s` median** (`solver_n36_39.c`, 8T M1 Max) |
-| **MD4** | Unpadded & 2-block padded (`44–45/48`) | Practical CPU solvers stopped at 39 steps | **`44/48` (91.7%)**: `2.21 s` median (`10/10`); **`45/48` (93.75%)**: `132.9 s` median unpadded (`5/5`) & `298.1 s` median 2-block padded (`3/3`, 119 B); **`40/48`** 1-block padded (55 B) |
+| **MD5** | 1-block unpadded (`64 B`, `29/64`) | O. Zaikin (CP 2024; Constraints 2026, SAT): **4 days 17 h on 192 cores** (`904 core-days`) | **`0.029 s` med** (`z29.c`, `5/5`, 1T M1 Max; `0.032 s` `qcomp` / `0.14 s` `z29.c` on 1T Xeon, `30/30`) |
+| **MD5** | Unpadded & padded (`30–33/64`) | Prior practical CPU preimages stopped at 29 steps | **`31/64`** unpad: `1.64 s` med (`5/5`, 1T); **`33/64` (51.6%)** unpad: **`241.68 s` med** (`5/5`, `n33t_bitdp.c`, 8T); **`30/64`** 1-blk pad (`55 B`): **`16.00 s` med** (`5/5`, 8T); **`31/64`** 2-blk pad (`119 B`): **`117.21 s` med** (`5/5`, 8T) |
+| **MD4** | 1-block unpadded (`64 B`, `39/48`) | Semenov et al. (LMCS 2020, MiniSAT, 500 random): **65–75% solve rate**, **12–46 s mean** (`250 s` max) | **100% (`5/5`, `20/20`)**, **`2.63 s` med** (`4.56 s` on `20/20`, `solver_n36_39.c`, 8T M1 Max) |
+| **MD4** | Unpadded & padded (`40–45/48`) | Practical CPU solvers stopped at 39 steps | **`44/48` (91.7%)** unpad: **`1.42 s` med** (`5/5`, 8T); **`45/48` (93.75%)**: **`104.48 s` med** unpadded (`5/5`, 8T) & **`322.35 s` med** 2-blk padded (`5/5`, 119 B, 8T); **`40/48`** 1-blk padded (`55 B`): **`142.49 s` med** (`5/5`, 8T) |
 | **SHA-256** | 1- & 2-block padded (`55 B` / `119 B`) | FIPS 180-4 standard IV + full padding | **`19/64` (29.7%)**: `3.61 s` median (1-blk, 55 B) & `3.54 s` median (2-blk, 119 B) on 3T CPU; `18/64` in `16.5 ms` |
 | **SHA-512 / 384** | 1- & 2-block padded (`111 B` / `239 B`) | FIPS 180-4 standard IV + full padding | **`19/80` (23.8%)**: SHA-512 `30.50 s` med (1-blk, `0 MB` RAM) & `23.09 s` med (2-blk); **SHA-384 `19/80`**: `57.54 s` med (1-blk) & `63.36 s` med (2-blk); **SHA-512/256 `19/80`**: `1.03 s` med (1-blk) |
 | **SHA-1** | 1-blk unpadded, 1- & 2-blk padded | FIPS 180-4 standard IV | **`22/80` (27.5%)** 1-blk unpadded (`3.98 s` med, 3T); **`21/80` (26.3%)** 1-blk padded (`19.61 s` med, 3T) & 2-blk padded (`3.24 s` med, `20/20`, 8T) |
@@ -89,24 +89,24 @@ Instead of encoding the compression function as a generic SAT formula, our solve
 
 ---
 
-## Results Archive (44 Families, 606 Verified Preimages)
+## Results Archive (44 Families, 696 Verified Preimages)
 
 Results are strictly separated by block structure and padding mode (see [`PROTOCOL.md`](PROTOCOL.md)):
 - **1-blk unpadded:** raw single block (`64 B` or `16 B`), standard IV, no padding.
 - **2-blk unpadded:** two chained raw blocks (`128 B`), standard IV, no padding.
 - **1-blk / 2-blk / multi-blk padded:** standard full hash (standard IV, full padding and length encoding, feed-forward after every block).
 
-### 1. MD Family (3 Families — 233 Verified Preimages)
+### 1. MD Family (3 Families — 323 Verified Preimages)
 
-| Family | Setting (Input) | Best Steps (`%`) | Verified | Measured CPU Time (Highest `N`) | Live Preset (`solve.py`) |
+| Family | Setting (Input) | Best Steps (`%`) | Verified | Measured CPU Time (Unified Apple M1 Max `5/5`) | Live Preset (`solve.py`) |
 |---|---|---:|---:|---|---|
-| **MD4** | 1-blk unpadded (`64 B`) | **45 / 48** (`93.8%`) | 77 (`N=17..45`) | `132.9 s` med (`5/5`, 8T M1 Max); `N=44`: `2.21 s` med (`10/10`); `N=34`: `0.47 s` med | `md4-n44`, `md4-n45`, `md4-n39`, `md4-n34` |
-| **MD4** | 1-blk padded (`55 B`) | **40 / 48** (`83.3%`) | 3 (`N=40`) | `126.0 s` med (`3/3`, `<1 KB` RAM, 8T M1 Max) | `md4-n40-1blk` |
-| **MD4** | 2-blk padded (`119 B`) | **45 / 48** (`93.8%`) | 9 (`N=35..45`) | `298.1 s` med (`3/3`, 8T M1 Max); `N=44`: `107.2 s` med | `md4-n44-2blk`, `md4-n45-2blk` |
-| **MD5** | 1-blk unpadded (`64 B`) | **33 / 64** (`51.6%`) | 107 (`N=29..33`) | `N=33`: `4/4` (`6.39M C18/s` peak, `z04` `146.2 s` 8T M1 Max); `N=31`: `3.47 s` 1C | `md5-n29`, `md5-n30`, `md5-n31`, `md5-n33` |
-| **MD5** | 2-blk unpadded (`128 B`) | **33 / 64** (`51.6%`) | 4 (`N=32..33`) | `N=33`: `25.98 s` & `547.26 s` (8T Bit-DP); `N=32`: `84.9 s` (3T `n32_2blk.c`) | `md5-n32-2blk`, `md5-n33-2blk` |
-| **MD5** | 1-blk padded (`55 B`) | **30 / 64** (`46.9%`) | 9 (`N=29..30`) | `28.92 s` med (`5/5` random + 1 prior, 3T M1 Max) | `md5-n30-1blk` |
-| **MD5** | 2-blk padded (`119 B`) | **31 / 64** (`48.4%`) | 9 (`N=29..31`) | `7/7` (`393.6 s` 1T M1 Max; prior 1–5 in `30–1,425 s` 8–16T) | `md5-n31-2blk` |
+| **MD4** | 1-blk unpadded (`64 B`) | **45 / 48** (`93.8%`) | 117 (`N=17..45`) | `N=45`: **`104.48 s` med** (`5/5`, 8T); `N=44`: **`1.42 s` med** (`5/5`, 8T); `N=39`: **`2.63 s` med** (`5/5`, 8T) | `md4-n44`, `md4-n45`, `md4-n39`, `md4-n34` |
+| **MD4** | 1-blk padded (`55 B`) | **40 / 48** (`83.3%`) | 8 (`N=40`) | **`142.49 s` med** (`5/5`, `<1 KB` RAM, 8T M1 Max) | `md4-n40-1blk` |
+| **MD4** | 2-blk padded (`119 B`) | **45 / 48** (`93.8%`) | 24 (`N=35..45`) | `N=45`: **`322.35 s` med** (`5/5`, 8T); `N=44`: **`264.00 s` med** (`5/5`, 8T) | `md4-n44-2blk`, `md4-n45-2blk` |
+| **MD5** | 1-blk unpadded (`64 B`) | **33 / 64** (`51.6%`) | 127 (`N=29..33`) | `N=33`: **`241.68 s` med** (`5/5`, 8T); `N=31`: **`1.64 s` med** (`5/5`, 1T); `N=29`: **`0.029 s` med** (`5/5`, 1T) | `md5-n29`, `md5-n30`, `md5-n31`, `md5-n33` |
+| **MD5** | 2-blk unpadded (`128 B`) | **33 / 64** (`51.6%`) | 4 (`N=32..33`) | `N=33`: `25.98 s` & `547.26 s` (8T Bit-DP); `N=32`: `546.57 s` (8T Bit-DP) | `md5-n32-2blk`, `md5-n33-2blk` |
+| **MD5** | 1-blk padded (`55 B`) | **30 / 64** (`46.9%`) | 14 (`N=29..30`) | **`16.00 s` med** (`5/5`, 8T M1 Max) | `md5-n30-1blk` |
+| **MD5** | 2-blk padded (`119 B`) | **31 / 64** (`48.4%`) | 14 (`N=29..31`) | **`117.21 s` med** (`5/5`, 8T M1 Max) | `md5-n31-2blk` |
 | **MD2** | 1-blk unpadded (`16 B`) | **6 / 18** passes (`33.3%`) | 15 (`N=2..6`) | `4.92–170.52 s` (`3/3`, 8T M1 Max); `N=2..4`: `<0.7 s` 1T | see [`families/md2/`](families/md2/) |
 
 ### 2. SHA-1, SHA-2, SM3 & HAS-160 (10 Families — 122 Verified Preimages)
@@ -174,8 +174,8 @@ Results are strictly separated by block structure and padding mode (see [`PROTOC
 
 ```bash
 make demo            # live 10-family arbitrary-target showcase (compiles in /tmp)
-make verify          # full-round self-tests + all 606 preimages across all 44 families
-make mini-verify     # independent ~480-line verifier vs OpenSSL hashlib (238 headline preimages)
+make verify          # full-round self-tests + all 696 preimages across all 44 families
+make mini-verify     # independent ~480-line verifier vs OpenSSL hashlib (328 headline preimages)
 make selftest        # full-round official test vectors only
 make test-solvers    # compiles and self-tests standalone C11 solvers
 make clean           # removes any manual make build artifacts and __pycache__

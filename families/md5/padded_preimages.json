@@ -106,5 +106,65 @@
   "target_hex": "78b23b1095f514f55eef4d7288460513",
   "note": "1-block (55-byte) padded MD5, random SHA-256 target md5-1blk-padded-n30-4, solver/md5_1blk_padded_n30.c (3T CPU, 107.015 s)",
   "message_hex": "5c384916e21f5bb0159c724022260c1d061c171d56c65828bab774df075a33dcd84a6b5536410d9ed724ebc159fa9314f15a08211df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "d69c6752db9556be98aa62101f8afa37",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-0): 1-block (55-byte) padded MD5, md5_1blk_padded_n30.c, 8T Apple M1 Max, solved in 7.379 s",
+  "message_hex": "57384916e21f5bb0fabcf59aa76b16ce1020db7ffc10aead645578d296f1ea332852c96c910f32099a7b06106bdd0fc51e7d58bb1df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-1): 1-block (55-byte) padded MD5, md5_1blk_padded_n30.c, 8T Apple M1 Max, solved in 16.002 s",
+  "message_hex": "58384916e21f5bb0c4b69395b2a8f27b8f8d1838cadd7a82e987c5aadd02d613c6e555034946c62750d807dcd773499eb98f07b31df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-2): 1-block (55-byte) padded MD5, md5_1blk_padded_n30.c, 8T Apple M1 Max, solved in 20.602 s",
+  "message_hex": "5c384916e21f5bb0cf37389e2e26588db2be07048af98b5b17681aa05308ca12abecc0e86f4202a5ee042410d6cc8e2e5c0d6ad21df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-3): 1-block (55-byte) padded MD5, md5_1blk_padded_n30.c, 8T Apple M1 Max, solved in 5.782 s",
+  "message_hex": "58384916e21f5bb0046824a08bdae1eacbe400fecadd7a82c6e016ce56c84cefbdf244d98336ccbd0a1e563910e92eb539d6c8f71df635"
+ },
+ {
+  "steps": 30,
+  "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-4): 1-block (55-byte) padded MD5, md5_1blk_padded_n30.c, 8T Apple M1 Max, solved in 42.715 s",
+  "message_hex": "61384916e21f5bb01cf31ea137af2cc5f1f3e37ce4ae36d6155f02adb3ec110a86fc64acc950588a345edfea1e8d133ea0f4627b1df635"
+ },
+ {
+  "steps": 31,
+  "target_hex": "d69c6752db9556be98aa62101f8afa37",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-0): 2-block (119-byte) padded MD5 (Design J), md5_2blk_padded_n31.c, 8T Apple M1 Max, solved in 62.062 s",
+  "message_hex": "9e41bfc189090b6a5069ffa034d128ab3a042c188e2efa09286e3b7211d3d5f53be43b191cda637ca22c52cfeaeaa36eae95267954db85f17b42446a87c936945638491663305064c6016af8163142be9cb8352a09f0c1511462cb8f363d84a58de2518d388b622a0792804c5108fc4bb2f931687b351d"
+ },
+ {
+  "steps": 31,
+  "target_hex": "3985d84f9acdbb102fb96f4383b08dc3",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-1): 2-block (119-byte) padded MD5 (Design J), md5_2blk_padded_n31.c, 8T Apple M1 Max, solved in 560.665 s",
+  "message_hex": "f104f31a38376d78ce3870772847ae7b3a042c185d1470de24815ec81499a338722302c2ce65699a9ff3f00d4c251dff6e4803a234dbdf025d73e67e1a2eac8c563849167612b1bcde3aafb01232523eb3a90c6cc8610a6328c8125e48444ec7b1c710f60da58225a2ed7fd04556e2e20d3f067d62fbd2"
+ },
+ {
+  "steps": 31,
+  "target_hex": "dc7cb2b031bdf7f3a8ff68c7c21b830e",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-2): 2-block (119-byte) padded MD5 (Design J), md5_2blk_padded_n31.c, 8T Apple M1 Max, solved in 32.900 s",
+  "message_hex": "8c0fd44149fa6767be4fa85a472d36bb3a042c185019a78fe5f5de48ae2ad885fa4cf8d21b44fe75eba5cabd127a44728f8c8c6dab86579951dcd0aafcc2e973563849168372985ec2104ce11241423ef17a5d1745b7b68c6557a6219fcb9211363b349680497b9f3ef887a71382c28de7863b4cefd9a4"
+ },
+ {
+  "steps": 31,
+  "target_hex": "e313fc0bcf53be19e4dff8c09dc8a612",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-3): 2-block (119-byte) padded MD5 (Design J), md5_2blk_padded_n31.c, 8T Apple M1 Max, solved in 117.206 s",
+  "message_hex": "e87f3bdf9a64182c06c06f8c57549bc53a042c181f7a085d7c5e9b1bce8045d60401b40487b2e5a3cfc10b302949a788266ef61b3d7f0d8dc607848826d5361c5638491678baf46855d5a33a1251423fa3529794b5293ba063cbf7e964e49c67fab46c41b8f1de190069ec1c9b0f828c8ae6eac59e9fd9"
+ },
+ {
+  "steps": 31,
+  "target_hex": "68f1fd7c8c0e38abffff3fe1bb47f79b",
+  "note": "unified M1 Max benchmark (iacr-2026-bench-4): 2-block (119-byte) padded MD5 (Design J), md5_2blk_padded_n31.c, 8T Apple M1 Max, solved in 321.289 s",
+  "message_hex": "dc5b67836c6a063e7ec8ead45fa36ff33a042c1883a13532420183202d7faa2440d1d047ef8d4751a1e07ac40e570d834f1a6614f9dad25e07c659670227a2375638491674d252895897a00d5239423e748499adb98de76edc198c057a11cc27770eb2a4cd1aeec899140e78adbb00cb65da8bf288853a"
  }
 ]
